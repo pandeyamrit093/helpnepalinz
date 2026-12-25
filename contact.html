@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Us — Help Nepali NZ</title><meta name="description" content="Contact Help Nepali NZ to correct a listing, suggest a Nepali business, or ask a community question.">
+<link rel="canonical" href="https://helpnepalinz.com/contact.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Help Nepali NZ">
+<meta property="og:title" content="Contact Us — Help Nepali NZ"><meta property="og:description" content="Contact Help Nepali NZ to correct a listing, suggest a Nepali business, or ask a community question.">
+<meta property="og:url" content="https://helpnepalinz.com/contact.html"><meta property="og:image" content="https://helpnepalinz.com/og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" href="favicon.ico" sizes="any">
+<style>body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f6f8;color:#17202b;line-height:1.65}
+header,footer{background:#0d2c5f;color:#fff} .wrap{max-width:820px;margin:0 auto;padding:20px}
+header a,footer a{color:#ffd9de} main{background:#fff;margin:24px auto;border-radius:16px;padding:clamp(20px,4vw,40px);box-shadow:0 10px 30px rgba(18,42,80,.10)}
+h1{font-size:2rem;line-height:1.15} h2{margin-top:1.6em} nav a{margin-right:14px;font-weight:700}
+.btn{display:inline-block;background:#c8102e;color:#fff!important;padding:11px 20px;border-radius:999px;text-decoration:none;font-weight:700}
+input,textarea,select{width:100%;padding:11px;border:1.5px solid #d8e0ea;border-radius:10px;font:inherit;margin:6px 0 14px}
+label{font-weight:700} .note{background:#eef2f7;border-radius:12px;padding:14px 18px}
+@media(prefers-color-scheme:dark){body{background:#0d141d;color:#eef3f8}main{background:#16202d}.note{background:#1c2a3a}}</style></head>
+<body><header><div class="wrap"><strong><a href="/" style="color:#fff;text-decoration:none">Help Nepali NZ</a></strong>
+<nav><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav></div></header>
+<main class="wrap">
+<h1>Contact Us</h1>
+<p>We are glad to hear from you — especially if a listing is wrong, a Nepali shop or restaurant is missing, a guide confused you, or you have a question the site should answer for the next family arriving in New Zealand.</p>
+<h2>Fastest way: Friend Finder</h2>
+<p>Our community contact and chat runs through Sathi Khojak Friend Finder, where Nepali people near you can also help. Sign up there, create your profile, and message the community directly.</p>
+<p><a class="btn" href="https://pdfhunterr.com/sathi.html?v=20261225stay&amp;ffv=9">Open Friend Finder — sign up &amp; connect</a></p>
+<h2>Write your message here</h2>
+<p>This form works in your browser and copies your message, ready to paste into Friend Finder or your Nepali community group. Nothing you type here is stored on this website.</p>
+<label for="cName">Your name or nickname</label><input id="cName" placeholder="e.g. Sita, Hamilton">
+<label for="cKind">What is this about?</label><select id="cKind"><option>Correct a listing</option><option>Add a Nepali business</option><option>Question about a guide</option><option>Privacy question</option><option>Something else</option></select>
+<label for="cMsg">Your message</label><textarea id="cMsg" rows="6" placeholder="Write in English or Nepali — both are welcome."></textarea>
+<p><button class="btn" type="button" id="cCopy" style="border:0;cursor:pointer">Copy my message to share</button></p>
+<p id="cNote" aria-live="polite"></p>
+<h2>Before you write</h2>
+<ul><li><strong>Visa problem?</strong> We cannot give immigration advice. See the licensed Nepali advisers on the home page and check their licence on the IAA register.</li>
+<li><strong>Urgent safety issue?</strong> Call 111 in an emergency in New Zealand.</li>
+<li><strong>Business listing change?</strong> Tell us the business name, city, and what changed (hours, phone, closed) so we can update it quickly.</li></ul>
+<script>
+document.getElementById('cCopy').addEventListener('click',function(){
+ var t='Help Nepali NZ — '+document.getElementById('cKind').value+'\nFrom: '+(document.getElementById('cName').value||'a visitor')+'\n\n'+document.getElementById('cMsg').value;
+ function done(){document.getElementById('cNote').textContent='Copied. Paste it into Friend Finder or your Nepali community group.';}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){document.getElementById('cNote').textContent='Copy did not work — please select and copy your message manually.';}ta.remove();}
+});
+</script></main>
+<footer><div class="wrap"><p><strong>Nepali in NZ Help</strong> — general community information only, not immigration, legal or financial advice.</p>
+<p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Disclaimer</a> · <a href="https://helpnepalinz.goatcounter.com/">Visitor stats</a></p></div></footer>
+<script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
