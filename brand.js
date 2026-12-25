@@ -1,0 +1,3 @@
+(function(){if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});}
+var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;var b=document.getElementById('installBtn');if(b)b.hidden=false;});
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='installBtn'&&deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;e.target.hidden=true});}});})();

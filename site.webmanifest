@@ -10,12 +10,14 @@
   {
    "src": "/favicon-48x48.png?v=20261226",
    "sizes": "48x48",
-   "type": "image/png"
+   "type": "image/png",
+   "purpose": "any"
   },
   {
    "src": "/favicon-96x96.png?v=20261226",
    "sizes": "96x96",
-   "type": "image/png"
+   "type": "image/png",
+   "purpose": "any"
   },
   {
    "src": "/icon-192.png?v=20261226",
@@ -28,6 +30,40 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
+  }
+ ],
+ "id": "/",
+ "description": "Free help for Nepali people in New Zealand: jobs, rooms, businesses, guides and immigration news.",
+ "shortcuts": [
+  {
+   "name": "Jobs",
+   "url": "/jobs.html",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Rooms",
+   "url": "/rooms.html",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Guides",
+   "url": "/guides.html",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
   }
  ]
 }

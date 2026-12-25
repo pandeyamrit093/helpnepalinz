@@ -1,0 +1,41 @@
+MERGE into existing Realtime Database rules for project pdfhunterr-sathi — do NOT replace whole rules (Friend Finder must stay).
+Replace the existing "helpnz" node with this expanded one (posts/reports unchanged in behaviour, plus contact/stories/admin):
+
+"helpnz": {
+  "admins": { ".read": false, ".write": false },
+  "posts": {
+    ".read": true,
+    "$id": {
+      ".write": "auth != null && ((!data.exists() && newData.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && !newData.exists() && data.child('uid').val() === auth.uid) || root.child('helpnz/admins').child(auth.uid).val() === true)",
+      ".validate": "newData.hasChildren(['type','title','city','details','uid','t']) && newData.child('title').isString() && newData.child('title').val().length <= 90 && newData.child('details').isString() && newData.child('details').val().length <= 700 && newData.child('city').isString() && newData.child('city').val().length <= 60"
+    }
+  },
+  "reports": {
+    ".read": "auth != null && root.child('helpnz/admins').child(auth.uid).val() === true",
+    "$id": {
+      ".write": "(auth != null && !data.exists() && newData.child('uid').val() === auth.uid) || (auth != null && root.child('helpnz/admins').child(auth.uid).val() === true)",
+      ".validate": "newData.hasChildren(['post','uid','t'])"
+    }
+  },
+  "contact": {
+    ".read": "auth != null && root.child('helpnz/admins').child(auth.uid).val() === true",
+    "$id": {
+      ".write": "(auth != null && !data.exists() && newData.child('uid').val() === auth.uid) || (auth != null && root.child('helpnz/admins').child(auth.uid).val() === true && !newData.exists())",
+      ".validate": "newData.hasChildren(['name','message','uid','t']) && newData.child('name').isString() && newData.child('name').val().length <= 60 && newData.child('message').isString() && newData.child('message').val().length <= 1000"
+    }
+  },
+  "stories": {
+    ".read": true,
+    "$id": {
+      ".write": "(auth != null && !data.exists() && newData.child('uid').val() === auth.uid && newData.child('status').val() === 'pending') || (auth != null && root.child('helpnz/admins').child(auth.uid).val() === true)",
+      ".validate": "newData.hasChildren(['name','city','story','status','uid','t']) && newData.child('name').isString() && newData.child('name').val().length <= 40 && newData.child('city').isString() && newData.child('city').val().length <= 40 && newData.child('story').isString() && newData.child('story').val().length <= 800 && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'approved')"
+    }
+  }
+}
+
+Steps (owner, in Firebase Console):
+1. Realtime Database > Rules > replace helpnz node with above > Publish.
+2. Authentication > enable Email/Password (and Google if wanted). Create/sign in the owner account on https://helpnepalinz.com/admin.html — it shows the UID.
+3. Realtime Database > Data > helpnz > admins > add child: key = owner UID, value = true. (Only the owner can do this in Console; admins node is locked in rules.)
+4. Reload admin.html: reports, posts, stories, contact should load; approve/delete works.
+Note: story approve updates only status child; validate runs on the story node, existing fields remain, so it passes.
