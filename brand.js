@@ -1,3 +1,3 @@
 (function(){if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});}
-var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;var b=document.getElementById('installBtn');if(b)b.hidden=false;});
-document.addEventListener('click',function(e){if(e.target&&e.target.id==='installBtn'&&deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;e.target.hidden=true});}});})();
+var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('#installBtn,#installTopLink'):null;if(!t)return;if(deferred){e.preventDefault();deferred.prompt();deferred.userChoice.then(function(){deferred=null});}else{e.preventDefault();alert('To install: tap the ⋮ menu in Chrome (top right), then tap "Add to Home screen" / "Install app". On iPhone: tap Share, then "Add to Home Screen".');}});})();
