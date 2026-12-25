@@ -478,9 +478,24 @@ section.block{padding:26px 0 6px}
 }
 </style>
 <section id="easy8" aria-label="Easy help">
-<div class="e-card"><h2>🔎 Search — direct answer</h2>
-<input id="easyQ" placeholder="Type: room, job, work visa, IRD, bank, SIM, momo…">
-<div class="e-row"><button class="e-btn" id="easyGo">Search</button>
+<div class="e-card gsearch-card"><style>
+.gsearch{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #dfe1e5;border-radius:999px;padding:6px 8px 6px 18px;box-shadow:0 1px 6px rgba(32,33,36,.18)}
+.gsearch:focus-within{box-shadow:0 2px 10px rgba(32,33,36,.28)}
+.gsearch .gs-ico{color:#9aa0a6;font-size:1.15rem;flex:0 0 auto}
+#easy8 .gsearch input{flex:1;min-width:0;width:auto;border:0!important;outline:0;padding:10px 6px;margin:0;font-size:17px;background:transparent}
+.gs-btn{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:1.25rem;cursor:pointer;color:#5f6368;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.gs-btn:active{background:#f1f3f4}
+#gsClear{display:none;font-size:1.5rem;line-height:1}
+#gsMic.listening{background:#fce8e6;color:#c5221f}
+#easyGo{flex:0 0 auto;border-radius:999px;min-height:44px}
+.gtabs{display:flex;gap:2px;overflow-x:auto;margin:14px 2px 4px;border-bottom:1px solid #e8edf3;-webkit-overflow-scrolling:touch}
+.gtab{appearance:none;border:0;background:transparent;font:inherit;font-size:16px;color:#5f6368;padding:10px 16px;min-height:48px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
+.gtab[aria-selected="true"]{color:#1a73e8;font-weight:700;border-bottom-color:#1a73e8}
+@media(max-width:480px){.gtab{padding:10px 12px}#easyGo{padding:10px 14px}}
+</style>
+<div class="gsearch" role="search"><span class="gs-ico" aria-hidden="true">🔍</span><input id="easyQ" type="search" autocomplete="off" aria-label="Search Help Nepali NZ" placeholder="Search room, job, visa, IRD, momo…"><button class="gs-btn" id="gsClear" type="button" aria-label="Clear search">×</button><button class="gs-btn" id="gsMic" type="button" aria-label="Voice search">🎤</button><button class="e-btn" id="easyGo" type="button">Search</button></div>
+<div class="gtabs" role="tablist" aria-label="Search sections"><button class="gtab" type="button" role="tab" data-scope="all" aria-selected="true">All</button><button class="gtab" type="button" role="tab" data-scope="rooms" aria-selected="false">Rooms</button><button class="gtab" type="button" role="tab" data-scope="jobs" aria-selected="false">Jobs</button><button class="gtab" type="button" role="tab" data-scope="guides" aria-selected="false">Guides</button><button class="gtab" type="button" role="tab" data-scope="business" aria-selected="false">Business</button></div>
+<div class="e-row" style="margin-top:10px">
 <button class="e-btn alt cityBtn" data-city="Hamilton">Hamilton</button><button class="e-btn alt cityBtn" data-city="Auckland">Auckland</button><button class="e-btn alt cityBtn" data-city="Wellington">Wellington</button><button class="e-btn alt cityBtn" data-city="Christchurch">Christchurch</button></div>
 <p id="cityNote"></p><div id="easyAnswer"></div></div>
 
@@ -973,7 +988,7 @@ footer.gfooter{background:#303134;color:#e8eaed;padding:36px 16px calc(104px + e
 <p class="gfoot-loc"><span class="gfoot-dot" aria-hidden="true"></span><strong>Hamilton, New Zealand</strong> <span class="gfoot-muted">— free help for Nepali people</span></p>
 <nav class="gfoot-nav" aria-label="Footer"><a href="/guides.html">Help</a><a href="/contact.html#feedback">Send feedback</a></nav>
 <nav class="gfoot-nav" aria-label="About this site"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
-<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats</a> · v2026.12.26-footer-searches</p>
+<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats</a> · v2026.12.26-gsearch</p>
 </div></footer><!-- HELP-NZ-IMPROVEMENTS-2026-12-25 -->
 <style>
 #hnz{max-width:1100px;margin:24px auto;padding:16px;font-family:system-ui,sans-serif}
@@ -1034,9 +1049,9 @@ show(help[saved]?saved:'work');
 </script><script id="easy8js">
 (function(){
 var answers=[[/room|rent|house|flat/i,'Rooms: see community posts and rooms section. Never pay before viewing.','#community-posts','Open rooms/posts'],[/partner|dependent|wife|husband|spouse/i,'Partner & Dependent: partner student vs worker, visitor to partner work, dependent child, documents.','/partner-dependent.html','Open Partner & Dependent'],[/work visa|working visa|aewv|change employer|job change|visitor visa/i,'Work Visa job checker: type chef/dairy/caregiver/IT — skill level, Green List tier, residency path.','/work-visa.html#job-checker','Open Work Visa help'],[/student|study|subject|course|post.?study|diploma|bachelor|master|nursing|cookery/i,'Student study checker: type your subject + level — Green List tier, post-study work years, residency path.','/student-visa.html#study-checker','Open study checker'],[/job|work|cleaner|farm/i,'Jobs: see jobs board and community posts. Check visa work hours first.','#jobs','Open jobs'],[/ird|tax number/i,'IRD number: apply free on IRD website after bank account/address proof. See new guides.','#new-guides','IRD guide'],[/bank/i,'Bank account: passport, visa, NZ address proof. See new guides.','#new-guides','Bank guide'],[/sim|mobile|phone/i,'SIM: Spark, One NZ, 2degrees shops with passport. See new guides.','#new-guides','SIM guide'],[/visa|immigration/i,'Immigration news daily + licensed advisers. General info only, not advice.','#immigration-news','Immigration news'],[/momo|restaurant|shop|grocery/i,'Nepali shops, restaurants & momo carts by city.','#nepali-shops','Open shops'],[/study|wintec|institute/i,'Study institutes by city with official links.','#study-providers','Open study'],[/emergency|police|health|sick/i,'Danger now call 111. Health advice Healthline 0800 611 116 free 24/7.','tel:111','Call 111']];
-function search(){var q=document.getElementById('easyQ').value,a=document.getElementById('easyAnswer');for(var i=0;i<answers.length;i++){if(answers[i][0].test(q)){a.style.display='block';a.innerHTML='<strong>'+answers[i][1]+'</strong><br><a class="e-btn" style="margin-top:8px" href="'+answers[i][2]+'">'+answers[i][3]+'</a>';return}}a.style.display='block';a.textContent='Try: room, job, IRD, bank, SIM, visa, momo, study.'}
+function search(){var q=document.getElementById('easyQ').value,a=document.getElementById('easyAnswer');var sc=window.hnzScope||'all';if(sc!=='all'){try{localStorage.setItem('hnzQ',q)}catch(e){}location.href={rooms:'/rooms.html',jobs:'/jobs.html',guides:'/guides.html',business:'/business.html'}[sc]+(q.trim()?'?q='+encodeURIComponent(q.trim()):'');return}for(var i=0;i<answers.length;i++){if(answers[i][0].test(q)){a.style.display='block';a.innerHTML='<strong>'+answers[i][1]+'</strong><br><a class="e-btn" style="margin-top:8px" href="'+answers[i][2]+'">'+answers[i][3]+'</a>';return}}a.style.display='block';a.textContent='Try: room, job, IRD, bank, SIM, visa, momo, study.'}
 document.getElementById('easyGo').onclick=search;document.getElementById('easyQ').addEventListener('keydown',function(e){if(e.key==='Enter')search()});
-document.querySelectorAll('.cityBtn').forEach(function(b){b.onclick=function(){var c=b.dataset.city;localStorage.setItem('hnzCity',c);document.getElementById('cityNote').textContent='Showing help for '+c+'. Posts/business search set to '+c+'.';var s=document.getElementById('hnzSearch');if(s){s.value=c;s.dispatchEvent(new Event('input',{bubbles:true}))}var m=document.getElementById('hnzMap');if(m)m.href='https://www.google.com/maps/search/Nepali+restaurant+'+encodeURIComponent(c)+'+NZ';document.getElementById('easyQ').value=c;}});
+document.querySelectorAll('.cityBtn').forEach(function(b){b.onclick=function(){var c=b.dataset.city;localStorage.setItem('hnzCity',c);document.getElementById('cityNote').textContent='Showing help for '+c+'. Posts/business search set to '+c+'.';var s=document.getElementById('hnzSearch');if(s){s.value=c;s.dispatchEvent(new Event('input',{bubbles:true}))}var m=document.getElementById('hnzMap');if(m)m.href='https://www.google.com/maps/search/Nepali+restaurant+'+encodeURIComponent(c)+'+NZ';var eq=document.getElementById('easyQ');eq.value=c;eq.dispatchEvent(new Event('input',{bubbles:true}));}});
 var savedCity=localStorage.getItem('hnzCity');if(savedCity)document.getElementById('cityNote').textContent='Your city: '+savedCity;
 // voice buttons on reader + guides
 function speak(text,lang){if(!('speechSynthesis' in window)){alert('Voice not supported on this phone browser.');return}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text.slice(0,1200));u.lang=lang;u.rate=.92;speechSynthesis.speak(u)}
@@ -1848,5 +1863,28 @@ form.addEventListener('submit',function(ev){
 });
 })();
 </script>
+<script id="gsearchJs">(function(){
+var q=document.getElementById('easyQ'),clear=document.getElementById('gsClear'),mic=document.getElementById('gsMic'),ans=document.getElementById('easyAnswer');
+window.hnzScope='all';
+function sync(){clear.style.display=q.value?'inline-flex':'none'}
+q.addEventListener('input',sync);sync();
+clear.onclick=function(){q.value='';sync();ans.style.display='none';q.focus()};
+document.querySelectorAll('.gtab').forEach(function(t){t.onclick=function(){
+document.querySelectorAll('.gtab').forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false')});
+window.hnzScope=t.dataset.scope;
+if(window.hnzScope!=='all'&&!q.value.trim()){location.href={rooms:'/rooms.html',jobs:'/jobs.html',guides:'/guides.html',business:'/business.html'}[window.hnzScope];return}
+if(q.value.trim())document.getElementById('easyGo').click();else q.focus();
+}});
+mic.onclick=function(){
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){ans.style.display='block';ans.textContent='🎤 Voice search is not supported on this browser — please type your search.';return}
+var r=new SR();r.lang='en-NZ';r.interimResults=false;
+mic.classList.add('listening');ans.style.display='block';ans.textContent='🎤 Listening… speak now (room, job, visa…)';
+r.onresult=function(e){q.value=e.results[0][0].transcript;sync();document.getElementById('easyGo').click()};
+r.onerror=function(){ans.style.display='block';ans.textContent='🎤 Could not hear that — please try again or type.'};
+r.onend=function(){mic.classList.remove('listening')};
+try{r.start()}catch(e){mic.classList.remove('listening')}
+};
+})();</script>
 </body>
 </html>
