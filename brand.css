@@ -68,3 +68,6 @@ a{color:var(--blue)}
 .hnz-drawer-ver{color:#7a8794;font-size:13px;text-align:center;margin:16px 0 0}
 body.hnz-drawer-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.hnz-drawer{transition:none}}
+
+/* Improvements v2026.12.26: Nepali floating button must not cover drawer */
+body.hnz-drawer-open #hnzLangFloat{display:none!important}
