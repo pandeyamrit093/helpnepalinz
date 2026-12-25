@@ -1374,7 +1374,7 @@ document.getElementById('advCopy').addEventListener('click',function(){
 <!-- HELP-NZ-IMPROVEMENTS-2026-12-25 -->
 <style>
 #hnz{max-width:1100px;margin:24px auto;padding:16px;font-family:system-ui,sans-serif}
-#hnz .card{background:#fff;border:1px solid #ddd;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+#hnz .card{background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 #hnz h2{font-size:1.6rem;margin:.2em 0}#hnz h3{margin:.4em 0}
 #hnz input,#hnz select,#hnz textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #bbb;border-radius:10px;font-size:16px;box-sizing:border-box}
 #hnz button,.hnz-btn{display:inline-block;background:#0b6e4f;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-size:16px;margin:6px 6px 6px 0;text-decoration:none;cursor:pointer}
@@ -1384,7 +1384,7 @@ document.getElementById('advCopy').addEventListener('click',function(){
 @media(max-width:600px){#hnz{padding:10px}#hnz h2{font-size:1.35rem}}
 </style>
 <button id="hnzLang" type="button">नेपाली / English</button>
-<section id="hnz">
+<section id="hnz"><nav class="hnz-chips" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"><a class="hnz-btn" href="#daily">☀️ Today</a><a class="hnz-btn" href="#community-posts">🏠 Rooms · Jobs · Business</a><a class="hnz-btn" href="#new-guides">📘 New guides</a><a class="hnz-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=Help%20Nepali%20NZ%20https%3A%2F%2Fhelpnepalinz.com">WhatsApp share</a></nav>
 <div class="card" id="daily">
 <h2 data-en="Today in Hamilton" data-ne="आज ह्यामिल्टनमा">Today in Hamilton</h2>
 <div class="grid">
@@ -1415,14 +1415,14 @@ document.getElementById('advCopy').addEventListener('click',function(){
 
 <div class="card" id="new-guides">
 <h2 data-en="New guides: first weeks in NZ" data-ne="नयाँ गाइड: NZ मा पहिलो हप्ताहरू">New guides: first weeks in NZ</h2>
-<div class="grid">
+<details><summary style="font-size:18px;padding:10px 0;cursor:pointer">Tap to open 5 guides — IRD · Bank · SIM · Driving · School</summary><div class="grid">
 <article><h3>IRD number</h3><p>You need an IRD number to work and pay tax correctly. Apply free through Inland Revenue after you arrive; you will need identity and immigration details. Give the number only to your employer and bank — never post it publicly. If tax is taken at a higher “no-notification” rate, fixing your IRD/tax code usually stops that for future pay.</p><p><a target="_blank" rel="noopener" href="https://www.ird.govt.nz/managing-my-tax/ird-numbers">Official IRD guide</a></p></article>
 <article><h3>Bank account</h3><p>Compare everyday accounts with no monthly fee. Banks usually ask for passport, visa/address proof, and IRD number later. Book an appointment if online opening fails. Never share internet-banking passwords or codes — a real bank will not ask for them by message.</p><p><a target="_blank" rel="noopener" href="https://www.sorted.org.nz/guides/kiwisaver-and-investing/bank-accounts/">Sorted bank guide</a></p></article>
 <article><h3>SIM & mobile</h3><p>Prepaid SIMs from Spark, One NZ and 2degrees are easy to start; check coverage where you live and work before a long plan. Keep your number when changing provider. Watch data limits — home Wi-Fi and downloads on Wi-Fi save money.</p></article>
 <article><h3>Driving licence</h3><p>Drive only if your overseas licence is valid for NZ and you carry it (with an approved translation if it is not in English). Long-term residents must convert to an NZ licence and may need theory/practical tests depending on country. Check Waka Kotahi before driving for work.</p><p><a target="_blank" rel="noopener" href="https://www.nzta.govt.nz/driver-licences/new-residents-and-visitors/">Waka Kotahi guide</a></p></article>
 <article><h3>School enrolment</h3><p>Children usually enrol at a local school in its enrolment zone. Schools ask for birth certificate/passport, visa, immunisation record and proof of address. Ask the school office what they need and whether ESOL English support is available. Enrol early — zones and spaces fill.</p><p><a target="_blank" rel="noopener" href="https://www.education.govt.nz/school/student-support/enrolling-at-school/">Ministry of Education</a></p></article>
 <article><h3>Share these guides</h3><p>Send this page to a Nepali friend who just arrived.</p><p><a class="hnz-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=Help%20Nepali%20NZ%20guides%3A%20IRD%2C%20bank%2C%20SIM%2C%20driving%2C%20school%20https%3A%2F%2Fhelpnepalinz.com%2F%23new-guides">WhatsApp share</a></p></article>
-</div></div>
+</div></details></div>
 </section>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
