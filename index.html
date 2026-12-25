@@ -416,6 +416,53 @@ footer p{max-width:72ch;font-size:.94rem}
 #photoPreview{max-width:100%;border-radius:12px;display:none;margin-top:8px}
 @media(max-width:480px){#easy8{padding:0 10px}#easy8 .e-card{padding:14px}.e-btn{flex:1 1 auto}}
 </style>
+
+<style id="visaPickerCss">
+#visaPicker{max-width:980px;margin:14px auto 0;padding:0 14px;color:#17202b;color-scheme:light}
+#visaPicker .vp-card{background:#fff;border:2px solid #123a7d;border-radius:18px;padding:16px;box-shadow:0 4px 18px rgba(18,38,63,.10)}
+#visaPicker h2{color:#12263f;font-size:22px;margin:0 0 4px}#visaPicker .vp-sub{color:#43566c;margin:0 0 12px}
+#visaPicker .vp-row{display:flex;flex-wrap:wrap;gap:8px}
+#visaPicker .vp-chip{appearance:none;border:1.5px solid #123a7d;background:#e8eef7;color:#123a7d;font-weight:800;font-size:16px;padding:11px 16px;border-radius:999px;min-height:48px;cursor:pointer}
+#visaPicker .vp-chip[aria-pressed="true"]{background:#c8102e;border-color:#c8102e;color:#fff}
+#visaPicker .vp-panel{margin-top:14px;background:#f4f6f8;border:1px solid #d8e0ea;border-radius:14px;padding:14px;color:#17202b}
+#visaPicker .vp-panel h3{color:#12263f;margin:0 0 8px;font-size:19px}#visaPicker .vp-panel li{margin:6px 0;color:#2b3d52}
+#visaPicker .vp-link{display:inline-flex;align-items:center;background:#123a7d;color:#fff!important;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px;min-height:48px;margin:8px 6px 0 0}
+#visaPicker .vp-link.alt{background:#e8eef7;color:#123a7d!important}
+@media(max-width:480px){#visaPicker .vp-chip{flex:1 1 30%;padding:11px 8px}}
+</style>
+<section id="visaPicker" aria-label="Choose your visa">
+<div class="vp-card"><h2>🛂 Which visa are you on?</h2><p class="vp-sub">Tap one — help for your visa shows here. <span lang="ne">तपाईं कुन भिसामा हुनुहुन्छ?</span></p>
+<div class="vp-row" role="group" aria-label="Visa type">
+<button type="button" class="vp-chip" data-visa="student" aria-pressed="false">🎓 Student</button>
+<button type="button" class="vp-chip" data-visa="work" aria-pressed="false">💼 Work</button>
+<button type="button" class="vp-chip" data-visa="visitor" aria-pressed="false">🧳 Visitor</button>
+<button type="button" class="vp-chip" data-visa="dependent" aria-pressed="false">👧 Dependent</button>
+<button type="button" class="vp-chip" data-visa="partner" aria-pressed="false">💑 Partner</button>
+<button type="button" class="vp-chip" data-visa="residence" aria-pressed="false">🏡 Residence</button>
+<button type="button" class="vp-chip" data-visa="unsure" aria-pressed="false">❓ Not sure</button>
+</div>
+<div class="vp-panel" id="visaPanel" aria-live="polite"></div>
+</div></section>
+<script id="visaPickerJs">
+(function(){
+var help={
+student:{t:'🎓 Student visa help',items:['Work only the hours your visa conditions allow — check your eVisa letter.','Keep studying full-time and keep attendance/results safe.','Plan early: Post-Study Work Visa, expiry date, passport expiry.','Need a job or room? Use the boards below — never pay a fee to get a job.'],links:[['Student guides','/guides.html'],['Jobs','/jobs.html'],['Immigration news','#immigration-news']]},
+work:{t:'💼 Work visa help',items:['Same minimum rights as NZ workers: written agreement, paid every hour, breaks, leave.','Changing employer/job? Do not start until INZ approves if your visa names the employer.','Set your expiry reminder and checklist — apply at least 1 month before expiry.','Pay problem or exploitation? Employment NZ 0800 20 90 20.'],links:[['Open Work Visa help','/work-visa.html'],['Change employer','/work-visa.html#change'],['Expiry checklist','/work-visa.html#expiry']]},
+visitor:{t:'🧳 Visitor visa help',items:['You cannot work on a visitor visa.','Short study usually up to 3 months in 12 months — longer needs a student visa.','Leave before your visa expires, or apply in time for another visa.','Visiting family? Partner/children visitor rules are on the Work Visa page.'],links:[['Visitor visa section','/work-visa.html#visitor'],['Rooms','/rooms.html'],['Emergency numbers','#easy8']]},
+dependent:{t:'👧 Dependent child help',items:['Child of a Worker Visitor Visa — joins parent, study up to 3 months.','School-age and studying longer? Dependent Child Student Visa.','Usually aged 19 or younger, single, financially reliant on parent(s).','Check the child expiry date too — family visas often end together.'],links:[['Dependent section','/work-visa.html#partner'],['School guide','/guides.html'],['Expiry checklist','/work-visa.html#expiry']]},
+partner:{t:'💑 Partner visa help',items:['Partner of a Worker Work Visa may give open work rights — depends on worker pay/job.','Partner Visitor Visa: live together, but no work rights.','Keep living-together evidence: same address, bills, bank, photos, messages.','AEWV family support depends on pay, skill level and job type — check INZ.'],links:[['Partner section','/work-visa.html#partner'],['Jobs','/jobs.html'],['Residence path','/work-visa.html#residence']]},
+residence:{t:'🏡 Residence path help',items:['Check Green List, Skilled Migrant Category, Care/Transport and Partnership pathways.','Keep agreements, payslips, IRD summary, English test and police certificates ready.','Pay rate, skill level and occupation lists matter and change.','General information only — get licensed advice for your case.'],links:[['Residence pathways','/work-visa.html#residence'],['Immigration news','#immigration-news'],['Guides','/guides.html']]},
+unsure:{t:'❓ Not sure which visa?',items:['Check your eVisa letter or visa label — it shows visa type, conditions and expiry.','Do not work or study outside those conditions.','For your own case, use a licensed immigration adviser or lawyer.','Daily official immigration news is below on this page.'],links:[['Immigration news','#immigration-news'],['Work Visa help','/work-visa.html'],['Guides','/guides.html']]}
+};
+var panel=document.getElementById('visaPanel'),chips=document.querySelectorAll('#visaPicker .vp-chip');
+function show(key){var h=help[key]||help.unsure;chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.visa===key?'true':'false')});
+panel.innerHTML='<h3>'+h.t+'</h3><ul>'+h.items.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul>'+h.links.map(function(l,i){return '<a class="vp-link'+(i?' alt':'')+'" href="'+l[1]+'">'+l[0]+' →</a>'}).join('')+'<p style="color:#43566c;font-size:.92rem;margin:10px 0 0">General information only, not immigration advice. v2026.12.26-visapicker</p>';
+try{localStorage.setItem('hnzVisaType',key)}catch(e){}}
+chips.forEach(function(c){c.addEventListener('click',function(){show(c.dataset.visa)})});
+var saved='work';try{saved=localStorage.getItem('hnzVisaType')||'work'}catch(e){}
+show(help[saved]?saved:'work');
+})();
+</script>
 <section id="proNav" style="max-width:980px;margin:14px auto 0;padding:0 14px"><div style="background:#fff;border:1px solid #d8e0ea;border-radius:18px;padding:14px;box-shadow:0 4px 18px rgba(18,38,63,.08)"><strong style="color:#12263f">Explore Help Nepali NZ</strong><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
 <a href="/jobs.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">💼 Jobs</a><a href="/rooms.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">🏠 Rooms</a><a href="/business.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">🍜 Business</a><a href="/guides.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">📘 Guides</a><a href="/work-visa.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">🛂 Work Visa</a><a href="/stories.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">💬 Community stories</a><button id="installBtn" hidden style="background:#c8102e;color:#fff;border:0;font-weight:800;padding:11px 16px;border-radius:999px;min-height:44px;cursor:pointer">📲 Install app</button></div></div></section><section id="easy8" aria-label="Easy help">
 <div class="e-card"><h2>🔎 Search — direct answer</h2>
