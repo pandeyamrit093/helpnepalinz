@@ -398,6 +398,7 @@ footer p{max-width:72ch;font-size:.94rem}
       <button class="need" data-filter="Visa" aria-pressed="false">Visa questions</button>
       <button class="need" data-filter="Study" aria-pressed="false">Study</button>
       <button class="need" data-filter="Family" aria-pressed="false">Family life</button>
+      <a class="need" href="#immigration-news" style="text-decoration:none">Immigration News — daily update</a>
       <a class="need" href="#immigration-advisers" style="text-decoration:none">Visa problem? Nepali immigration advisers</a>
       <a class="need" href="#jobs" style="text-decoration:none">Jobs board</a>
       <a class="need" href="#rooms" style="text-decoration:none">I need a room / I have a vacant room</a>
@@ -433,6 +434,36 @@ footer p{max-width:72ch;font-size:.94rem}
       </div>
     </article>
   </section>
+
+  
+  <section class="block" id="immigration-news">
+    <div class="sec-head"><h2>Immigration News — daily update</h2><span class="nepali">अध्यागमन समाचार — दैनिक अपडेट</span></div>
+    <p class="sec-sub">Checked every morning from official sources only — <strong>Immigration New Zealand</strong> and <strong>Beehive (NZ Government)</strong>. Simple English first, Nepali below. <span id="newsUpdated"></span></p>
+    <div class="dir-grid" id="newsGrid"></div>
+    <div class="notice" style="margin-top:16px"><strong>Not immigration advice:</strong> this is general information only, in our own simple words. Rules change and every case is different. Always read the official source link, and for your own visa talk to Immigration New Zealand or a licensed immigration adviser. <span class="nepali">यो सामान्य जानकारी मात्र हो, अध्यागमन सल्लाह होइन। आफ्नो भिसाका लागि आधिकारिक स्रोत पढ्नुहोस् र licensed adviser सँग कुरा गर्नुहोस्।</span></div>
+  </section>
+<script>
+(function(){
+  var FALLBACK = [{"date": "2026-12-15", "date_label": "15 December 2026", "tag": "Fees", "title": "Visa Application Centre fee rising in Nepal from 1 January 2027", "summary_en": "Immigration New Zealand says the service fee at some Visa Application Centres (VACs) changes from 1 January 2027, and Nepal is on the list of countries where the fee goes up. Before you apply, check the exact fee with the official INZ fee tool or the VAC website so you do not pay the wrong amount.", "summary_ne": "१ जनवरी २०२७ देखि केही Visa Application Centre (VAC) को सेवा शुल्क बदलिन्छ, र नेपाल पनि शुल्क बढ्ने देशको सूचीमा छ। आवेदन दिनुअघि INZ को आधिकारिक fee tool वा VAC वेबसाइटमा सही शुल्क जाँच्नुहोस्।", "source_name": "Immigration New Zealand", "source_url": "https://www.immigration.govt.nz/about-us/news-centre/vac-service-fee-increases-in-january-2027/"}, {"date": "2026-11-23", "date_label": "Effective 23 November 2026", "tag": "Study / Work", "title": "New Short-Term Graduate Work Visa and wider Post-Study Work Visa", "summary_en": "From 23 November 2026 there is a new Short-Term Graduate Work Visa: up to six months for some graduates with a Level 5 to 7 qualification studied full-time in New Zealand for at least 24 weeks, if the qualification does not qualify for a Post-Study Work Visa. The Post-Study Work Visa also now covers some Level 7 Graduate Diploma holders who also hold a bachelor's degree. You generally need NZ$5,000 available and must apply within 3 months after your student visa ends. Check your own qualification on the official INZ page before you plan.", "summary_ne": "२३ नोभेम्बर २०२६ देखि नयाँ Short-Term Graduate Work Visa आएको छ: Level 5–7 योग्यता न्यूजिल्यान्डमा कम्तीमा २४ हप्ता full-time पढेका केही स्नातकले ६ महिनासम्म पाउन सक्छन्, यदि त्यो योग्यताले Post-Study Work Visa नदिने भए। Bachelor's degree पनि भएका केही Level 7 Graduate Diploma धारकका लागि Post-Study Work Visa पनि खुला भएको छ। सामान्यतया NZ$5,000 रकम र student visa सकिएको ३ महिनाभित्र आवेदन चाहिन्छ। योजना बनाउनुअघि INZ को आधिकारिक पेजमा आफ्नो योग्यता जाँच्नुहोस्।", "source_name": "Immigration New Zealand", "source_url": "https://www.immigration.govt.nz/visas/post-study-work-visa/"}, {"date": "2026-10-27", "date_label": "Effective 27 October 2026", "tag": "Student visa", "title": "Student visa changes: work hours, English, and provider checks", "summary_en": "From 27 October 2026, new Master's-by-research students have the standard student work limit: up to 25 hours a week while studying and full-time in scheduled holidays. Immigration officers can look more closely at English ability, and INZ can suspend processing for applications linked to an education provider being investigated. Some short-course student visas can now expire two months after the course end date instead of one month.", "summary_ne": "२७ अक्टोबर २०२६ देखि नयाँ Master's-by-research विद्यार्थीका लागि पनि सामान्य नियम लागू हुन्छ: पढ्दा हप्तामा २५ घण्टासम्म र छुट्टीमा full-time काम। अंग्रेजी क्षमतामा बढी ध्यान दिइन सक्छ, र अनुसन्धानमा परेको education provider सँग जोडिएका आवेदनको प्रक्रिया INZ ले रोक्न सक्छ। केही छोटो course का student visa अब course सकिएको दुई महिनापछि सकिन सक्छन्।", "source_name": "Immigration New Zealand (Amendment Circular 2026-32)", "source_url": "https://www.immigration.govt.nz/assets/inz/documents/amendment-circulars/Amendment-Circular-2026-32.pdf"}];
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function render(items, updated){
+    var g=document.getElementById('newsGrid'); if(!g) return;
+    g.innerHTML = items.map(function(n){
+      return '<article class="dir-card"><span class="tag">'+esc(n.tag||'News')+' · '+esc(n.date_label||n.date||'')+'</span>'
+        + '<h3>'+esc(n.title)+'</h3><p>'+esc(n.summary_en)+'</p>'
+        + '<p class="nepali">'+esc(n.summary_ne)+'</p>'
+        + '<a class="official" href="'+esc(n.source_url)+'" target="_blank" rel="noopener">Official source: '+esc(n.source_name||'Immigration NZ')+' ↗</a></article>';
+    }).join('');
+    var u=document.getElementById('newsUpdated');
+    if(u && updated) u.textContent = 'Last checked: ' + updated + '.';
+  }
+  render(FALLBACK, '2026-12-25');
+  fetch('https://helpnepalinz.com/news.json', {cache:'no-cache'})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){ if(d && d.items && d.items.length) render(d.items, d.updated); })
+    .catch(function(){});
+})();
+</script>
 
   <section class="block" id="immigration-advisers">
     <div class="sec-head"><h2>Visa problem? Talk to a Nepali immigration adviser</h2><span class="nepali">भिसा समस्या? नेपाली अध्यागमन सल्लाहकारसँग कुरा गर्नुहोस्</span></div>
@@ -1339,6 +1370,91 @@ document.getElementById('advCopy').addEventListener('click',function(){
 })();
 
 </script>
+
+<!-- HELP-NZ-IMPROVEMENTS-2026-12-25 -->
+<style>
+#hnz{max-width:1100px;margin:24px auto;padding:16px;font-family:system-ui,sans-serif}
+#hnz .card{background:#fff;border:1px solid #ddd;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+#hnz h2{font-size:1.6rem;margin:.2em 0}#hnz h3{margin:.4em 0}
+#hnz input,#hnz select,#hnz textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #bbb;border-radius:10px;font-size:16px;box-sizing:border-box}
+#hnz button,.hnz-btn{display:inline-block;background:#0b6e4f;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-size:16px;margin:6px 6px 6px 0;text-decoration:none;cursor:pointer}
+#hnz .wa{background:#25D366;color:#063}#hnz .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+#hnz .post{border:1px solid #e3e3e3;border-radius:12px;padding:12px;margin:8px 0}
+#hnzLang{position:fixed;right:12px;bottom:12px;z-index:9999;background:#b91c1c;color:#fff;border:0;border-radius:999px;padding:12px 16px;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+@media(max-width:600px){#hnz{padding:10px}#hnz h2{font-size:1.35rem}}
+</style>
+<button id="hnzLang" type="button">नेपाली / English</button>
+<section id="hnz">
+<div class="card" id="daily">
+<h2 data-en="Today in Hamilton" data-ne="आज ह्यामिल्टनमा">Today in Hamilton</h2>
+<div class="grid">
+<div><h3>📅 Date / Patro</h3><p id="hnzDate">Loading…</p><p><a class="hnz-btn" target="_blank" rel="noopener" href="https://www.hamropatro.com/">Open Nepali Patro</a></p></div>
+<div><h3>💱 NZD → NPR</h3><p id="hnzFx">Loading exchange rate…</p><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q=1+NZD+to+NPR">Check rate</a></p></div>
+<div><h3>🌦 Hamilton weather</h3><p id="hnzWx">Loading weather…</p><p><a target="_blank" rel="noopener" href="https://www.metservice.com/towns-cities/regions/waikato/locations/hamilton">MetService Hamilton</a></p></div>
+</div></div>
+
+<div class="card" id="community-posts">
+<h2 data-en="Community posts: rooms, jobs & businesses" data-ne="समुदाय पोस्ट: कोठा, जागिर र व्यवसाय">Community posts: rooms, jobs &amp; businesses</h2>
+<p>Post a room, job, looking-for-work, or Nepali business. Only write contact details you are happy for everyone to see. Never pay before viewing a room or meeting an employer. Report bad posts.</p>
+<p id="hnzStatus">Connecting to community posts…</p>
+<form id="hnzForm">
+<select id="hnzType"><option value="room-available">Vacant room / house</option><option value="room-wanted">Looking for a room</option><option value="job-hiring">Hiring / job available</option><option value="job-wanted">Looking for work</option><option value="business">Nepali business</option></select>
+<input id="hnzTitle" maxlength="90" required placeholder="Title — e.g. Room in Hamilton East $220/week">
+<input id="hnzCity" maxlength="60" required placeholder="City / area — e.g. Hamilton East">
+<input id="hnzPrice" maxlength="40" placeholder="Rent / pay / price (optional)">
+<textarea id="hnzDetails" maxlength="700" required placeholder="Details. No passport, visa number, bank details."></textarea>
+<input id="hnzContact" maxlength="90" placeholder="Contact you choose to show (phone/email/Facebook) — optional">
+<label><input type="checkbox" id="hnzShow" style="width:auto"> Show my contact publicly</label><br>
+<button type="submit">Publish post</button>
+<a class="hnz-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=Help%20Nepali%20NZ%20-%20rooms%2C%20jobs%2C%20business%20https%3A%2F%2Fhelpnepalinz.com%2F%23community-posts">Share on WhatsApp</a>
+</form>
+<input id="hnzSearch" placeholder="Search posts / business / area…">
+<p><a id="hnzMap" class="hnz-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/Nepali+restaurant+Hamilton+NZ">Search on Google Maps</a></p>
+<div id="hnzPosts"><p>Loading posts…</p></div>
+</div>
+
+<div class="card" id="new-guides">
+<h2 data-en="New guides: first weeks in NZ" data-ne="नयाँ गाइड: NZ मा पहिलो हप्ताहरू">New guides: first weeks in NZ</h2>
+<div class="grid">
+<article><h3>IRD number</h3><p>You need an IRD number to work and pay tax correctly. Apply free through Inland Revenue after you arrive; you will need identity and immigration details. Give the number only to your employer and bank — never post it publicly. If tax is taken at a higher “no-notification” rate, fixing your IRD/tax code usually stops that for future pay.</p><p><a target="_blank" rel="noopener" href="https://www.ird.govt.nz/managing-my-tax/ird-numbers">Official IRD guide</a></p></article>
+<article><h3>Bank account</h3><p>Compare everyday accounts with no monthly fee. Banks usually ask for passport, visa/address proof, and IRD number later. Book an appointment if online opening fails. Never share internet-banking passwords or codes — a real bank will not ask for them by message.</p><p><a target="_blank" rel="noopener" href="https://www.sorted.org.nz/guides/kiwisaver-and-investing/bank-accounts/">Sorted bank guide</a></p></article>
+<article><h3>SIM & mobile</h3><p>Prepaid SIMs from Spark, One NZ and 2degrees are easy to start; check coverage where you live and work before a long plan. Keep your number when changing provider. Watch data limits — home Wi-Fi and downloads on Wi-Fi save money.</p></article>
+<article><h3>Driving licence</h3><p>Drive only if your overseas licence is valid for NZ and you carry it (with an approved translation if it is not in English). Long-term residents must convert to an NZ licence and may need theory/practical tests depending on country. Check Waka Kotahi before driving for work.</p><p><a target="_blank" rel="noopener" href="https://www.nzta.govt.nz/driver-licences/new-residents-and-visitors/">Waka Kotahi guide</a></p></article>
+<article><h3>School enrolment</h3><p>Children usually enrol at a local school in its enrolment zone. Schools ask for birth certificate/passport, visa, immunisation record and proof of address. Ask the school office what they need and whether ESOL English support is available. Enrol early — zones and spaces fill.</p><p><a target="_blank" rel="noopener" href="https://www.education.govt.nz/school/student-support/enrolling-at-school/">Ministry of Education</a></p></article>
+<article><h3>Share these guides</h3><p>Send this page to a Nepali friend who just arrived.</p><p><a class="hnz-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=Help%20Nepali%20NZ%20guides%3A%20IRD%2C%20bank%2C%20SIM%2C%20driving%2C%20school%20https%3A%2F%2Fhelpnepalinz.com%2F%23new-guides">WhatsApp share</a></p></article>
+</div></div>
+</section>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function(){
+var lang=localStorage.getItem('hnzLang')||'en';
+function applyLang(){document.querySelectorAll('#hnz [data-en]').forEach(function(e){e.textContent=lang==='ne'?e.dataset.ne:e.dataset.en;});document.documentElement.lang=lang==='ne'?'ne':'en';}
+document.getElementById('hnzLang').onclick=function(){lang=lang==='en'?'ne':'en';localStorage.setItem('hnzLang',lang);applyLang();};applyLang();
+document.getElementById('hnzDate').textContent=new Intl.DateTimeFormat('en-NZ',{timeZone:'Pacific/Auckland',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())+' (NZ time)';
+fetch('https://open.er-api.com/v6/latest/NZD').then(r=>r.json()).then(d=>{document.getElementById('hnzFx').textContent='1 NZD ≈ '+(d.rates&&d.rates.NPR?d.rates.NPR.toFixed(2):'?')+' NPR';}).catch(()=>document.getElementById('hnzFx').textContent='Rate unavailable — use Check rate link.');
+fetch('https://api.open-meteo.com/v1/forecast?latitude=-37.787&longitude=175.279&current=temperature_2m,weather_code,wind_speed_10m&timezone=Pacific%2FAuckland').then(r=>r.json()).then(d=>{var c=d.current;document.getElementById('hnzWx').textContent='Hamilton now: '+c.temperature_2m+'°C, wind '+c.wind_speed_10m+' km/h';}).catch(()=>document.getElementById('hnzWx').textContent='Weather unavailable — use MetService link.');
+var posts=[],db=null,uid=null;
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function render(){var q=(document.getElementById('hnzSearch').value||'').toLowerCase();var list=posts.filter(p=>!q||JSON.stringify(p).toLowerCase().includes(q));
+document.getElementById('hnzMap').href='https://www.google.com/maps/search/'+encodeURIComponent((q||'Nepali business')+' New Zealand');
+document.getElementById('hnzPosts').innerHTML=list.length?list.slice(0,50).map(function(p){return '<div class="post"><strong>'+esc(p.title)+'</strong><br>'+esc(p.type)+' · '+esc(p.city)+(p.price?' · '+esc(p.price):'')+'<p>'+esc(p.details)+'</p>'+(p.showContact&&p.contact?'<p>Contact: '+esc(p.contact)+'</p>':'<p>Contact via Friend Finder / post reply</p>')+'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+encodeURIComponent(p.city+' NZ')+'">Map</a> · <a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(p.title+' '+p.city+' https://helpnepalinz.com/#community-posts')+'">WhatsApp</a> · <button type="button" data-report="'+esc(p.id)+'">Report</button></div>';}).join(''):'<p>No posts yet — be the first.</p>';
+document.querySelectorAll('[data-report]').forEach(function(b){b.onclick=function(){if(db&&uid){db.ref('helpnz/reports').push({post:b.dataset.report,uid:uid,t:Date.now()}).then(()=>alert('Reported. Thank you.')).catch(()=>alert('Report could not be sent yet.'));}}});}
+document.getElementById('hnzSearch').oninput=render;
+try{
+firebase.initializeApp({apiKey:"AIzaSyCu8sH0vBu61EcBWweHHKAd7T1lZND-wsI",authDomain:"pdfhunterr-sathi.firebaseapp.com",databaseURL:"https://pdfhunterr-sathi-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"pdfhunterr-sathi",appId:"1:422427370911:web:800eaed008a2f030ec09aa"});
+firebase.auth().signInAnonymously().then(function(u){uid=u.user.uid;db=firebase.database();
+db.ref('helpnz/posts').limitToLast(100).on('value',function(s){posts=[];s.forEach(function(c){var v=c.val();v.id=c.key;posts.unshift(v);});document.getElementById('hnzStatus').textContent='Live community posts are on.';render();},function(e){document.getElementById('hnzStatus').textContent='Posts server is being activated — your post will be saved on this phone and ready to copy until activation is complete.';posts=JSON.parse(localStorage.getItem('hnzLocalPosts')||'[]');render();});
+}).catch(function(){document.getElementById('hnzStatus').textContent='Posts server is being activated — local save only for now.';posts=JSON.parse(localStorage.getItem('hnzLocalPosts')||'[]');render();});
+}catch(e){posts=JSON.parse(localStorage.getItem('hnzLocalPosts')||'[]');render();}
+document.getElementById('hnzForm').onsubmit=function(ev){ev.preventDefault();
+var p={type:hnzType.value,title:hnzTitle.value.trim(),city:hnzCity.value.trim(),price:hnzPrice.value.trim(),details:hnzDetails.value.trim(),contact:hnzShow.checked?hnzContact.value.trim():'',showContact:hnzShow.checked,uid:uid||'local',t:Date.now()};
+if(db&&uid){db.ref('helpnz/posts').push(p).then(function(){alert('Post published.');ev.target.reset();}).catch(function(){saveLocal(p);});}else saveLocal(p);
+function saveLocal(p){var a=JSON.parse(localStorage.getItem('hnzLocalPosts')||'[]');p.id='local'+Date.now();a.unshift(p);localStorage.setItem('hnzLocalPosts',JSON.stringify(a));posts=a;render();alert('Saved on this phone. Server activation is pending, so other people cannot see it yet.');}};
+})();
+</script>
+<!-- /HELP-NZ-IMPROVEMENTS -->
 <script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
