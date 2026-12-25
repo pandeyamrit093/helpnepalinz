@@ -366,7 +366,7 @@ footer p{max-width:72ch;font-size:.94rem}
       <div class="hero-controls" role="group" aria-label="New Zealand photo controls"></div>
     </div>
   </div>
-  <div class="hero-copy"><div class="wrap"><div class="inner">
+  <div class="hero-copy"><div class="wrap"><div class="inner"><div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="hnzLangBtn" type="button" aria-pressed="false">नेपालीमा हेर्नुहोस्</button></div>
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px"><img src="logo.svg" alt="Help Nepali NZ logo" width="72" height="72" style="width:72px;height:72px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.3)"><div><div style="font-weight:800;font-size:1.25rem;line-height:1.2">Help Nepali NZ</div><div style="color:#ffd9de;font-size:.95rem">helpnepalinz.com</div></div></div>
     <h1>Nepali in NZ Help</h1>
     <p class="nepali-sub nepali">नमस्ते! न्युजिल्यान्डमा नेपालीका लागि सजिलो सहयोग</p>
@@ -1380,11 +1380,12 @@ document.getElementById('advCopy').addEventListener('click',function(){
 #hnz button,.hnz-btn{display:inline-block;background:#0b6e4f;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-size:16px;margin:6px 6px 6px 0;text-decoration:none;cursor:pointer}
 #hnz .wa{background:#25D366;color:#063}#hnz .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 #hnz .post{border:1px solid #e3e3e3;border-radius:12px;padding:12px;margin:8px 0}
-#hnzLang{position:fixed;right:12px;bottom:12px;z-index:9999;background:#b91c1c;color:#fff;border:0;border-radius:999px;padding:12px 16px;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.hnzLangBtn{background:#b91c1c;color:#fff;border:2px solid rgba(255,255,255,.85);border-radius:999px;padding:10px 18px;font-size:16px;font-weight:700;min-height:44px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.hnzLangBtn:active{transform:scale(.98)}
+.lang-ne .sec-head .nepali,.lang-ne .card .nepali,.lang-ne #rNepali{display:none}
 @media(max-width:600px){#hnz{padding:10px}#hnz h2{font-size:1.35rem}}
 </style>
-<button id="hnzLang" type="button">नेपाली / English</button>
-<section id="hnz"><nav class="hnz-chips" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"><a class="hnz-btn" href="#daily">☀️ Today</a><a class="hnz-btn" href="#community-posts">🏠 Rooms · Jobs · Business</a><a class="hnz-btn" href="#new-guides">📘 New guides</a><a class="hnz-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=Help%20Nepali%20NZ%20https%3A%2F%2Fhelpnepalinz.com">WhatsApp share</a></nav>
+<section id="hnz"><div style="margin:8px 0"><button class="hnzLangBtn" type="button" aria-pressed="false">नेपालीमा हेर्नुहोस्</button></div><nav class="hnz-chips" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"><a class="hnz-btn" href="#daily">☀️ Today</a><a class="hnz-btn" href="#community-posts">🏠 Rooms · Jobs · Business</a><a class="hnz-btn" href="#new-guides">📘 New guides</a><a class="hnz-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=Help%20Nepali%20NZ%20https%3A%2F%2Fhelpnepalinz.com">WhatsApp share</a></nav>
 <div class="card" id="daily">
 <h2 data-en="Today in Hamilton" data-ne="आज ह्यामिल्टनमा">Today in Hamilton</h2>
 <div class="grid">
@@ -1429,9 +1430,117 @@ document.getElementById('advCopy').addEventListener('click',function(){
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 (function(){
-var lang=localStorage.getItem('hnzLang')||'en';
-function applyLang(){document.querySelectorAll('#hnz [data-en]').forEach(function(e){e.textContent=lang==='ne'?e.dataset.ne:e.dataset.en;});document.documentElement.lang=lang==='ne'?'ne':'en';}
-document.getElementById('hnzLang').onclick=function(){lang=lang==='en'?'ne':'en';localStorage.setItem('hnzLang',lang);applyLang();};applyLang();
+var lang='en';try{lang=localStorage.getItem('hnzLang')||'en';}catch(e){}
+var TR={
+"Nepali in NZ Help":"न्युजिल्यान्डमा नेपाली सहयोग",
+"Simple, honest help for Nepali people living in New Zealand — finding work, renting a home, student visa rules, study, and family life in Hamilton. Practical guides in easy English, made for the Nepali community.":"न्युजिल्यान्डमा बस्ने नेपालीका लागि सरल, इमानदार सहयोग — काम खोज्ने, घर भाडामा लिने, विद्यार्थी भिसाका नियम, पढाइ र ह्यामिल्टनमा पारिवारिक जीवन। नेपाली समुदायका लागि सजिलो भाषामा उपयोगी गाइडहरू।",
+"Read the 10 guides":"१० गाइड पढ्नुहोस्",
+"Connect with Nepali people — sign up on Friend Finder":"नेपालीसँग जोडिनुहोस् — Friend Finder मा दर्ता गर्नुहोस्",
+"Nepali immigration advisers":"नेपाली अध्यागमन सल्लाहकार",
+"Jobs board":"जागिर बोर्ड",
+"Rooms: looking / vacant room for rent":"कोठा: खोज्ने / खाली कोठा भाडामा",
+"Study: institutes by city":"पढाइ: सहर अनुसार कलेजहरू",
+"Nepali shops, restaurants & momo carts":"नेपाली पसल, होटल र म:म ठेला",
+"Free tools":"निःशुल्क औजारहरू",
+"New in Hamilton":"ह्यामिल्टनमा नयाँ",
+"Start here — what do you need today?":"यहाँबाट सुरु गर्नुहोस् — आज तपाईंलाई के चाहियो?",
+"Everything":"सबै",
+"I need a job":"मलाई जागिर चाहियो",
+"I need a house":"मलाई घर चाहियो",
+"Visa questions":"भिसा प्रश्नहरू",
+"Study":"पढाइ",
+"Family life":"पारिवारिक जीवन",
+"Immigration News — daily update":"अध्यागमन समाचार — दैनिक अपडेट",
+"Visa problem? Nepali immigration advisers":"भिसा समस्या? नेपाली अध्यागमन सल्लाहकार",
+"I need a room / I have a vacant room":"मलाई कोठा चाहियो / मसँग खाली कोठा छ",
+"Nepali shops & momo":"नेपाली पसल र म:म",
+"Connect with Nepali people — Friend Finder sign up":"नेपालीसँग जोडिनुहोस् — Friend Finder दर्ता",
+"10 practical guides":"१० उपयोगी गाइड",
+"← Previous guide":"← अघिल्लो गाइड",
+"Close":"बन्द गर्नुहोस्",
+"Next guide →":"अर्को गाइड →",
+"Visa problem? Talk to a Nepali immigration adviser":"भिसा समस्या? नेपाली अध्यागमन सल्लाहकारसँग कुरा गर्नुहोस्",
+"Are you a Nepali licensed immigration adviser?":"तपाईं नेपाली licensed अध्यागमन सल्लाहकार हुनुहुन्छ?",
+"Search live jobs on NZ job sites (external websites — open in a new tab)":"NZ जागिर वेबसाइटमा काम खोज्नुहोस् (बाहिरी वेबसाइट — नयाँ tab मा खुल्छ)",
+"Apply every day":"हरेक दिन आवेदन दिनुहोस्",
+"I am looking for work":"म काम खोज्दै छु",
+"I am hiring — post a job":"म कामदार खोज्दै छु — जागिर पोस्ट गर्नुहोस्",
+"Rooms: looking for a room, or vacant room for rent":"कोठा: कोठा खोज्ने, वा खाली कोठा भाडामा दिने",
+"Search rooms and rentals on NZ websites (external websites — open in a new tab)":"NZ वेबसाइटमा कोठा र भाडा खोज्नुहोस् (बाहिरी वेबसाइट — नयाँ tab मा खुल्छ)",
+"Families: ask first":"परिवारका लागि: पहिले सोध्नुहोस्",
+"I am looking for a room":"म कोठा खोज्दै छु",
+"I have a vacant room / house for rent":"मसँग भाडाका लागि खाली कोठा / घर छ",
+"Study: institutes & universities by city":"पढाइ: सहर अनुसार कलेज र विश्वविद्यालय",
+"Do you run a Nepali business?":"तपाईं नेपाली व्यवसाय चलाउनुहुन्छ?",
+"Connect: ask, answer, meet Nepali people":"जोडिनुहोस्: सोध्नुहोस्, जवाफ दिनुहोस्, नेपाली भेट्नुहोस्",
+"Write a comment or question":"टिप्पणी वा प्रश्न लेख्नुहोस्",
+"Free PDF tools for students":"विद्यार्थीका लागि निःशुल्क PDF औजार",
+"Rental move-in calculator":"भाडा घर सर्ने खर्च हिसाब",
+"Student work-hours checker":"विद्यार्थी काम घण्टा जाँच",
+"Rental enquiry message":"भाडा सोधपुछ सन्देश",
+"New in Hamilton? Start here":"ह्यामिल्टनमा नयाँ हुनुहुन्छ? यहाँबाट सुरु गर्नुहोस्",
+"Check the official rules":"आधिकारिक नियम हेर्नुहोस्",
+"How to search for work when you have no job":"काम नहुँदा कसरी काम खोज्ने",
+"Renting a home: “self-contained” and the questions to ask":"घर भाडामा लिँदा सोध्नुपर्ने प्रश्नहरू",
+"Student visa work hours: 20 or 25?":"विद्यार्थी भिसामा कामको घण्टा: २० कि २५?",
+"Post-Study Work Visa: plan before you finish":"पढाइ सकिएपछि काम गर्ने भिसा (PSW)",
+"CV and PDF tips for NZ job applications":"न्युजिल्यान्डको लागि CV बनाउने तरिका",
+"Nepali food and shops in Hamilton: help us build this list":"ह्यामिल्टनमा नेपाली खाना र पसल",
+"Cleaning job lessons: papers, payslips and hours":"सफाइ कामबाट सिकेका कुराहरू",
+"Early-morning factory work: sleep, driving and learning the system":"बिहान सबेरैको फ्याक्ट्री काम",
+"Studying at Wintec and other institutes: plan your degree":"Wintec र अन्य कलेजमा पढाइ",
+"Free family places in Hamilton":"ह्यामिल्टनमा परिवारका लागि निःशुल्क ठाउँहरू",
+"Read guide →":"गाइड पढ्नुहोस् →",
+"☀️ Today":"☀️ आज",
+"🏠 Rooms · Jobs · Business":"🏠 कोठा · जागिर · व्यवसाय",
+"📘 New guides":"📘 नयाँ गाइड",
+"WhatsApp share":"WhatsApp मा पठाउनुहोस्",
+"Today in Hamilton":"आज ह्यामिल्टनमा",
+"📅 Date / Patro":"📅 मिति / पात्रो",
+"Open Nepali Patro":"नेपाली पात्रो खोल्नुहोस्",
+"🌦 Hamilton weather":"🌦 ह्यामिल्टन मौसम",
+"Community posts: rooms, jobs & businesses":"समुदाय पोस्ट: कोठा, जागिर र व्यवसाय",
+"Show my contact publicly":"मेरो सम्पर्क सबैलाई देखाउनुहोस्",
+"Publish post":"पोस्ट प्रकाशित गर्नुहोस्",
+"Share on WhatsApp":"WhatsApp मा पठाउनुहोस्",
+"Search on Google Maps":"Google Maps मा खोज्नुहोस्",
+"New guides: first weeks in NZ":"नयाँ गाइड: NZ मा पहिलो हप्ताहरू",
+"Tap to open 5 guides — IRD · Bank · SIM · Driving · School":"५ गाइड खोल्न छुनुहोस् — IRD · बैंक · SIM · ड्राइभिङ · विद्यालय",
+"IRD number":"IRD नम्बर",
+"Bank account":"बैंक खाता",
+"SIM & mobile":"SIM र मोबाइल",
+"Driving licence":"ड्राइभिङ लाइसेन्स",
+"School enrolment":"विद्यालय भर्ना",
+"Share these guides":"यी गाइडहरू पठाउनुहोस्",
+"About":"हाम्रो बारेमा",
+"Contact":"सम्पर्क",
+"Privacy Policy":"गोपनीयता नीति",
+"Terms & Disclaimer":"सर्त र अस्वीकरण",
+"Visitor stats":"भ्रमण तथ्याङ्क"
+};
+var PH={"Search guides… try: job, rent, visa, CV, Hamilton":"गाइड खोज्नुहोस्… जस्तै: जागिर, भाडा, भिसा, CV, Hamilton","Search posts / business / area…":"पोस्ट / व्यवसाय / क्षेत्र खोज्नुहोस्…"};
+function applyLang(){
+  document.querySelectorAll('h1,h2,h3,a,button,summary,label,.lead').forEach(function(e){
+    if(e.classList&&e.classList.contains('hnzLangBtn'))return;
+    if(e.children.length)return;
+    var t=e.textContent.trim();
+    if(!e.dataset.en0&&TR[t])e.dataset.en0=t;
+    if(e.dataset.en0)e.textContent=(lang==='ne'&&TR[e.dataset.en0])?TR[e.dataset.en0]:e.dataset.en0;
+  });
+  document.querySelectorAll('input[placeholder]').forEach(function(e){
+    if(!e.dataset.ph0&&PH[e.placeholder])e.dataset.ph0=e.placeholder;
+    if(e.dataset.ph0)e.placeholder=lang==='ne'?PH[e.dataset.ph0]:e.dataset.ph0;
+  });
+  var sub=document.querySelector('.nepali-sub');
+  if(sub)sub.textContent=lang==='ne'?'Namaste! Simple help for Nepali people in New Zealand':'नमस्ते! न्युजिल्यान्डमा नेपालीका लागि सजिलो सहयोग';
+  document.querySelectorAll('.hnzLangBtn').forEach(function(b){b.textContent=lang==='ne'?'View in English':'नेपालीमा हेर्नुहोस्';b.setAttribute('aria-pressed',lang==='ne'?'true':'false');});
+  document.documentElement.lang=lang==='ne'?'ne':'en';
+  document.body.classList.toggle('lang-ne',lang==='ne');
+}
+document.querySelectorAll('.hnzLangBtn').forEach(function(b){b.addEventListener('click',function(){lang=lang==='en'?'ne':'en';try{localStorage.setItem('hnzLang',lang);}catch(e){}applyLang();});});
+var gridEl=document.getElementById('grid');
+if(gridEl&&window.MutationObserver){new MutationObserver(function(){applyLang();}).observe(gridEl,{childList:true});}
+applyLang();
 document.getElementById('hnzDate').textContent=new Intl.DateTimeFormat('en-NZ',{timeZone:'Pacific/Auckland',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())+' (NZ time)';
 fetch('https://open.er-api.com/v6/latest/NZD').then(r=>r.json()).then(d=>{document.getElementById('hnzFx').textContent='1 NZD ≈ '+(d.rates&&d.rates.NPR?d.rates.NPR.toFixed(2):'?')+' NPR';}).catch(()=>document.getElementById('hnzFx').textContent='Rate unavailable — use Check rate link.');
 fetch('https://api.open-meteo.com/v1/forecast?latitude=-37.787&longitude=175.279&current=temperature_2m,weather_code,wind_speed_10m&timezone=Pacific%2FAuckland').then(r=>r.json()).then(d=>{var c=d.current;document.getElementById('hnzWx').textContent='Hamilton now: '+c.temperature_2m+'°C, wind '+c.wind_speed_10m+' km/h';}).catch(()=>document.getElementById('hnzWx').textContent='Weather unavailable — use MetService link.');
