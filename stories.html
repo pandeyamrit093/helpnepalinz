@@ -3,7 +3,7 @@
 <title>Community Stories — Nepali People in New Zealand</title><meta name="description" content="Real stories and thank-you messages from Nepali people living in New Zealand. Share your story to help the next family arriving in NZ."><link rel="canonical" href="https://helpnepalinz.com/stories.html"><meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Help Nepali NZ"><meta property="og:title" content="Community Stories — Nepali People in New Zealand"><meta property="og:description" content="Real stories and thank-you messages from Nepali people living in New Zealand. Share your story to help the next family arriving in NZ."><meta property="og:url" content="https://helpnepalinz.com/stories.html"><meta property="og:image" content="https://helpnepalinz.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Community Stories — Nepali People in New Zealand"><meta name="twitter:description" content="Real stories and thank-you messages from Nepali people living in New Zealand. Share your story to help the next family arriving in NZ."><meta name="twitter:image" content="https://helpnepalinz.com/og-image.jpg">
-<link rel="stylesheet" href="/brand.css?v=20261226pro"></head><body><header class="brandbar"><a class="brand" href="/"><img src="/logo.png?v=20261226" alt="Help Nepali NZ logo" width="44" height="44"><span>Help Nepali NZ<small>Nepali in NZ Help</small></span></a><button id="installBtn" class="install" hidden>📲 Install app</button></header>
+<link rel="stylesheet" href="/brand.css?v=20261226footer"></head><body><header class="brandbar"><a class="brand" href="/"><img src="/logo.png?v=20261226" alt="Help Nepali NZ logo" width="44" height="44"><span>Help Nepali NZ<small>Nepali in NZ Help</small></span></a><button id="installBtn" class="install" hidden>📲 Install app</button></header>
 <nav class="topnav" aria-label="Main"><a href="/">Home</a><a href="/jobs.html">Jobs</a><a href="/rooms.html">Rooms</a><a href="/business.html">Business</a><a href="/guides.html">Guides</a><a href="/stories.html">Stories</a><a href="/contact.html">Contact</a></nav><main class="wrap">
 <h1>💬 Community stories</h1><p class="lead">Real experiences from Nepali people in NZ. Stories are checked before they appear, to keep this page safe and kind.</p>
 <div id="stories"><p class="card">Loading stories…</p></div>
@@ -13,5 +13,26 @@ firebase.database().ref('helpnz/stories').limitToLast(100).on('value',function(s
 document.getElementById('stories').innerHTML=out.length?out.map(function(p){return '<article class="card"><p>“'+esc(p.story)+'”</p><p class="meta">— '+esc(p.name)+', '+esc(p.city)+'</p></article>'}).join(''):'<p class="card">No stories yet — yours could be the first to help someone.</p>';},function(){document.getElementById('stories').innerHTML='<p class="card">Stories are being activated. You can still send yours below.</p>'});
 document.getElementById('storyForm').onsubmit=function(e){e.preventDefault();var f=new FormData(e.target);var p={name:f.get('name'),city:f.get('city'),story:f.get('story'),status:'pending',uid:uid||'anon',t:Date.now()};
 firebase.database().ref('helpnz/stories').push(p).then(function(){document.getElementById('storyMsg').textContent='Thank you! Your story was sent for checking.';e.target.reset()}).catch(function(){var q=JSON.parse(localStorage.getItem('hnzStoryQueue')||'[]');q.push(p);localStorage.setItem('hnzStoryQueue',JSON.stringify(q));document.getElementById('storyMsg').textContent='Saved on this phone — story sending is being activated, please try again soon.'});};
-</script></main><footer><div class="wrap"><img src="/logo.png?v=20261226" alt="" width="36" height="36"> <strong>Help Nepali NZ</strong> — free help for Nepali people in New Zealand.<nav><a href="/about.html">About</a> <a href="/contact.html">Contact</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats</a></nav><p class="ver">v2026.12.26-pro</p></div></footer>
+</script></main><style>/* gfooter 2026.12.26 */
+footer.gfooter{background:#303134;color:#e8eaed;padding:36px 16px calc(104px + env(safe-area-inset-bottom,0px));margin-top:52px;text-align:center;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",sans-serif}
+.gfooter .gfoot{max-width:720px;margin:0 auto}
+.gfooter p{margin:0 auto;max-width:none}
+.gfooter .gfoot-country{color:#9aa0a6;font-size:1.35rem;margin-bottom:22px}
+.gfooter .gfoot-loc{font-size:1.15rem;margin-bottom:30px;color:#e8eaed}
+.gfooter .gfoot-dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#8ab4f8;margin-right:12px;vertical-align:middle}
+.gfooter .gfoot-loc strong{color:#fff}
+.gfooter .gfoot-muted{color:#bdc1c6}
+.gfooter .gfoot-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 44px;margin:0 auto 26px}
+.gfooter .gfoot-nav a{color:#e8eaed;text-decoration:none;font-size:1.12rem;min-height:44px;display:inline-flex;align-items:center;margin:0}
+.gfooter .gfoot-nav a:hover,.gfooter .gfoot-nav a:focus{text-decoration:underline}
+.gfooter .gfoot-small{color:#9aa0a6;font-size:.85rem;line-height:1.7}
+.gfooter .gfoot-small a{color:#9aa0a6;margin:0}
+@media(max-width:480px){.gfooter .gfoot-nav{gap:8px 34px}.gfooter .gfoot-loc{font-size:1.05rem}}
+</style><footer class="gfooter"><div class="gfoot">
+<p class="gfoot-country">New Zealand</p>
+<p class="gfoot-loc"><span class="gfoot-dot" aria-hidden="true"></span><strong>Hamilton, New Zealand</strong> <span class="gfoot-muted">— free help for Nepali people</span></p>
+<nav class="gfoot-nav" aria-label="Footer"><a href="/guides.html">Help</a><a href="/contact.html#feedback">Send feedback</a></nav>
+<nav class="gfoot-nav" aria-label="About this site"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
+<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats</a> · v2026.12.26-footer</p>
+</div></footer>
 <script src="/brand.js?v=20261226pro" defer></script><script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>

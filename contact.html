@@ -60,8 +60,28 @@ document.getElementById('cCopy').addEventListener('click',function(){
  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){document.getElementById('cNote').textContent='Copy did not work — please select and copy your message manually.';}ta.remove();}
 });
 </script><section class="note"><h2>Send us a message</h2><form id="contactForm"><label>Your name<input name="name" maxlength="60" required></label><label>Email (so we can reply)<input name="email" type="email" maxlength="120"></label><label>Message<textarea name="message" maxlength="1000" rows="5" required></textarea></label><button class="btn" type="submit">Send message</button><p id="contactMsg" role="status"></p></form></section></main>
-<footer><div class="wrap"><p><strong>Nepali in NZ Help</strong> — general community information only, not immigration, legal or financial advice.</p>
-<p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/contact.html#feedback">⭐ Give feedback</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Disclaimer</a> · <a href="https://helpnepalinz.goatcounter.com/">Visitor stats</a></p></div></footer>
+<style>/* gfooter 2026.12.26 */
+footer.gfooter{background:#303134;color:#e8eaed;padding:36px 16px calc(104px + env(safe-area-inset-bottom,0px));margin-top:52px;text-align:center;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",sans-serif}
+.gfooter .gfoot{max-width:720px;margin:0 auto}
+.gfooter p{margin:0 auto;max-width:none}
+.gfooter .gfoot-country{color:#9aa0a6;font-size:1.35rem;margin-bottom:22px}
+.gfooter .gfoot-loc{font-size:1.15rem;margin-bottom:30px;color:#e8eaed}
+.gfooter .gfoot-dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#8ab4f8;margin-right:12px;vertical-align:middle}
+.gfooter .gfoot-loc strong{color:#fff}
+.gfooter .gfoot-muted{color:#bdc1c6}
+.gfooter .gfoot-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 44px;margin:0 auto 26px}
+.gfooter .gfoot-nav a{color:#e8eaed;text-decoration:none;font-size:1.12rem;min-height:44px;display:inline-flex;align-items:center;margin:0}
+.gfooter .gfoot-nav a:hover,.gfooter .gfoot-nav a:focus{text-decoration:underline}
+.gfooter .gfoot-small{color:#9aa0a6;font-size:.85rem;line-height:1.7}
+.gfooter .gfoot-small a{color:#9aa0a6;margin:0}
+@media(max-width:480px){.gfooter .gfoot-nav{gap:8px 34px}.gfooter .gfoot-loc{font-size:1.05rem}}
+</style><footer class="gfooter"><div class="gfoot">
+<p class="gfoot-country">New Zealand</p>
+<p class="gfoot-loc"><span class="gfoot-dot" aria-hidden="true"></span><strong>Hamilton, New Zealand</strong> <span class="gfoot-muted">— free help for Nepali people</span></p>
+<nav class="gfoot-nav" aria-label="Footer"><a href="/guides.html">Help</a><a href="/contact.html#feedback">Send feedback</a></nav>
+<nav class="gfoot-nav" aria-label="About this site"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
+<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats</a> · v2026.12.26-footer</p>
+</div></footer>
 <script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script>firebase.initializeApp({apiKey:"AIzaSyCu8sH0vBu61EcBWweHHKAd7T1lZND-wsI",authDomain:"pdfhunterr-sathi.firebaseapp.com",databaseURL:"https://pdfhunterr-sathi-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"pdfhunterr-sathi",appId:"1:422427370911:web:800eaed008a2f030ec09aa"});var cuid=null;firebase.auth().signInAnonymously().then(function(u){cuid=u.user.uid}).catch(function(){});
 function ensureUid(cb,fail){if(cuid){cb(cuid);return;}firebase.auth().signInAnonymously().then(function(u){cuid=u.user.uid;cb(cuid);}).catch(fail);}
