@@ -218,6 +218,17 @@ footer p{max-width:72ch;font-size:.94rem}
   .grid,.dir-grid,.two-col{grid-template-columns:1fr}
 }
 </style>
+
+<style id="hnz-nav-icons">
+.hero-actions .btn,.jump-row a{display:inline-flex;align-items:center;gap:9px;max-width:100%}
+.hero-actions .btn{padding:8px 18px 8px 9px}
+.jump-row a{padding:6px 15px 6px 7px}
+.nav-ico{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.35);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:#fff}
+.nav-ico svg{width:17px;height:17px;display:block}
+.btn-red .nav-ico{background:rgba(255,255,255,.25)}
+.nav-label{min-width:0}
+@media(max-width:480px){.nav-ico{width:28px;height:28px}.nav-ico svg{width:16px;height:16px}.jump-row{gap:8px}}
+</style>
 </head>
 <body>
 
@@ -372,17 +383,17 @@ footer p{max-width:72ch;font-size:.94rem}
     <p class="nepali-sub nepali">नमस्ते! न्युजिल्यान्डमा नेपालीका लागि सजिलो सहयोग</p>
     <p class="lead">Simple, honest help for Nepali people living in New Zealand — finding work, renting a home, student visa rules, study, and family life in Hamilton. Practical guides in easy English, made for the Nepali community.</p>
     <div class="hero-actions">
-      <a class="btn btn-red" href="#guides">Read the 10 guides</a>
-      <a class="btn btn-ghost" href="https://pdfhunterr.com/sathi.html?v=20261225stay&amp;ffv=9" target="_blank" rel="noopener">Connect with Nepali people — sign up on Friend Finder</a>
+      <a class="btn btn-red" href="#guides"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="nav-label">Read the 10 guides</span></a>
+      <a class="btn btn-ghost" href="https://pdfhunterr.com/sathi.html?v=20261225stay&amp;ffv=9" target="_blank" rel="noopener"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.7 1.8 5.5 4.8"/></svg></span><span class="nav-label">Connect with Nepali people — sign up on Friend Finder</span></a>
     </div>
     <nav class="jump-row" aria-label="Jump to a section">
-      <a href="#immigration-advisers">Nepali immigration advisers</a>
-      <a href="#jobs">Jobs board</a>
-      <a href="#rooms">Rooms: looking / vacant room for rent</a>
-      <a href="#study-providers">Study: institutes by city</a>
-      <a href="#nepali-shops">Nepali shops, restaurants &amp; momo carts</a>
-      <a href="#tools">Free tools</a>
-      <a href="#hamilton">New in Hamilton</a>
+      <a href="#immigration-advisers"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M8.5 17.5h7"/></svg></span><span class="nav-label">Nepali immigration advisers</span></a>
+      <a href="#jobs"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M2.5 13h19"/></svg></span><span class="nav-label">Jobs board</span></a>
+      <a href="#rooms"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span><span class="nav-label">Rooms: looking / vacant room for rent</span></a>
+      <a href="#study-providers"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 4l10 5.5-10 5.5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9.5V16"/></svg></span><span class="nav-label">Study: institutes by city</span></a>
+      <a href="#nepali-shops"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 6l1.5-3h15L21 6c0 2-1.6 3.5-3.5 3.5S14 8 14 6c0 2-1.6 3.5-3.5 3.5S7 8 7 6c0 2-1.6 3.5-3.5 3.5S3 8 3 6z"/><path d="M9.5 20v-5h5v5"/></svg></span><span class="nav-label">Nepali shops, restaurants &amp; momo carts</span></a>
+      <a href="#tools"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.7l-3 3 1.4 2.8 3.2-.7a4 4 0 0 1-5.2 4.6L7 21.9a2.1 2.1 0 0 1-3-3l9.4-9.4a4 4 0 0 1 1.1-3z"/></svg></span><span class="nav-label">Free tools</span></a>
+      <a href="#hamilton"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5S5 15.8 5 9.8a7 7 0 0 1 14 0c0 6-7 11.7-7 11.7z"/><circle cx="12" cy="9.8" r="2.8"/></svg></span><span class="nav-label">New in Hamilton</span></a>
     </div>
   </div></div></div>
 </header>
@@ -790,7 +801,7 @@ Kind regards,
     <p><strong style="color:#fff">Nepali in NZ Help</strong> — for Nepali students, workers and families in New Zealand. This site shares general community information only. It is not immigration, legal or financial advice. Visa and tenancy rules change, so always confirm your own situation with Immigration New Zealand, Tenancy Services, or a licensed adviser.</p>
     <p>Know a Nepali shop, restaurant, momo cart or community group people should hear about? Use the business form above to copy and share its details.</p>
     <p style="font-size:.95em"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Disclaimer</a></p>
-    <p style="font-size:.85em"><a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats</a> · v2026.12.25-contrast</p>
+    <p style="font-size:.85em"><a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats</a> · v2026.12.25-icons</p>
   </div>
 </footer>
 
@@ -1545,7 +1556,7 @@ var TR={
 };
 var PH={"Search guides… try: job, rent, visa, CV, Hamilton":"गाइड खोज्नुहोस्… जस्तै: जागिर, भाडा, भिसा, CV, Hamilton","Search posts / business / area…":"पोस्ट / व्यवसाय / क्षेत्र खोज्नुहोस्…"};
 function applyLang(){
-  document.querySelectorAll('h1,h2,h3,a,button,summary,label,.lead').forEach(function(e){
+  document.querySelectorAll('h1,h2,h3,a,button,summary,label,.lead,.nav-label').forEach(function(e){
     if(e.classList&&e.classList.contains('hnzLangBtn'))return;
     if(e.children.length)return;
     var t=e.textContent.trim();
