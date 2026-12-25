@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="only light">
 <link rel="icon" href="/favicon.ico?v=20261226" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=20261226">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=20261226">
@@ -44,9 +44,9 @@
   :root{--bg:#f4f6f8;--surface:#ffffff;--surface2:#eef2f7;--ink:#17202b;--muted:#43566c;--line:#d8e0ea;--blue:#123a7d;--blue2:#0d2c5f;--red:#c8102e;--green:#137547;--gold:#b7791f;--chip:#e8eef7;--shadow:0 10px 30px rgba(18,42,80,.10)}
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;color-scheme:only light;background:#f4f6f8}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans","Noto Sans Devanagari",system-ui,sans-serif;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;background:#f4f6f8!important;color:#17202b!important;font-family:"Public Sans","Noto Sans Devanagari",system-ui,sans-serif;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input,select{min-height:44px;font:inherit}
 a{color:var(--blue)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -231,7 +231,7 @@ footer p{max-width:72ch;font-size:.94rem}
 .nav-label{min-width:0}
 @media(max-width:480px){.nav-ico{width:28px;height:28px}.nav-ico svg{width:16px;height:16px}.jump-row{gap:8px}}
 </style>
-<style id="threedotCss">/* Three-dot menu drawer v2026.12.26-oneinstall */
+<style id="threedotCss">/* Three-dot menu drawer v2026.12.26-lightfix */
 .hnz-topbar{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:10px;background:#0d2c5f;color:#fff;padding:6px 12px;box-shadow:0 2px 10px rgba(13,44,95,.28)}
 #hnzDots{appearance:none;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:14px;min-width:64px;min-height:52px;padding:4px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:2px;font:inherit}
 #hnzDots:active{background:#c8102e}
@@ -302,7 +302,7 @@ body.hnz-drawer-open{overflow:hidden}
 <a href="/privacy.html">🔒 Privacy</a>
 <a href="/terms.html">📄 Terms</a>
 <button class="hnz-drawer-install js-install" type="button">📲 Install app<small>Put Help Nepali NZ on your home screen — free</small></button>
-<p class="hnz-drawer-ver">v2026.12.26-oneinstall</p>
+<p class="hnz-drawer-ver">v2026.12.26-lightfix</p>
 </div></nav>
 
 <header class="hero">
@@ -1057,7 +1057,7 @@ footer.gfooter{background:#303134;color:#e8eaed;padding:36px 16px calc(104px + e
 <p class="gfoot-loc"><span class="gfoot-dot" aria-hidden="true"></span><strong>Hamilton, New Zealand</strong> <span class="gfoot-muted">— free help for Nepali people</span></p>
 <nav class="gfoot-nav" aria-label="Footer"><a href="/guides.html">Help</a><a href="/contact.html#feedback">Send feedback</a></nav>
 <nav class="gfoot-nav" aria-label="About this site"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
-<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats</a> · v2026.12.26-oneinstall</p>
+<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats</a> · v2026.12.26-lightfix</p>
 </div></footer><!-- HELP-NZ-IMPROVEMENTS-2026-12-25 -->
 <style>
 #hnz{max-width:1100px;margin:24px auto;padding:16px;font-family:system-ui,sans-serif}
@@ -1091,7 +1091,7 @@ select option{background:#fff;color:#17202b}
 #hnz input[type="checkbox"]{accent-color:#0b6e4f;width:22px;height:22px;vertical-align:middle}
 #hnzLangFloat{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:999;display:flex;align-items:stretch;gap:6px;max-width:calc(100vw - 24px)}
 #hnzLangFloat[hidden]{display:none}
-body.hnz-drawer-open #hnzLangFloat{display:none!important}/* v2026.12.26-oneinstall */
+body.hnz-drawer-open #hnzLangFloat{display:none!important}/* v2026.12.26-lightfix */
 #hnzLangFloat .hnzLangBtn{padding:9px 14px;font-size:15px;min-height:44px;white-space:nowrap}
 #hnzLangClose{width:44px;min-height:44px;border-radius:999px;border:2px solid rgba(255,255,255,.9);background:#12263f;color:#fff;font-size:20px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);padding:0}
 #hnzShowFloat{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:700;min-height:44px;cursor:pointer}
@@ -1880,7 +1880,7 @@ function saveLocal(p){var a=JSON.parse(localStorage.getItem('hnzLocalPosts')||'[
 </script>
 <!-- /HELP-NZ-IMPROVEMENTS -->
 <script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="/brand.js?v=20261226improvements" defer></script><script>
+<script src="/brand.js?v=20261226lightfix" defer></script><script>
 (function(){
 function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
 function publish(post,noteId,btn){

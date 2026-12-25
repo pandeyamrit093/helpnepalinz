@@ -71,3 +71,22 @@ body.hnz-drawer-open{overflow:hidden}
 
 /* Improvements v2026.12.26: Nepali floating button must not cover drawer */
 body.hnz-drawer-open #hnzLangFloat{display:none!important}
+
+/* Force light v2026.12.26-lightfix: phone dark mode must not hide words.
+   Contact/feedback screenshots showed dark bg + dark headings. */
+:root{color-scheme:only light}
+html{background:#f4f6f8!important;color-scheme:only light}
+body{background:#f4f6f8!important;color:#17202b!important;color-scheme:only light}
+main,.card{background:#fff!important;color:#17202b!important}
+main h1,main h2,main h3,main h4,main p,main li,main label,main td,main th,.card h1,.card h2,.card h3,.card p,.card li,.card label{color:#17202b!important}
+main .meta,.card .meta,main small,.card small{color:#43566c!important}
+.note{background:#eef2f7!important;color:#17202b!important}
+input,textarea,select{background:#fff!important;color:#17202b!important;color-scheme:only light}
+input::placeholder,textarea::placeholder{color:#5a6878!important;opacity:1}
+@media(prefers-color-scheme:dark){
+ html,body{background:#f4f6f8!important;color:#17202b!important}
+ main,.card{background:#fff!important;color:#17202b!important}
+ main h1,main h2,main h3,main h4,main p,main li,main label,.card h1,.card h2,.card h3,.card p,.card li,.card label{color:#17202b!important}
+ .note{background:#eef2f7!important;color:#17202b!important}
+ input,textarea,select{background:#fff!important;color:#17202b!important}
+}
