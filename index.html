@@ -399,6 +399,79 @@ footer p{max-width:72ch;font-size:.94rem}
     </div>
   </div></div></div>
 </header>
+<style id="easy8css">
+#easy8{max-width:980px;margin:14px auto;padding:0 14px;color:#17202b;color-scheme:light}
+#easy8 .e-card{background:#fff;border:1px solid #d8e0ea;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 18px rgba(18,38,63,.08)}
+#easy8 h2{color:#12263f;font-size:22px;margin:0 0 8px}#easy8 h3{color:#12263f;margin:0 0 8px}
+#easy8 p,#easy8 li,#easy8 label{color:#2b3d52}
+#easy8 input,#easy8 select{width:100%;box-sizing:border-box;padding:13px;border:1.5px solid #9fb3c8;border-radius:12px;background:#fff;color:#17202b;font-size:16px;margin:5px 0}
+#easy8 input::placeholder{color:#52657a;opacity:1}
+.e-row{display:flex;flex-wrap:wrap;gap:8px}.e-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 15px;border-radius:999px;border:0;background:#0d2c5f;color:#fff!important;font-weight:800;text-decoration:none;cursor:pointer;font-size:15px}
+.e-btn.alt{background:#eef3f8;color:#12263f!important;border:1.5px solid #b9c9da}.e-btn.red{background:#c62828}.e-btn.green{background:#0b6e4f}
+.e-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.e-result{background:#eef7f1;border:1px solid #bfe3cf;border-radius:12px;padding:12px;color:#12263f;font-weight:700;min-height:24px}
+#easyAnswer{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:12px;color:#3d2f00;display:none}
+#easy8 details summary{cursor:pointer;font-weight:800;color:#12263f;min-height:44px;display:flex;align-items:center}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #e6edf4}.check input{width:24px;height:24px;accent-color:#0b6e4f;flex:none}
+#photoPreview{max-width:100%;border-radius:12px;display:none;margin-top:8px}
+@media(max-width:480px){#easy8{padding:0 10px}#easy8 .e-card{padding:14px}.e-btn{flex:1 1 auto}}
+</style>
+<section id="easy8" aria-label="Easy help">
+<div class="e-card"><h2>🔎 Search — direct answer</h2>
+<input id="easyQ" placeholder="Type: room, job, IRD, bank, SIM, visa, momo…">
+<div class="e-row"><button class="e-btn" id="easyGo">Search</button>
+<button class="e-btn alt cityBtn" data-city="Hamilton">Hamilton</button><button class="e-btn alt cityBtn" data-city="Auckland">Auckland</button><button class="e-btn alt cityBtn" data-city="Wellington">Wellington</button><button class="e-btn alt cityBtn" data-city="Christchurch">Christchurch</button></div>
+<p id="cityNote"></p><div id="easyAnswer"></div></div>
+
+<div class="e-card"><h2>🚨 Emergency — one tap</h2><div class="e-row">
+<a class="e-btn red" href="tel:111">☎ 111 Emergency</a><a class="e-btn" href="tel:105">☎ 105 Police non-emergency</a>
+<a class="e-btn green" href="tel:0800611116">☎ Healthline 0800 611 116</a><a class="e-btn alt" href="tel:1737">☎ 1737 Need to Talk</a>
+<a class="e-btn alt" href="tel:0800764766">☎ Poisons 0800 764 766</a></div>
+<p>111 = Police, Fire, Ambulance, danger now. Healthline free 24/7, interpreters available.</p></div>
+
+<div class="e-card"><details><summary>🧮 Calculators: pay · rent split · work hours</summary>
+<div class="e-grid">
+<div><h3>Take-home pay (estimate)</h3><label>Hourly pay $</label><input id="payRate" type="number" value="23.95"><label>Hours / week</label><input id="payHrs" type="number" value="40"><label>Tax code</label><select id="payTax"><option value="0.175">M / ME approx</option><option value="0.30">Secondary approx</option></select><div class="e-result" id="payOut"></div><p>Estimate only, before KiwiSaver/student loan. Check IRD/payslip.</p></div>
+<div><h3>Rent split</h3><label>Total rent / week $</label><input id="rentTotal" type="number" value="600"><label>People sharing</label><input id="rentPeople" type="number" value="3"><div class="e-result" id="rentOut"></div></div>
+<div><h3>Work hours pay</h3><label>Start</label><input id="wStart" type="time" value="06:00"><label>Finish</label><input id="wEnd" type="time" value="15:30"><label>Break minutes unpaid</label><input id="wBreak" type="number" value="30"><label>Hourly $</label><input id="wRate" type="number" value="23.95"><div class="e-result" id="workOut"></div></div>
+</div></details></div>
+
+<div class="e-card"><details><summary>✅ New in NZ checklist — ticks save on this phone</summary><div id="checkList"></div><p id="checkCount"></p></details></div>
+
+<div class="e-card"><details><summary>📷 Room / business photo</summary>
+<p>Add photo when you post below. Photo is shrunk and saved with your post if server allows; if not, preview stays on this phone only — we will say so.</p>
+<input id="photoInput" type="file" accept="image/*"><img id="photoPreview" alt="Your photo preview"><p id="photoNote"></p>
+<a class="e-btn" href="#community-posts">Go to post form ↓</a></details></div>
+</section>
+<script id="easy8js">
+(function(){
+var answers=[[/room|rent|house|flat/i,'Rooms: see community posts and rooms section. Never pay before viewing.','#community-posts','Open rooms/posts'],[/job|work|cleaner|farm/i,'Jobs: see jobs board and community posts. Check visa work hours first.','#jobs','Open jobs'],[/ird|tax number/i,'IRD number: apply free on IRD website after bank account/address proof. See new guides.','#new-guides','IRD guide'],[/bank/i,'Bank account: passport, visa, NZ address proof. See new guides.','#new-guides','Bank guide'],[/sim|mobile|phone/i,'SIM: Spark, One NZ, 2degrees shops with passport. See new guides.','#new-guides','SIM guide'],[/visa|immigration/i,'Immigration news daily + licensed advisers. General info only, not advice.','#immigration-news','Immigration news'],[/momo|restaurant|shop|grocery/i,'Nepali shops, restaurants & momo carts by city.','#nepali-shops','Open shops'],[/study|wintec|institute/i,'Study institutes by city with official links.','#study-providers','Open study'],[/emergency|police|health|sick/i,'Danger now call 111. Health advice Healthline 0800 611 116 free 24/7.','tel:111','Call 111']];
+function search(){var q=document.getElementById('easyQ').value,a=document.getElementById('easyAnswer');for(var i=0;i<answers.length;i++){if(answers[i][0].test(q)){a.style.display='block';a.innerHTML='<strong>'+answers[i][1]+'</strong><br><a class="e-btn" style="margin-top:8px" href="'+answers[i][2]+'">'+answers[i][3]+'</a>';return}}a.style.display='block';a.textContent='Try: room, job, IRD, bank, SIM, visa, momo, study.'}
+document.getElementById('easyGo').onclick=search;document.getElementById('easyQ').addEventListener('keydown',function(e){if(e.key==='Enter')search()});
+document.querySelectorAll('.cityBtn').forEach(function(b){b.onclick=function(){var c=b.dataset.city;localStorage.setItem('hnzCity',c);document.getElementById('cityNote').textContent='Showing help for '+c+'. Posts/business search set to '+c+'.';var s=document.getElementById('hnzSearch');if(s){s.value=c;s.dispatchEvent(new Event('input',{bubbles:true}))}var m=document.getElementById('hnzMap');if(m)m.href='https://www.google.com/maps/search/Nepali+restaurant+'+encodeURIComponent(c)+'+NZ';document.getElementById('easyQ').value=c;}});
+var savedCity=localStorage.getItem('hnzCity');if(savedCity)document.getElementById('cityNote').textContent='Your city: '+savedCity;
+// voice buttons on reader + guides
+function speak(text,lang){if(!('speechSynthesis' in window)){alert('Voice not supported on this phone browser.');return}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text.slice(0,1200));u.lang=lang;u.rate=.92;speechSynthesis.speak(u)}
+var reader=document.getElementById('reader');if(reader){var vb=document.createElement('div');vb.className='e-row';vb.innerHTML='<button class="e-btn" type="button">🔊 Listen English</button><button class="e-btn alt" type="button">🔊 नेपाली सुन्नुहोस्</button><button class="e-btn alt" type="button">⏹ Stop</button>';reader.appendChild(vb);var bs=vb.querySelectorAll('button');bs[0].onclick=function(){speak(reader.innerText,'en-NZ')};bs[1].onclick=function(){var t=(document.getElementById('rNepali')||{}).innerText||reader.innerText;speak(t+'. '+reader.innerText,'ne-NP')};bs[2].onclick=function(){speechSynthesis.cancel()}}
+// calculators
+function money(n){return '$'+n.toFixed(2)}
+function calc(){var r=+payRate.value||0,h=+payHrs.value||0,g=r*h,net=g*(1-(+payTax.value));payOut.textContent='Gross '+money(g)+'/week · Est. take-home '+money(net)+'/week · '+money(net*2)+'/fortnight';
+var rp=Math.max(1,+rentPeople.value||1);rentOut.textContent='Each person '+money((+rentTotal.value||0)/rp)+'/week';
+var a=wStart.value.split(':'),b=wEnd.value.split(':'),mins=(+b[0]*60+ +b[1])-(+a[0]*60+ +a[1]);if(mins<0)mins+=1440;mins-=(+wBreak.value||0);var hrs=Math.max(0,mins/60);workOut.textContent=hrs.toFixed(2)+' paid hours · Gross '+money(hrs*(+wRate.value||0));}
+['payRate','payHrs','payTax','rentTotal','rentPeople','wStart','wEnd','wBreak','wRate'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});calc();
+// checklist
+var items=['IRD number','Bank account','SIM / mobile number','GP doctor enrolment','Bus card','CV ready','Room viewing safety check','Visa conditions checked','Emergency numbers saved','School / kindergarten enrolment (if child)'];
+var saved=JSON.parse(localStorage.getItem('hnzChecklist')||'[]'),box=document.getElementById('checkList');
+items.forEach(function(t,i){var l=document.createElement('label');l.className='check';l.innerHTML='<input type="checkbox" '+(saved[i]?'checked':'')+'><span>'+t+'</span>';l.querySelector('input').onchange=function(e){saved[i]=e.target.checked;localStorage.setItem('hnzChecklist',JSON.stringify(saved));count()};box.appendChild(l)});
+function count(){document.getElementById('checkCount').textContent=saved.filter(Boolean).length+' / '+items.length+' done'}count();
+// photo shrink, store dataURL for post form hook
+window.hnzPhotoData='';
+document.getElementById('photoInput').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var img=new Image();img.onload=function(){var c=document.createElement('canvas'),scale=Math.min(1,800/img.width);c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);window.hnzPhotoData=c.toDataURL('image/jpeg',.72);var p=document.getElementById('photoPreview');p.src=window.hnzPhotoData;p.style.display='block';document.getElementById('photoNote').textContent='Photo ready ('+Math.round(window.hnzPhotoData.length/1024)+' KB). Now fill post form below and publish.'};img.src=URL.createObjectURL(f)});
+// attach photo to post details if server rejects long field, keep local note
+var form=document.getElementById('hnzForm');if(form){form.addEventListener('submit',function(){if(window.hnzPhotoData){try{localStorage.setItem('hnzLastPhoto',window.hnzPhotoData)}catch(e){}}},true)}
+})();
+</script>
+
 
 <div class="wrap start">
   <div class="start-card">
