@@ -20,10 +20,24 @@ input,textarea,select{width:100%;padding:11px;border:1.5px solid #d8e0ea;border-
 label{font-weight:700} .note{background:#eef2f7;border-radius:12px;padding:14px 18px}
 @media(prefers-color-scheme:dark){body{background:#0d141d;color:#eef3f8}main{background:#16202d}.note{background:#1c2a3a}}</style><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://helpnepalinz.com/og-image.jpg"></head>
 <body><header><div class="wrap"><strong><a href="/" style="color:#fff;text-decoration:none"><img src="/logo.png?v=20261226" alt="Help Nepali NZ logo" width="40" height="40" style="border-radius:9px;vertical-align:middle;background:#fff"> Help Nepali NZ</a></strong>
-<nav><a href="/">Home</a><a href="/jobs.html">Jobs</a><a href="/rooms.html">Rooms</a><a href="/business.html">Business</a><a href="/guides.html">Guides</a><a href="/stories.html">Stories</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav></div></header>
+<nav><a href="/">Home</a><a href="/jobs.html">Jobs</a><a href="/rooms.html">Rooms</a><a href="/business.html">Business</a><a href="/guides.html">Guides</a><a href="/stories.html">Stories</a><a href="/contact.html#feedback">⭐ Feedback</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav></div></header>
 <main class="wrap">
 <h1>Contact Us</h1>
 <p>We are glad to hear from you — especially if a listing is wrong, a Nepali shop or restaurant is missing, a guide confused you, or you have a question the site should answer for the next family arriving in New Zealand.</p>
+<section class="note" id="feedback"><h2>⭐ Give feedback about this website</h2>
+<p>Tap the stars and tell us what helped, what was confusing, or what we should add next. Feedback is <strong>private — only the site admin can read it</strong>. Name is optional. Please do not write passport, visa or bank details.</p>
+<form id="feedbackForm">
+<div role="group" aria-label="Star rating" id="fbStars" style="display:flex;gap:6px;margin:4px 0 14px;flex-wrap:wrap">
+<button type="button" data-rating="1" aria-label="1 star" aria-pressed="false" style="font-size:34px;line-height:1;min-width:52px;min-height:52px;border:2px solid #d8e0ea;border-radius:14px;background:#fff;color:#c3ccd8;cursor:pointer">★</button>
+<button type="button" data-rating="2" aria-label="2 stars" aria-pressed="false" style="font-size:34px;line-height:1;min-width:52px;min-height:52px;border:2px solid #d8e0ea;border-radius:14px;background:#fff;color:#c3ccd8;cursor:pointer">★</button>
+<button type="button" data-rating="3" aria-label="3 stars" aria-pressed="false" style="font-size:34px;line-height:1;min-width:52px;min-height:52px;border:2px solid #d8e0ea;border-radius:14px;background:#fff;color:#c3ccd8;cursor:pointer">★</button>
+<button type="button" data-rating="4" aria-label="4 stars" aria-pressed="false" style="font-size:34px;line-height:1;min-width:52px;min-height:52px;border:2px solid #d8e0ea;border-radius:14px;background:#fff;color:#c3ccd8;cursor:pointer">★</button>
+<button type="button" data-rating="5" aria-label="5 stars" aria-pressed="false" style="font-size:34px;line-height:1;min-width:52px;min-height:52px;border:2px solid #d8e0ea;border-radius:14px;background:#fff;color:#c3ccd8;cursor:pointer">★</button>
+</div>
+<label>Your name (optional)<input id="fbName" maxlength="60" placeholder="Leave empty to stay anonymous"></label>
+<label>Your feedback<textarea id="fbMessage" maxlength="1000" rows="4" required placeholder="e.g. Work visa job checker is very helpful. Please add…"></textarea></label>
+<button class="btn" type="submit" id="fbSend" style="border:0;cursor:pointer">Send feedback ⭐</button>
+<p id="fbNote" role="status" aria-live="polite"></p></form></section>
 <h2>Fastest way: Friend Finder</h2>
 <p>Our community contact and chat runs through Sathi Khojak Friend Finder, where Nepali people near you can also help. Sign up there, create your profile, and message the community directly.</p>
 <p><a class="btn" href="https://pdfhunterr.com/sathi.html?v=20261225stay&amp;ffv=9">Open Friend Finder — sign up &amp; connect</a></p>
@@ -47,9 +61,25 @@ document.getElementById('cCopy').addEventListener('click',function(){
 });
 </script><section class="note"><h2>Send us a message</h2><form id="contactForm"><label>Your name<input name="name" maxlength="60" required></label><label>Email (so we can reply)<input name="email" type="email" maxlength="120"></label><label>Message<textarea name="message" maxlength="1000" rows="5" required></textarea></label><button class="btn" type="submit">Send message</button><p id="contactMsg" role="status"></p></form></section></main>
 <footer><div class="wrap"><p><strong>Nepali in NZ Help</strong> — general community information only, not immigration, legal or financial advice.</p>
-<p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Disclaimer</a> · <a href="https://helpnepalinz.goatcounter.com/">Visitor stats</a></p></div></footer>
+<p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/contact.html#feedback">⭐ Give feedback</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Disclaimer</a> · <a href="https://helpnepalinz.goatcounter.com/">Visitor stats</a></p></div></footer>
 <script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script>firebase.initializeApp({apiKey:"AIzaSyCu8sH0vBu61EcBWweHHKAd7T1lZND-wsI",authDomain:"pdfhunterr-sathi.firebaseapp.com",databaseURL:"https://pdfhunterr-sathi-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"pdfhunterr-sathi",appId:"1:422427370911:web:800eaed008a2f030ec09aa"});var cuid=null;firebase.auth().signInAnonymously().then(function(u){cuid=u.user.uid}).catch(function(){});
-document.getElementById('contactForm').onsubmit=function(e){e.preventDefault();var f=new FormData(e.target);var p={name:f.get('name'),email:f.get('email')||'',message:f.get('message'),uid:cuid||'anon',t:Date.now()};
-firebase.database().ref('helpnz/contact').push(p).then(function(){document.getElementById('contactMsg').textContent='Thank you! Message sent.';e.target.reset()}).catch(function(){var q=JSON.parse(localStorage.getItem('hnzContactQueue')||'[]');q.push(p);localStorage.setItem('hnzContactQueue',JSON.stringify(q));document.getElementById('contactMsg').textContent='Saved on this phone — message sending is being activated, please try again soon.'});};
+function ensureUid(cb,fail){if(cuid){cb(cuid);return;}firebase.auth().signInAnonymously().then(function(u){cuid=u.user.uid;cb(cuid);}).catch(fail);}
+document.getElementById('contactForm').onsubmit=function(e){e.preventDefault();var f=new FormData(e.target);var msg=document.getElementById('contactMsg');
+ensureUid(function(uid){var p={name:f.get('name'),email:f.get('email')||'',message:f.get('message'),uid:uid,t:Date.now()};
+firebase.database().ref('helpnz/contact').push(p).then(function(){msg.textContent='Thank you! Message sent.';e.target.reset()}).catch(function(){msg.textContent='Could not send right now. Please try again soon.'});},
+function(){msg.textContent='Could not connect. Please try again soon.'});};
+var fbRating=0,fbStars=document.querySelectorAll('#fbStars button');
+function fbPaint(){fbStars.forEach(function(b){var on=Number(b.dataset.rating)<=fbRating;b.style.color=on?'#f5a623':'#c3ccd8';b.style.borderColor=on?'#f5a623':'#d8e0ea';b.style.background=on?'#fff8e6':'#fff';b.setAttribute('aria-pressed',on?'true':'false');});}
+fbStars.forEach(function(b){b.addEventListener('click',function(){fbRating=Number(b.dataset.rating);fbPaint();});});
+document.getElementById('feedbackForm').onsubmit=function(e){e.preventDefault();var note=document.getElementById('fbNote'),btn=document.getElementById('fbSend');
+var message=document.getElementById('fbMessage').value.trim();
+if(!fbRating){note.textContent='Please tap the stars first — 1 is poor, 5 is excellent.';return;}
+if(!message){note.textContent='Please write a short message.';return;}
+btn.disabled=true;note.textContent='Sending your feedback…';
+ensureUid(function(uid){
+firebase.database().ref('helpnz/contact').push({name:(document.getElementById('fbName').value.trim()||'Anonymous').slice(0,60),email:'',message:message.slice(0,1000),kind:'feedback',rating:fbRating,page:'contact',uid:uid,t:Date.now()})
+.then(function(){note.textContent='✅ Thank you! Your feedback was sent privately to the site admin.';e.target.reset();fbRating=0;fbPaint();btn.disabled=false;})
+.catch(function(){note.textContent='Could not send right now. Please try again soon.';btn.disabled=false;});},
+function(){note.textContent='Could not connect. Please try again soon.';btn.disabled=false;});};
 </script><script src="/brand.js?v=20261226pro" defer></script></body></html>

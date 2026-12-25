@@ -464,7 +464,7 @@ show(help[saved]?saved:'work');
 })();
 </script>
 <section id="proNav" style="max-width:980px;margin:14px auto 0;padding:0 14px"><div style="background:#fff;border:1px solid #d8e0ea;border-radius:18px;padding:14px;box-shadow:0 4px 18px rgba(18,38,63,.08)"><strong style="color:#12263f">Explore Help Nepali NZ</strong><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
-<a href="/jobs.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">💼 Jobs</a><a href="/rooms.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">🏠 Rooms</a><a href="/business.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">🍜 Business</a><a href="/guides.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">📘 Guides</a><a href="/work-visa.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">🛂 Work Visa</a><a href="/student-visa.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">🎓 Student Visa</a><a href="/stories.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">💬 Community stories</a><button id="installBtn" hidden style="background:#c8102e;color:#fff;border:0;font-weight:800;padding:11px 16px;border-radius:999px;min-height:44px;cursor:pointer">📲 Install app</button></div></div></section><section id="easy8" aria-label="Easy help">
+<a href="/jobs.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">💼 Jobs</a><a href="/rooms.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">🏠 Rooms</a><a href="/business.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">🍜 Business</a><a href="/guides.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">📘 Guides</a><a href="/work-visa.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">🛂 Work Visa</a><a href="/student-visa.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">🎓 Student Visa</a><a href="/stories.html" style="background:#e8eef7;color:#123a7d;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">💬 Community stories</a><a href="#feedback" style="background:#fff3cd;color:#7a5200;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px">⭐ Give feedback</a><button id="installBtn" hidden style="background:#c8102e;color:#fff;border:0;font-weight:800;padding:11px 16px;border-radius:999px;min-height:44px;cursor:pointer">📲 Install app</button></div></div></section><section id="easy8" aria-label="Easy help">
 <div class="e-card"><h2>🔎 Search — direct answer</h2>
 <input id="easyQ" placeholder="Type: room, job, work visa, IRD, bank, SIM, momo…">
 <div class="e-row"><button class="e-btn" id="easyGo">Search</button>
@@ -916,6 +916,26 @@ Kind regards,
     </div>
   </section>
 
+  <section class="block" id="feedback">
+    <div class="sec-head"><h2>⭐ How is this website? Give feedback</h2><span class="nepali">यो वेबसाइट कस्तो लाग्यो?</span></div>
+    <p class="sec-sub">Tap the stars and tell us what helped, what was confusing, or what we should add next. Your feedback is <strong>private — only the site admin can read it</strong>. Name is optional. Please do not write passport, visa or bank details.</p>
+    <form id="feedbackForm" style="background:#fff;border:1px solid #d8e0ea;border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(18,38,63,.08);max-width:680px">
+      <div role="group" aria-label="Star rating" id="fbStars" style="display:flex;gap:6px;margin:4px 0 14px">
+        <button type="button" data-rating="1" aria-label="1 star" aria-pressed="false" style="font-size:34px;line-height:1;min-width:52px;min-height:52px;border:2px solid #d8e0ea;border-radius:14px;background:#fff;color:#c3ccd8;cursor:pointer">★</button>
+        <button type="button" data-rating="2" aria-label="2 stars" aria-pressed="false" style="font-size:34px;line-height:1;min-width:52px;min-height:52px;border:2px solid #d8e0ea;border-radius:14px;background:#fff;color:#c3ccd8;cursor:pointer">★</button>
+        <button type="button" data-rating="3" aria-label="3 stars" aria-pressed="false" style="font-size:34px;line-height:1;min-width:52px;min-height:52px;border:2px solid #d8e0ea;border-radius:14px;background:#fff;color:#c3ccd8;cursor:pointer">★</button>
+        <button type="button" data-rating="4" aria-label="4 stars" aria-pressed="false" style="font-size:34px;line-height:1;min-width:52px;min-height:52px;border:2px solid #d8e0ea;border-radius:14px;background:#fff;color:#c3ccd8;cursor:pointer">★</button>
+        <button type="button" data-rating="5" aria-label="5 stars" aria-pressed="false" style="font-size:34px;line-height:1;min-width:52px;min-height:52px;border:2px solid #d8e0ea;border-radius:14px;background:#fff;color:#c3ccd8;cursor:pointer">★</button>
+      </div>
+      <label for="fbName" style="font-weight:700;color:#12263f">Your name (optional)</label>
+      <input id="fbName" maxlength="60" placeholder="Leave empty to stay anonymous" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #8fa3ba;border-radius:10px;font:inherit;margin:6px 0 14px;background:#fff;color:#17202b">
+      <label for="fbMessage" style="font-weight:700;color:#12263f">Your feedback</label>
+      <textarea id="fbMessage" maxlength="1000" rows="4" required placeholder="e.g. Student visa page helped me. Please add more about part-time jobs…" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #8fa3ba;border-radius:10px;font:inherit;margin:6px 0 14px;background:#fff;color:#17202b"></textarea>
+      <button type="submit" id="fbSend" style="background:#c8102e;color:#fff;border:0;font-weight:800;padding:13px 24px;border-radius:999px;min-height:48px;cursor:pointer;font-size:16px">Send feedback ⭐</button>
+      <p id="fbNote" role="status" aria-live="polite" style="margin:12px 0 0;color:#2b3d52"></p>
+    </form>
+  </section>
+
 </main>
 
 <footer>
@@ -923,7 +943,7 @@ Kind regards,
     <p class="nepali">धन्यवाद! तपाईंको यात्रा सजिलो होस्।</p>
     <p><strong style="color:#fff">Nepali in NZ Help</strong> — for Nepali students, workers and families in New Zealand. This site shares general community information only. It is not immigration, legal or financial advice. Visa and tenancy rules change, so always confirm your own situation with Immigration New Zealand, Tenancy Services, or a licensed adviser.</p>
     <p>Know a Nepali shop, restaurant, momo cart or community group people should hear about? Use the business form above to copy and share its details.</p>
-    <p style="font-size:.95em"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Disclaimer</a></p>
+    <p style="font-size:.95em"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="#feedback">⭐ Give feedback</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Disclaimer</a></p>
     <p style="font-size:.85em"><a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats</a> · v2026.12.26-pro</p>
   </div>
 </footer>
@@ -1741,6 +1761,31 @@ if(have)have.onclick=function(){
  var details=[val('roomHaveType'),val('roomHaveWho'),val('roomHaveDate')?('Available: '+val('roomHaveDate')):'',rent?('Rent: $'+rent+'/week'):'',val('roomHaveBills'),val('roomHaveDetail'),val('roomHaveContact')].filter(Boolean).join('. ');
  publish({type:'room-available',title:val('roomHaveTitle'),city:val('roomHaveCity'),price:rent?('$'+rent+'/week'):'',details:details,contact:val('roomHaveContactDetail'),showContact:!!val('roomHaveContactDetail')},'roomHaveNote',have);
 };
+})();
+</script>
+<script>
+(function(){
+var rating=0,stars=document.querySelectorAll('#fbStars button');
+function paint(){stars.forEach(function(b){var on=Number(b.dataset.rating)<=rating;b.style.color=on?'#f5a623':'#c3ccd8';b.style.borderColor=on?'#f5a623':'#d8e0ea';b.style.background=on?'#fff8e6':'#fff';b.setAttribute('aria-pressed',on?'true':'false');});}
+stars.forEach(function(b){b.addEventListener('click',function(){rating=Number(b.dataset.rating);paint();});});
+var form=document.getElementById('feedbackForm');
+form.addEventListener('submit',function(ev){
+ ev.preventDefault();
+ var note=document.getElementById('fbNote'),btn=document.getElementById('fbSend');
+ var message=document.getElementById('fbMessage').value.trim();
+ if(!rating){note.textContent='Please tap the stars first — 1 is poor, 5 is excellent.';return;}
+ if(!message){note.textContent='Please write a short message.';return;}
+ btn.disabled=true;note.textContent='Sending your feedback…';
+ function save(uid){
+  firebase.database().ref('helpnz/contact').push({name:(document.getElementById('fbName').value.trim()||'Anonymous').slice(0,60),email:'',message:message.slice(0,1000),kind:'feedback',rating:rating,page:'homepage',uid:uid,t:Date.now()})
+  .then(function(){note.textContent='✅ Thank you! Your feedback was sent privately to the site admin.';form.reset();rating=0;paint();btn.disabled=false;})
+  .catch(function(){note.textContent='Could not send right now. Please try again, or use the Contact page.';btn.disabled=false;});
+ }
+ try{
+  var u=firebase.auth().currentUser;
+  if(u)save(u.uid);else firebase.auth().signInAnonymously().then(function(r){save(r.user.uid);}).catch(function(){note.textContent='Could not connect. Please try again soon.';btn.disabled=false;});
+ }catch(e){note.textContent='Could not connect. Please try again soon.';btn.disabled=false;}
+});
 })();
 </script>
 </body>

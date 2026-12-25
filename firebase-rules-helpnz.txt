@@ -1,5 +1,5 @@
 MERGE into existing Realtime Database rules for project pdfhunterr-sathi — do NOT replace whole rules (Friend Finder must stay).
-Replace the existing "helpnz" node with this expanded one (posts/reports unchanged in behaviour, plus contact/stories/admin):
+Replace the existing "helpnz" node with this expanded one (posts/reports unchanged in behaviour, plus contact (incl. private star feedback: kind='feedback', rating 1-5, page)/stories/admin):
 
 "helpnz": {
   "admins": { ".read": false, ".write": false },
@@ -21,7 +21,7 @@ Replace the existing "helpnz" node with this expanded one (posts/reports unchang
     ".read": "auth != null && root.child('helpnz/admins').child(auth.uid).val() === true",
     "$id": {
       ".write": "(auth != null && !data.exists() && newData.child('uid').val() === auth.uid) || (auth != null && root.child('helpnz/admins').child(auth.uid).val() === true && !newData.exists())",
-      ".validate": "newData.hasChildren(['name','message','uid','t']) && newData.child('name').isString() && newData.child('name').val().length <= 60 && newData.child('message').isString() && newData.child('message').val().length <= 1000"
+      ".validate": "newData.hasChildren(['name','message','uid','t']) && newData.child('name').isString() && newData.child('name').val().length <= 60 && newData.child('message').isString() && newData.child('message').val().length <= 1000 && (!newData.hasChild('rating') || (newData.child('rating').isNumber() && newData.child('rating').val() >= 1 && newData.child('rating').val() <= 5)) && (!newData.hasChild('kind') || (newData.child('kind').isString() && newData.child('kind').val().length <= 20))"
     }
   },
   "stories": {
