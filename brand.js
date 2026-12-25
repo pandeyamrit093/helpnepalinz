@@ -94,3 +94,24 @@ document.addEventListener('change',function(e){
   if(optedIn()&&supported()&&Notification.permission==='granted')sendCheck(true);
 });
 })();
+/* Top menu dropdowns v2026.12.26-topmenu */
+(function(){
+function closeAll(except){
+ document.querySelectorAll('.tm-btn[aria-expanded="true"]').forEach(function(b){
+  if(b!==except){b.setAttribute('aria-expanded','false');var p=document.getElementById(b.getAttribute('aria-controls'));if(p)p.hidden=true;}
+ });
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('.tm-btn'):null;
+ if(b){
+  var p=document.getElementById(b.getAttribute('aria-controls'));
+  var open=b.getAttribute('aria-expanded')==='true';
+  closeAll(b);
+  b.setAttribute('aria-expanded',open?'false':'true');
+  if(p)p.hidden=open;
+  return;
+ }
+ if(!e.target.closest||!e.target.closest('.topmenu'))closeAll(null);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null)});
+})();
