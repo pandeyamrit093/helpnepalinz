@@ -231,72 +231,78 @@ footer p{max-width:72ch;font-size:.94rem}
 .nav-label{min-width:0}
 @media(max-width:480px){.nav-ico{width:28px;height:28px}.nav-ico svg{width:16px;height:16px}.jump-row{gap:8px}}
 </style>
-<style id="topMenuCss">
-/* Top menu dropdowns v2026.12.26-topmenu */
-.topmenu{position:sticky;top:0;z-index:60;background:#0d2c5f;color:#fff;box-shadow:0 2px 10px rgba(13,44,95,.25)}
-.topmenu-row{display:flex;gap:4px;overflow-x:auto;padding:8px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:1120px;margin:0 auto}
-.topmenu-row::-webkit-scrollbar{display:none}
-.tm-item{flex:0 0 auto}
-.tm-btn,.tm-home{appearance:none;border:0;background:rgba(255,255,255,.14);color:#fff!important;font:inherit;font-weight:800;font-size:16px;padding:11px 16px;border-radius:999px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.tm-btn[aria-expanded="true"]{background:#c8102e}
-.tm-panel{position:absolute;left:10px;right:10px;top:calc(100% + 6px);background:#fff;color:#17202b;border:2px solid #123a7d;border-radius:18px;box-shadow:0 14px 40px rgba(13,44,95,.28);padding:10px;max-width:560px;margin:0 auto}
-.tm-panel[hidden]{display:none}
-.tm-panel a{display:flex;align-items:center;gap:10px;color:#12263f!important;text-decoration:none;font-weight:700;font-size:17px;padding:13px 14px;border-radius:12px;min-height:52px}
-.tm-panel a small{display:block;color:#43566c;font-weight:600;font-size:.88rem}
-.tm-panel a:active,.tm-panel a:hover{background:#e8eef7}
-@media(min-width:760px){.tm-panel{left:auto;right:auto;width:420px}}
+<style id="threedotCss">/* Three-dot menu drawer v2026.12.26-threedot */
+.hnz-topbar{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:10px;background:#0d2c5f;color:#fff;padding:6px 12px;box-shadow:0 2px 10px rgba(13,44,95,.28)}
+#hnzDots{appearance:none;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:14px;min-width:64px;min-height:52px;padding:4px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:2px;font:inherit}
+#hnzDots:active{background:#c8102e}
+.hnz-dots{font-size:34px;line-height:1;font-weight:800}
+.hnz-dots-label{font-size:15px;font-weight:800}
+.hnz-top-title{color:#fff!important;text-decoration:none;font-weight:800;font-size:19px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hnz-top-install{appearance:none;border:0;background:#0b6e4f;color:#fff;font:inherit;font-weight:800;font-size:16px;border-radius:999px;padding:11px 16px;min-height:48px;cursor:pointer;white-space:nowrap}
+.brandbar{display:none!important}
+.hnz-scrim{position:fixed;inset:0;background:rgba(8,20,40,.55);z-index:80}
+.hnz-scrim[hidden]{display:none}
+.hnz-drawer{position:fixed;top:0;left:0;bottom:0;z-index:90;width:min(86vw,350px);background:#fff;color:#17202b;box-shadow:8px 0 32px rgba(8,20,40,.35);transform:translateX(-106%);transition:transform .25s ease;visibility:hidden;display:flex;flex-direction:column}
+.hnz-drawer.open{transform:translateX(0);visibility:visible}
+.hnz-drawer-head{display:flex;align-items:center;gap:12px;background:#0d2c5f;color:#fff;padding:14px 16px}
+.hnz-drawer-head img{border-radius:10px;background:#fff}
+.hnz-drawer-head strong{display:block;font-size:19px;line-height:1.2}
+.hnz-drawer-head small{opacity:.88;font-size:14px}
+#hnzDrawerClose{margin-left:auto;appearance:none;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:32px;line-height:1;width:52px;height:52px;border-radius:50%;cursor:pointer;flex:0 0 auto}
+.hnz-drawer-scroll{overflow-y:auto;padding:8px 12px calc(24px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+.hnz-drawer-group{margin:18px 6px 6px;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#c8102e}
+.hnz-drawer-scroll a{display:flex;flex-direction:column;justify-content:center;gap:1px;color:#12263f!important;text-decoration:none;font-weight:700;font-size:18px;padding:11px 14px;border-radius:14px;min-height:54px}
+.hnz-drawer-scroll a small{color:#43566c;font-weight:600;font-size:14px}
+.hnz-drawer-scroll a:active,.hnz-drawer-scroll a:hover{background:#e8eef7}
+.hnz-drawer-install{width:100%;text-align:left;appearance:none;border:0;background:#0b6e4f;color:#fff;font:inherit;font-weight:800;font-size:19px;border-radius:16px;padding:15px 16px;min-height:64px;cursor:pointer;margin-top:20px;display:flex;flex-direction:column;gap:2px}
+.hnz-drawer-install small{font-size:14px;font-weight:600;opacity:.92}
+.hnz-drawer-ver{color:#7a8794;font-size:13px;text-align:center;margin:16px 0 0}
+body.hnz-drawer-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.hnz-drawer{transition:none}}
+</style><style id="declutter26">
+.hero p.lead{max-width:60ch}
+.hero-actions .btn{flex:1 1 auto}
+#easyTools>summary,.today-small summary,.pas summary{cursor:pointer;font-weight:800;font-size:20px;color:#12263f;min-height:56px;display:flex;align-items:center;list-style:none}
+#easyTools>summary::-webkit-details-marker,.today-small summary::-webkit-details-marker,.pas summary::-webkit-details-marker{display:none}
+.today-small .card{padding:6px 16px 14px}
+.pas details{background:#fff;border:1px solid #d8e0ea;border-radius:18px;padding:6px 16px 14px}
+#feedback details>summary{cursor:pointer;font-weight:800;font-size:22px;color:#12263f;min-height:60px;display:flex;align-items:center}
+@media(max-width:900px){.hero-imgs,.hero-panel{height:130px}}
 </style></head>
-<body><nav class="topmenu" aria-label="Main menu"><div class="topmenu-row">
-<a class="tm-home" href="/">🏠 Home</a>
-<div class="tm-item"><button class="tm-btn" type="button" aria-expanded="false" aria-controls="tm-visa">🛂 Visa ▾</button></div>
-<div class="tm-item"><button class="tm-btn" type="button" aria-expanded="false" aria-controls="tm-advisers">👩‍⚖️ Advisers ▾</button></div>
-<div class="tm-item"><button class="tm-btn" type="button" aria-expanded="false" aria-controls="tm-rooms">🏠 Rooms ▾</button></div>
-<div class="tm-item"><button class="tm-btn" type="button" aria-expanded="false" aria-controls="tm-jobs">💼 Jobs ▾</button></div>
-<div class="tm-item"><button class="tm-btn" type="button" aria-expanded="false" aria-controls="tm-business">🍜 Business ▾</button></div>
-<div class="tm-item"><button class="tm-btn" type="button" aria-expanded="false" aria-controls="tm-guides">📘 Guides ▾</button></div>
-</div>
-<div class="tm-panel" id="tm-visa" hidden>
-<a href="/student-visa.html">🎓<span>Student Visa<small>Subject checker · Green List · post-study years</small></span></a>
-<a href="/work-visa.html">💼<span>Work Visa<small>Job tier checker · rights · residency path</small></span></a>
-<a href="/work-visa.html#visitor">🧳<span>Visitor Visa<small>Visit rules · no work · study up to 3 months</small></span></a>
-<a href="/partner-dependent.html">👧<span>Dependent Visa<small>Dependent child · partner student vs worker</small></span></a>
-<a href="/partner-dependent.html">💑<span>Partner Visa<small>Visitor to partner work · documents</small></span></a>
-</div>
-<div class="tm-panel" id="tm-advisers" hidden>
-<a href="/#immigration-advisers">🛂<span>All Nepali advisers<small>Licence number, phone, email &amp; contact</small></span></a>
-<a href="/#immigration-advisers">🇳🇿<span>Daya Nidhi Gautam — Auckland<small>Himalaya Immigration Services</small></span></a>
-<a href="/#immigration-advisers">🇳🇿<span>Aarati (RT) Giri — Auckland<small>White Cloud Immigration</small></span></a>
-<a href="/#immigration-advisers">🇳🇿<span>Birendra (Biren) Karki — Auckland<small>Link Immigration and Visa Services</small></span></a>
-<a href="/#immigration-advisers">🌏<span>Birochan Shrestha — Nepal / Australia<small>Genix Education and Migration</small></span></a>
-<a href="/#immigration-advisers">🌏<span>Ramesh Raj Sharma — Australia<small>Safal Educations and Visas Services</small></span></a>
-</div>
-<div class="tm-panel" id="tm-rooms" hidden>
-<a href="/rooms.html">🏠<span>Rooms page<small>Vacant rooms &amp; people looking</small></span></a>
-<a href="/#looking-for-room">🔎<span>I am looking for a room<small>Post what you need</small></span></a>
-<a href="/#room-available">🛏️<span>I have a vacant room<small>Post your room for rent</small></span></a>
-<a href="/#community-posts">📣<span>Community posts<small>Rooms, jobs &amp; businesses</small></span></a>
-</div>
-<div class="tm-panel" id="tm-jobs" hidden>
-<a href="/jobs.html">💼<span>Jobs page<small>Community job posts</small></span></a>
-<a href="/#jobs">🔎<span>Jobs board<small>SEEK, Indeed, Trade Me, MyMSD links</small></span></a>
-<a href="/#community-posts">📣<span>Post looking / hiring<small>Publish for everyone</small></span></a>
-<a href="/work-visa.html#job-checker">🛂<span>Job tier checker<small>Green List &amp; residency path</small></span></a>
-</div>
-<div class="tm-panel" id="tm-business" hidden>
-<a href="/business.html">🍜<span>Business page<small>Nepali businesses</small></span></a>
-<a href="/#nepali-shops">🥟<span>Restaurants &amp; momo carts<small>Maps &amp; directions</small></span></a>
-<a href="/#community-posts">➕<span>Add your business<small>Free community post</small></span></a>
-</div>
-<div class="tm-panel" id="tm-guides" hidden>
-<a href="/guides.html">📘<span>All guides<small>First weeks in NZ</small></span></a>
-<a href="/nrna-nz.html">🇳🇵<span>NRNA NZ community help<small>Contact · membership · events · support</small></span></a>
-<a href="/student-visa.html#study-checker">🎓<span>Student study checker<small>Subject · tier · post-study</small></span></a>
-<a href="/work-visa.html#job-checker">💼<span>Work job checker<small>Tier · Green List · residency</small></span></a>
-<a href="/#immigration-news">📰<span>Immigration news<small>Daily official update</small></span></a>
-<a href="/stories.html">💬<span>Community stories<small>Read &amp; share</small></span></a>
-<a href="/contact.html#feedback">⭐<span>Give feedback<small>Tell us what is confusing</small></span></a>
-</div>
-</nav>
+<body><header class="hnz-topbar"><button id="hnzDots" type="button" aria-label="Open menu — all main sections" aria-expanded="false" aria-controls="hnzDrawer"><span class="hnz-dots" aria-hidden="true">⋮</span><span class="hnz-dots-label">Menu</span></button><a class="hnz-top-title" href="/">Help Nepali NZ</a><button class="hnz-top-install js-install" type="button">📲 Install</button></header>
+<div class="hnz-scrim" id="hnzScrim" hidden></div>
+<nav class="hnz-drawer" id="hnzDrawer" aria-label="Main sections" aria-hidden="true">
+<div class="hnz-drawer-head"><img src="/logo.png?v=20261226" alt="" width="44" height="44"><div><strong>Help Nepali NZ</strong><small>Tap a section to go there</small></div><button id="hnzDrawerClose" type="button" aria-label="Close menu">×</button></div>
+<div class="hnz-drawer-scroll">
+<p class="hnz-drawer-group">Main</p>
+<a href="/">🏠 Home</a>
+<a href="/rooms.html">🏠 Rooms<small>Find a room · vacant room</small></a>
+<a href="/jobs.html">💼 Jobs<small>Find work · hiring</small></a>
+<a href="/business.html">🍜 Business<small>Nepali shops, restaurants, momo</small></a>
+<a href="/guides.html">📘 Guides<small>IRD, bank, SIM, driving, school</small></a>
+<a href="/#immigration-advisers">🛂 Immigration advisers<small>Nepali licensed advisers &amp; contact</small></a>
+<a href="/#immigration-news">📰 Immigration news<small>Daily official update</small></a>
+<a href="/stories.html">💬 Community stories</a>
+<a href="/#community-posts">📣 Post room / job / business</a>
+<a href="/nrna-nz.html">🇳🇵 NRNA NZ community help</a>
+<p class="hnz-drawer-group">Visa help</p>
+<a href="/#visaPicker">❓ Which visa are you on?</a>
+<a href="/student-visa.html">🎓 Student Visa<small>Subject checker · post-study years</small></a>
+<a href="/work-visa.html">💼 Work Visa<small>Job checker · rights · residency</small></a>
+<a href="/work-visa.html#visitor">🧳 Visitor Visa</a>
+<a href="/partner-dependent.html">👧 Dependent Visa</a>
+<a href="/partner-dependent.html">💑 Partner Visa<small>Visitor to partner work</small></a>
+<p class="hnz-drawer-group">More</p>
+<a href="/#emergency">🚨 Emergency numbers</a>
+<a href="/#easyTools">🧮 Calculators &amp; checklist</a>
+<a href="/#feedback">⭐ Give feedback</a>
+<a href="/contact.html">✉️ Contact</a>
+<a href="/about.html">ℹ️ About</a>
+<a href="/privacy.html">🔒 Privacy</a>
+<a href="/terms.html">📄 Terms</a>
+<button class="hnz-drawer-install js-install" type="button">📲 Install app<small>Put Help Nepali NZ on your home screen — free</small></button>
+<p class="hnz-drawer-ver">v2026.12.26-threedot</p>
+</div></nav>
 
 <header class="hero">
   <div class="hero-imgs">
@@ -447,8 +453,8 @@ footer p{max-width:72ch;font-size:.94rem}
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px"><img src="logo.svg" alt="Help Nepali NZ logo" width="72" height="72" style="width:72px;height:72px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.3)"><div><div style="font-weight:800;font-size:1.25rem;line-height:1.2">Help Nepali NZ</div><div style="color:#ffd9de;font-size:.95rem">helpnepalinz.com</div></div></div>
     <h1>Nepali in NZ Help</h1>
     <p class="nepali-sub nepali">नमस्ते! न्युजिल्यान्डमा नेपालीका लागि सजिलो सहयोग</p>
-    <p class="lead">Simple, honest help for Nepali people living in New Zealand — finding work, renting a home, student visa rules, study, and family life in Hamilton. Practical guides in easy English, made for the Nepali community.</p>
-    <div class="hero-actions" style="margin-bottom:10px"><a class="btn btn-red" href="#immigration-advisers">🛂 Advisers — Nepali immigration help</a><a class="btn btn-ghost" href="#installTop" id="installTopLink">📲 Install app</a><button class="btn btn-ghost" id="notifyBell" type="button" aria-controls="notifyPanel">🔔 Turn on alerts</button></div><div id="notifyPanel" hidden style="background:#fff;color:#17202b;border:2px solid #c8102e;border-radius:18px;padding:16px;margin:0 0 14px;max-width:640px">
+    <p class="lead">Jobs, rooms, visa help and guides for Nepali people in New Zealand — easy English &amp; Nepali. Tap <strong>⋮ Menu</strong> (top left) for all sections.</p>
+    <div class="hero-actions" style="margin-bottom:10px"><a class="btn btn-red" href="#installTop" id="installTopLink">📲 Install app — free</a><button class="btn btn-ghost" id="notifyBell" type="button" aria-controls="notifyPanel">🔔 Turn on alerts</button></div><div id="notifyPanel" hidden style="background:#fff;color:#17202b;border:2px solid #c8102e;border-radius:18px;padding:16px;margin:0 0 14px;max-width:640px">
 <h2 style="margin:0 0 6px;font-size:1.25rem">🔔 Get update alerts <span lang="ne" style="color:#c8102e;font-size:1rem">नयाँ जानकारीको सूचना</span></h2>
 <p style="margin:0 0 10px">Choose what you want alerts for. Choices save on this phone.</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:1.05rem">
@@ -465,22 +471,7 @@ footer p{max-width:72ch;font-size:.94rem}
 <a href="https://wa.me/?text=Help%20Nepali%20NZ%20%E2%80%94%20immigration%20news%2C%20rooms%2C%20jobs%20and%20visa%20help%20for%20Nepali%20people%20in%20NZ%3A%20https%3A%2F%2Fhelpnepalinz.com%2F" target="_blank" rel="noopener" style="background:#25D366;color:#063b1f;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none;min-height:48px;display:inline-flex;align-items:center">WhatsApp share</a></p>
 <p id="notifyStatus" aria-live="polite" style="margin:6px 0 0;color:#3d4b5c">Tick what you want, then turn on alerts. Choices save on this phone only.</p>
 <p style="margin:8px 0 0;color:#3d4b5c;font-size:.95rem">Honest note: alerts check when you open the site/app (best after Install app). There is no server push yet, so an alert may wait until you next open it. WhatsApp share is the fallback to tell friends fast.</p>
-</div>
-
-    <div class="hero-actions">
-      <a class="btn btn-red" href="#guides"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="nav-label">Read the 10 guides</span></a>
-      <a class="btn btn-ghost" href="https://pdfhunterr.com/sathi.html?v=20261225stay&amp;ffv=9" target="_blank" rel="noopener"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.7 1.8 5.5 4.8"/></svg></span><span class="nav-label">Connect with Nepali people — sign up on Friend Finder</span></a>
-    </div>
-    <nav class="jump-row" aria-label="Jump to a section">
-      <a href="#immigration-advisers"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M8.5 17.5h7"/></svg></span><span class="nav-label">Nepali immigration advisers</span></a>
-      <a href="#jobs"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M2.5 13h19"/></svg></span><span class="nav-label">Jobs board</span></a>
-      <a href="#rooms"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span><span class="nav-label">Rooms: looking / vacant room for rent</span></a>
-      <a href="#study-providers"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 4l10 5.5-10 5.5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9.5V16"/></svg></span><span class="nav-label">Study: institutes by city</span></a>
-      <a href="#nepali-shops"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 6l1.5-3h15L21 6c0 2-1.6 3.5-3.5 3.5S14 8 14 6c0 2-1.6 3.5-3.5 3.5S7 8 7 6c0 2-1.6 3.5-3.5 3.5S3 8 3 6z"/><path d="M9.5 20v-5h5v5"/></svg></span><span class="nav-label">Nepali shops, restaurants &amp; momo carts</span></a>
-      <a href="#tools"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.7l-3 3 1.4 2.8 3.2-.7a4 4 0 0 1-5.2 4.6L7 21.9a2.1 2.1 0 0 1-3-3l9.4-9.4a4 4 0 0 1 1.1-3z"/></svg></span><span class="nav-label">Free tools</span></a>
-      <a href="#hamilton"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5S5 15.8 5 9.8a7 7 0 0 1 14 0c0 6-7 11.7-7 11.7z"/><circle cx="12" cy="9.8" r="2.8"/></svg></span><span class="nav-label">New in Hamilton</span></a>
-    </div>
-  </div></div></div>
+</div></div></div></div>
 </header>
 <style id="easy8css">
 #easy8{max-width:980px;margin:14px auto;padding:0 14px;color:#17202b;color-scheme:light}
@@ -581,7 +572,7 @@ section.block{padding:26px 0 6px}
 <button class="e-btn alt cityBtn" data-city="Hamilton">Hamilton</button><button class="e-btn alt cityBtn" data-city="Auckland">Auckland</button><button class="e-btn alt cityBtn" data-city="Wellington">Wellington</button><button class="e-btn alt cityBtn" data-city="Christchurch">Christchurch</button></div>
 <p id="cityNote"></p><div id="easyAnswer"></div></div>
 
-<div class="e-card"><h2>🚨 Emergency — one tap</h2><div class="e-row">
+<details class="e-card" id="easyTools"><summary>🧰 More tools — emergency · calculators · checklist</summary><div id="emergency"><h2>🚨 Emergency — one tap</h2><div class="e-row">
 <a class="e-btn red" href="tel:111">☎ 111 Emergency</a><a class="e-btn" href="tel:105">☎ 105 Police non-emergency</a>
 <a class="e-btn green" href="tel:0800611116">☎ Healthline 0800 611 116</a><a class="e-btn alt" href="tel:1737">☎ 1737 Need to Talk</a>
 <a class="e-btn alt" href="tel:0800764766">☎ Poisons 0800 764 766</a></div>
@@ -599,7 +590,7 @@ section.block{padding:26px 0 6px}
 <div class="e-card"><details><summary>📷 Room / business photo</summary>
 <p>Add photo when you post below. Photo is shrunk and saved with your post if server allows; if not, preview stays on this phone only — we will say so.</p>
 <input id="photoInput" type="file" accept="image/*"><img id="photoPreview" alt="Your photo preview"><p id="photoNote"></p>
-<a class="e-btn" href="#community-posts">Go to post form ↓</a></details></div>
+<a class="e-btn" href="#community-posts">Go to post form ↓</a></details></div></details>
 </section><section id="visaPicker" aria-label="Choose your visa">
 <div class="vp-card"><h2>🛂 Which visa are you on?</h2><p class="vp-sub">Tap one — help for your visa shows here. <span lang="ne">तपाईं कुन भिसामा हुनुहुन्छ?</span></p>
 <div class="vp-row" role="group" aria-label="Visa type">
@@ -621,24 +612,19 @@ section.block{padding:26px 0 6px}
 <a class="bb jobs" href="/jobs.html">💼 Jobs<small>Find work / hiring</small></a>
 <a class="bb biz" href="/business.html">🍜 Business<small>Nepali shops, restaurants, momo</small></a>
 <a class="bb guides" href="/guides.html">📘 Guides<small>IRD, bank, SIM, driving, school</small></a>
-<a class="bb feedback" style="grid-column:1/-1" href="#feedback">⭐ Give feedback<small>Tell us what helped or what is confusing</small></a>
-</div>
-<div class="bb-row">
-<a href="/work-visa.html">🛂 Work Visa</a><a href="/student-visa.html">🎓 Student Visa</a>
-<a href="/stories.html">💬 Community stories</a><a href="#community-posts">🏠 Post room / job / business</a>
 </div></div></section>
-<div class="today-small"><div class="card" id="daily">
+<div class="today-small"><div class="card" id="daily"><details><summary>📅 Today — date/Patro · exchange rate · weather</summary>
 <h2 data-en="Today in Hamilton" data-ne="आज ह्यामिल्टनमा">Today in Hamilton</h2>
 <div class="grid">
 <div><h3>📅 Date / Patro</h3><p id="hnzDate">Loading…</p><p><a class="hnz-btn" target="_blank" rel="noopener" href="https://www.hamropatro.com/">Open Nepali Patro</a></p></div>
 <div><h3>💱 NZD → NPR</h3><p id="hnzFx">Loading exchange rate…</p><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q=1+NZD+to+NPR">Check rate</a></p></div>
 <div><h3>🌦 Hamilton weather</h3><p id="hnzWx">Loading weather…</p><p><a target="_blank" rel="noopener" href="https://www.metservice.com/towns-cities/regions/waikato/locations/hamilton">MetService Hamilton</a></p></div>
-</div></div></div><main class="wrap"><section class="block" id="immigration-news">
+</div></details></div></div><main class="wrap"><section class="block" id="immigration-news">
     <div class="sec-head"><h2>Immigration News — daily update</h2><span class="nepali">अध्यागमन समाचार — दैनिक अपडेट</span></div>
     <p class="sec-sub">Checked every morning from official sources only — <strong>Immigration New Zealand</strong> and <strong>Beehive (NZ Government)</strong>. Simple English first, Nepali below. <span id="newsUpdated"></span></p>
     <div class="dir-grid" id="newsGrid"></div>
     <div class="notice" style="margin-top:16px"><strong>Not immigration advice:</strong> this is general information only, in our own simple words. Rules change and every case is different. Always read the official source link, and for your own visa talk to Immigration New Zealand or a licensed immigration adviser. <span class="nepali">यो सामान्य जानकारी मात्र हो, अध्यागमन सल्लाह होइन। आफ्नो भिसाका लागि आधिकारिक स्रोत पढ्नुहोस् र licensed adviser सँग कुरा गर्नुहोस्।</span></div>
-  </section><section class="block" id="feedback">
+  </section><section class="block" id="feedback"><details id="feedbackDetails"><summary>⭐ Give feedback — how is this website?</summary>
     <div class="sec-head"><h2>⭐ How is this website? Give feedback</h2><span class="nepali">यो वेबसाइट कस्तो लाग्यो?</span></div>
     <p class="sec-sub">Tap the stars and tell us what helped, what was confusing, or what we should add next. Your feedback is <strong>private — only the site admin can read it</strong>. Name is optional. Please do not write passport, visa or bank details.</p>
     <form id="feedbackForm" style="background:#fff;border:1px solid #d8e0ea;border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(18,38,63,.08);max-width:680px">
@@ -656,7 +642,7 @@ section.block{padding:26px 0 6px}
       <button type="submit" id="fbSend" style="background:#c8102e;color:#fff;border:0;font-weight:800;padding:13px 24px;border-radius:999px;min-height:48px;cursor:pointer;font-size:16px">Send feedback ⭐</button>
       <p id="fbNote" role="status" aria-live="polite" style="margin:12px 0 0;color:#2b3d52"></p>
     </form>
-  </section></main><div class="more-help"><details id="moreHelp">
+  </details></section></main><div class="more-help"><details id="moreHelp">
 <summary>➕ More help — guides, advisers, jobs board, rooms, study, shops, tools</summary>
 <p style="color:#2b3d52">Everything is still here. Tap a heading below, or use the big buttons above for the separate pages.</p>
 <main class="wrap">
@@ -1030,7 +1016,7 @@ Kind regards,
 <article><h3>School enrolment</h3><p>Children usually enrol at a local school in its enrolment zone. Schools ask for birth certificate/passport, visa, immunisation record and proof of address. Ask the school office what they need and whether ESOL English support is available. Enrol early — zones and spaces fill.</p><p><a target="_blank" rel="noopener" href="https://www.education.govt.nz/school/student-support/enrolling-at-school/">Ministry of Education</a></p></article>
 <article><h3>Share these guides</h3><p>Send this page to a Nepali friend who just arrived.</p><p><a class="hnz-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=Help%20Nepali%20NZ%20guides%3A%20IRD%2C%20bank%2C%20SIM%2C%20driving%2C%20school%20https%3A%2F%2Fhelpnepalinz.com%2F%23new-guides">WhatsApp share</a></p></article>
 </div></details></div></section></main></div></details></div>
-<section class="pas" aria-label="People also search for"><style>
+<section class="pas" aria-label="People also search for"><details><summary>🔍 People also search for</summary><style>
 .pas{max-width:860px;margin:36px auto 0;padding:0 16px;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",sans-serif}
 .pas-box{background:#fff;border:1px solid #d8e0ea;border-radius:18px;padding:8px 18px 10px;box-shadow:0 4px 18px rgba(18,38,63,.08)}
 .pas h2{font-size:1.25rem;color:#12263f;margin:14px 0 6px}
@@ -1049,7 +1035,7 @@ Kind regards,
 <a href="/business.html"><span class="pas-ico" aria-hidden="true">🔍</span><span class="pas-txt">Nepali restaurant &amp; momo near me</span><span class="pas-arrow" aria-hidden="true">›</span></a>
 <a href="#immigration-advisers"><span class="pas-ico" aria-hidden="true">🔍</span><span class="pas-txt">Nepali immigration adviser in NZ</span><span class="pas-arrow" aria-hidden="true">›</span></a>
 <a href="/guides.html"><span class="pas-ico" aria-hidden="true">🔍</span><span class="pas-txt">IRD, bank account, SIM — first weeks in NZ</span><span class="pas-arrow" aria-hidden="true">›</span></a>
-</div></section>
+</div></details></section>
 <style>/* gfooter 2026.12.26 */
 footer.gfooter{background:#303134;color:#e8eaed;padding:36px 16px calc(104px + env(safe-area-inset-bottom,0px));margin-top:52px;text-align:center;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",sans-serif}
 .gfooter .gfoot{max-width:720px;margin:0 auto}
@@ -1070,7 +1056,7 @@ footer.gfooter{background:#303134;color:#e8eaed;padding:36px 16px calc(104px + e
 <p class="gfoot-loc"><span class="gfoot-dot" aria-hidden="true"></span><strong>Hamilton, New Zealand</strong> <span class="gfoot-muted">— free help for Nepali people</span></p>
 <nav class="gfoot-nav" aria-label="Footer"><a href="/guides.html">Help</a><a href="/contact.html#feedback">Send feedback</a></nav>
 <nav class="gfoot-nav" aria-label="About this site"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
-<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats</a> · v2026.12.26-topmenu</p>
+<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats</a> · v2026.12.26-threedot</p>
 </div></footer><!-- HELP-NZ-IMPROVEMENTS-2026-12-25 -->
 <style>
 #hnz{max-width:1100px;margin:24px auto;padding:16px;font-family:system-ui,sans-serif}
@@ -1738,7 +1724,7 @@ document.getElementById('advCopy').addEventListener('click',function(){
 
 </script><script id="simple26js">
 (function(){
-function openFor(hash){if(!hash)return;try{var el=document.querySelector(hash);if(!el)return;var d=el.closest('details');if(d&&!d.open){d.open=true;}setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},60);}catch(e){}}
+function openFor(hash){if(!hash)return;try{var el=document.querySelector(hash);if(!el)return;var d=el.closest('details');if(d&&!d.open){d.open=true;}var inner=el.querySelector?el.querySelector('details'):null;if(inner)inner.open=true;setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},60);}catch(e){}}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a){openFor(a.getAttribute('href'));}});
 window.addEventListener('hashchange',function(){openFor(location.hash)});
 if(location.hash)openFor(location.hash);
@@ -1892,7 +1878,7 @@ function saveLocal(p){var a=JSON.parse(localStorage.getItem('hnzLocalPosts')||'[
 </script>
 <!-- /HELP-NZ-IMPROVEMENTS -->
 <script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="/brand.js?v=20261226topmenu" defer></script><script>
+<script src="/brand.js?v=20261226threedot" defer></script><script>
 (function(){
 function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
 function publish(post,noteId,btn){

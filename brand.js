@@ -69,9 +69,9 @@ if('serviceWorker' in navigator){
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e});
 document.addEventListener('DOMContentLoaded',paint);
 document.addEventListener('click',function(e){
-  var t=e.target.closest?e.target.closest('#installBtn,#installTopLink,#notifyBell,#notifyOnBtn,#notifyOffBtn'):null;
+  var t=e.target.closest?e.target.closest('#installBtn,#installTopLink,.js-install,#notifyBell,#notifyOnBtn,#notifyOffBtn'):null;
   if(!t)return;
-  if(t.id==='installBtn'||t.id==='installTopLink'){
+  if(t.id==='installBtn'||t.id==='installTopLink'||t.classList.contains('js-install')){
     e.preventDefault();
     if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null})}
     else alert('To install: tap the ⋮ menu in Chrome (top right), then tap "Add to Home screen" / "Install app". On iPhone: tap Share, then "Add to Home Screen".');
@@ -94,24 +94,46 @@ document.addEventListener('change',function(e){
   if(optedIn()&&supported()&&Notification.permission==='granted')sendCheck(true);
 });
 })();
-/* Top menu dropdowns v2026.12.26-topmenu */
+/* Three-dot menu drawer v2026.12.26-threedot */
 (function(){
-function closeAll(except){
- document.querySelectorAll('.tm-btn[aria-expanded="true"]').forEach(function(b){
-  if(b!==except){b.setAttribute('aria-expanded','false');var p=document.getElementById(b.getAttribute('aria-controls'));if(p)p.hidden=true;}
- });
+var dots=document.getElementById('hnzDots'),drawer=document.getElementById('hnzDrawer'),
+    scrim=document.getElementById('hnzScrim'),closeBtn=document.getElementById('hnzDrawerClose');
+if(!dots||!drawer)return;
+function openDrawer(){
+ drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');
+ dots.setAttribute('aria-expanded','true');if(scrim)scrim.hidden=false;
+ document.body.classList.add('hnz-drawer-open');
+ if(closeBtn)closeBtn.focus();
 }
-document.addEventListener('click',function(e){
- var b=e.target.closest?e.target.closest('.tm-btn'):null;
- if(b){
-  var p=document.getElementById(b.getAttribute('aria-controls'));
-  var open=b.getAttribute('aria-expanded')==='true';
-  closeAll(b);
-  b.setAttribute('aria-expanded',open?'false':'true');
-  if(p)p.hidden=open;
-  return;
- }
- if(!e.target.closest||!e.target.closest('.topmenu'))closeAll(null);
+function closeDrawer(){
+ drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');
+ dots.setAttribute('aria-expanded','false');if(scrim)scrim.hidden=true;
+ document.body.classList.remove('hnz-drawer-open');
+}
+dots.addEventListener('click',function(){
+ if(drawer.classList.contains('open'))closeDrawer();else openDrawer();
 });
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null)});
+if(closeBtn)closeBtn.addEventListener('click',function(){closeDrawer();dots.focus()});
+if(scrim)scrim.addEventListener('click',closeDrawer);
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&drawer.classList.contains('open')){closeDrawer();dots.focus()}
+});
+drawer.addEventListener('click',function(e){
+ var a=e.target.closest?e.target.closest('a'):null;
+ if(!a)return;
+ var href=a.getAttribute('href')||'';
+ var hash=href.indexOf('#')>-1?href.slice(href.indexOf('#')):'';
+ var onHome=(location.pathname==='/'||location.pathname==='/index.html');
+ closeDrawer();
+ if(hash&&onHome){
+  var el=null;try{el=document.querySelector(hash)}catch(err){}
+  if(el){
+   e.preventDefault();
+   var d=el.closest?el.closest('details'):null;if(d)d.open=true;
+   var inner=el.querySelector?el.querySelector('details'):null;if(inner)inner.open=true;
+   if(history.replaceState)history.replaceState(null,'',hash);
+   setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},60);
+  }
+ }
+});
 })();
