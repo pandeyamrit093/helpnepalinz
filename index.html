@@ -644,7 +644,7 @@ var form=document.getElementById('hnzForm');if(form){form.addEventListener('subm
   <section class="block" id="rooms">
     <div class="sec-head"><h2>Rooms: looking for a room, or vacant room for rent</h2><span class="nepali">कोठा खोज्ने / खाली कोठा भाडामा दिने</span></div>
     <p class="sec-sub">Room for Nepalese in Hamilton, Auckland and across New Zealand — Nepali helping Nepali. <strong>Looking for a room?</strong> Post what you need. <strong>Have a vacant room or house for rent?</strong> Post it for Nepalese students, workers and families. Choose your city and area, rent per week, sharing or self-contained, and who it suits — family, couple, student or single person.</p>
-    <div class="notice"><strong>Honest note — how posting works today:</strong> this page cannot save posts yet, so your post will <strong>not</strong> appear here automatically for everyone to see. Fill in a form below, tap <strong>Copy my post</strong>, then paste it into <a href="https://pdfhunterr.com/sathi.html?v=20261225stay&amp;ffv=9" target="_blank" rel="noopener">Friend Finder (Sathi Khojak)</a> or your Nepali community group, where Nepali people near you can message you. Saved room posts on this page are coming later — they need a server and sign-in system first.</div>
+    <div class="notice"><strong>Room posts save now ✅</strong> Fill in a form below and tap <strong>Publish my room post</strong> — it is saved on this website for everyone to see in <a href="#community-posts">Community posts</a> and on the <a href="/rooms.html">Rooms page</a>. You can also tap <strong>Copy my post</strong> to share it in your Nepali community group. Only write contact details you are happy for everyone to see.</div>
     <div class="filter-row" aria-label="Go to a room form">
       <a class="need" href="#looking-for-room" style="text-decoration:none">I am looking for a room ↓</a>
       <a class="need" href="#room-available" style="text-decoration:none">I have a vacant room / house for rent ↓</a>
@@ -660,7 +660,7 @@ var form=document.getElementById('hnzForm');if(form){form.addEventListener('subm
     <div class="two-col">
       <div class="panel" id="looking-for-room">
         <h3>I am looking for a room</h3>
-        <p style="color:var(--muted);margin:0">Tell Nepali people what you need, then copy and share your post.</p>
+        <p style="color:var(--muted);margin:0">Tell Nepali people what you need, then publish it here — it saves for everyone to see.</p>
         <label for="roomSeekName">Your name</label><input id="roomSeekName" placeholder="e.g. Sita">
         <label for="roomSeekCity">City &amp; area you want</label><input id="roomSeekCity" placeholder="e.g. Hamilton — Dinsdale, Frankton or near Wintec">
         <label for="roomSeekBudget">Budget — rent per week (NZ$)</label><input id="roomSeekBudget" inputmode="numeric" placeholder="e.g. 200 for a room, or 350 for a small unit">
@@ -674,13 +674,13 @@ var form=document.getElementById('hnzForm');if(form){form.addEventListener('subm
         <label for="roomSeekContactDetail">Contact detail (only if you want to share it)</label><input id="roomSeekContactDetail" placeholder="e.g. your email — leave empty to use Friend Finder">
         <label for="roomSeekDetail">Anything else?</label>
         <textarea id="roomSeekDetail" placeholder="e.g. Studying at Wintec, quiet and tidy, need parking for one car. Power and Wi-Fi included if possible."></textarea>
-        <p><button class="btn btn-red" type="button" id="roomSeekCopy">Copy my room post</button></p>
+        <p><button class="btn btn-red" type="button" id="roomSeekPublish">Publish my room post ✅</button> <button class="btn btn-blue" type="button" id="roomSeekCopy">Copy my post</button></p>
         <p class="copy-note" id="roomSeekNote" aria-live="polite"></p>
         <div class="preview" id="roomSeekPreview"></div>
       </div>
       <div class="panel" id="room-available">
         <h3>I have a vacant room / house for rent</h3>
-        <p style="color:var(--muted);margin:0">Offer your room to Nepalese students, workers and families.</p>
+        <p style="color:var(--muted);margin:0">Offer your room to Nepalese students, workers and families. Publish it here — it saves for everyone to see.</p>
         <label for="roomHaveTitle">Room / house title</label><input id="roomHaveTitle" placeholder="e.g. Sunny double room in Hamilton East">
         <label for="roomHaveCity">City &amp; area</label><input id="roomHaveCity" placeholder="e.g. Hamilton East, near bus stop">
         <label for="roomHaveRent">Rent per week (NZ$)</label><input id="roomHaveRent" inputmode="numeric" placeholder="e.g. 220">
@@ -696,7 +696,7 @@ var form=document.getElementById('hnzForm');if(form){form.addEventListener('subm
         <label for="roomHaveContactDetail">Contact detail (only if you want to share it)</label><input id="roomHaveContactDetail" placeholder="e.g. your email — leave empty to use Friend Finder">
         <label for="roomHaveDetail">Room details</label>
         <textarea id="roomHaveDetail" placeholder="e.g. Furnished double room, shared bathroom with one other person, parking available. Bond 2 weeks. Quiet house, Nepali family living here."></textarea>
-        <p><button class="btn btn-blue" type="button" id="roomHaveCopy">Copy my room post</button></p>
+        <p><button class="btn btn-red" type="button" id="roomHavePublish">Publish my room post ✅</button> <button class="btn btn-blue" type="button" id="roomHaveCopy">Copy my post</button></p>
         <p class="copy-note" id="roomHaveNote" aria-live="polite"></p>
         <div class="preview" id="roomHavePreview"></div>
       </div>
@@ -1247,7 +1247,7 @@ document.getElementById('seekCopy').addEventListener('click',function(){
 
 /* Rooms: looking for a room / vacant room for rent. Static page —
    posts are copied to share on Friend Finder or community groups,
-   they are not saved or shown on this page. */
+   posts publish to helpnz/posts. */
 document.getElementById('roomSeekCopy').addEventListener('click',function(){
   var note=document.getElementById('roomSeekNote'),prev=document.getElementById('roomSeekPreview');
   if(!val('roomSeekCity')){note.textContent='Write the city and area you want first.';prev.textContent='';return;}
@@ -1683,5 +1683,33 @@ function saveLocal(p){var a=JSON.parse(localStorage.getItem('hnzLocalPosts')||'[
 </script>
 <!-- /HELP-NZ-IMPROVEMENTS -->
 <script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="/brand.js?v=20261226pro" defer></script></body>
+<script src="/brand.js?v=20261226pro" defer></script><script>
+(function(){
+function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
+function publish(post,noteId,btn){
+ var note=document.getElementById(noteId);
+ if(!post.title||!post.city||!post.details){note.textContent='Please fill title/city and details first.';return}
+ post.title=post.title.slice(0,90);post.city=post.city.slice(0,60);post.details=post.details.slice(0,700);post.t=Date.now();
+ btn.disabled=true;note.textContent='Saving your post…';
+ function go(uid){post.uid=uid;firebase.database().ref('helpnz/posts').push(post).then(function(){note.innerHTML='✅ Saved! Your post is live in <a href="#community-posts">Community posts</a> and on the <a href="/rooms.html">Rooms page</a>.';btn.disabled=false;}).catch(function(){note.textContent='Could not save right now. Tap Copy my post and share it, then try Publish again.';btn.disabled=false;});}
+ try{
+   var u=firebase.auth().currentUser;
+   if(u)go(u.uid);else firebase.auth().signInAnonymously().then(function(r){go(r.user.uid)}).catch(function(){note.textContent='Could not connect to save. Tap Copy my post and share it.';btn.disabled=false;});
+ }catch(e){note.textContent='Could not connect to save. Tap Copy my post and share it.';btn.disabled=false;}
+}
+var seek=document.getElementById('roomSeekPublish');
+if(seek)seek.onclick=function(){
+ var city=val('roomSeekCity'),budget=val('roomSeekBudget');
+ var details=[val('roomSeekName')?('Name: '+val('roomSeekName')):'',val('roomSeekType'),val('roomSeekWho'),val('roomSeekDate')?('Move-in: '+val('roomSeekDate')):'',budget?('Budget: $'+budget+'/week'):'',val('roomSeekDetail'),val('roomSeekContact')].filter(Boolean).join('. ');
+ publish({type:'room-wanted',title:('Looking for a room in '+(city||'NZ')).slice(0,90),city:city,price:budget?('$'+budget+'/week'):'',details:details,contact:val('roomSeekContactDetail'),showContact:!!val('roomSeekContactDetail')},'roomSeekNote',seek);
+};
+var have=document.getElementById('roomHavePublish');
+if(have)have.onclick=function(){
+ var rent=val('roomHaveRent');
+ var details=[val('roomHaveType'),val('roomHaveWho'),val('roomHaveDate')?('Available: '+val('roomHaveDate')):'',rent?('Rent: $'+rent+'/week'):'',val('roomHaveBills'),val('roomHaveDetail'),val('roomHaveContact')].filter(Boolean).join('. ');
+ publish({type:'room-available',title:val('roomHaveTitle'),city:val('roomHaveCity'),price:rent?('$'+rent+'/week'):'',details:details,contact:val('roomHaveContactDetail'),showContact:!!val('roomHaveContactDetail')},'roomHaveNote',have);
+};
+})();
+</script>
+</body>
 </html>
