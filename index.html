@@ -384,7 +384,25 @@ footer p{max-width:72ch;font-size:.94rem}
     <h1>Nepali in NZ Help</h1>
     <p class="nepali-sub nepali">नमस्ते! न्युजिल्यान्डमा नेपालीका लागि सजिलो सहयोग</p>
     <p class="lead">Simple, honest help for Nepali people living in New Zealand — finding work, renting a home, student visa rules, study, and family life in Hamilton. Practical guides in easy English, made for the Nepali community.</p>
-    <div class="hero-actions" style="margin-bottom:10px"><a class="btn btn-red" href="#immigration-advisers">🛂 Advisers — Nepali immigration help</a><a class="btn btn-ghost" href="#installTop" id="installTopLink">📲 Install app</a></div>
+    <div class="hero-actions" style="margin-bottom:10px"><a class="btn btn-red" href="#immigration-advisers">🛂 Advisers — Nepali immigration help</a><a class="btn btn-ghost" href="#installTop" id="installTopLink">📲 Install app</a><button class="btn btn-ghost" id="notifyBell" type="button" aria-controls="notifyPanel">🔔 Turn on alerts</button></div><div id="notifyPanel" hidden style="background:#fff;color:#17202b;border:2px solid #c8102e;border-radius:18px;padding:16px;margin:0 0 14px;max-width:640px">
+<h2 style="margin:0 0 6px;font-size:1.25rem">🔔 Get update alerts <span lang="ne" style="color:#c8102e;font-size:1rem">नयाँ जानकारीको सूचना</span></h2>
+<p style="margin:0 0 10px">Choose what you want alerts for. Choices save on this phone.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:1.05rem">
+<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input class="notify-topic" type="checkbox" value="student" checked style="width:22px;height:22px">🎓 Student</label>
+<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input class="notify-topic" type="checkbox" value="work" checked style="width:22px;height:22px">💼 Work</label>
+<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input class="notify-topic" type="checkbox" value="dependent" checked style="width:22px;height:22px">👧 Dependent</label>
+<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input class="notify-topic" type="checkbox" value="visitor" checked style="width:22px;height:22px">🧳 Visitor</label>
+<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input class="notify-topic" type="checkbox" value="rooms" checked style="width:22px;height:22px">🏠 Rooms</label>
+<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input class="notify-topic" type="checkbox" value="jobs" checked style="width:22px;height:22px">💼 Jobs</label>
+<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input class="notify-topic" type="checkbox" value="immigration" checked style="width:22px;height:22px">🛂 Immigration</label>
+</div>
+<p style="margin:12px 0 8px;display:flex;gap:8px;flex-wrap:wrap"><button id="notifyOnBtn" type="button" style="background:#c8102e;color:#fff;border:0;border-radius:999px;padding:13px 20px;font-weight:800;font-size:1.05rem;min-height:48px">🔔 Turn on alerts</button>
+<button id="notifyOffBtn" type="button" hidden style="background:#eef2f7;color:#17202b;border:1px solid #b9c6d6;border-radius:999px;padding:13px 18px;font-weight:700;min-height:48px">Turn off</button>
+<a href="https://wa.me/?text=Help%20Nepali%20NZ%20%E2%80%94%20immigration%20news%2C%20rooms%2C%20jobs%20and%20visa%20help%20for%20Nepali%20people%20in%20NZ%3A%20https%3A%2F%2Fhelpnepalinz.com%2F" target="_blank" rel="noopener" style="background:#25D366;color:#063b1f;border-radius:999px;padding:13px 18px;font-weight:800;text-decoration:none;min-height:48px;display:inline-flex;align-items:center">WhatsApp share</a></p>
+<p id="notifyStatus" aria-live="polite" style="margin:6px 0 0;color:#3d4b5c">Tick what you want, then turn on alerts. Choices save on this phone only.</p>
+<p style="margin:8px 0 0;color:#3d4b5c;font-size:.95rem">Honest note: alerts check when you open the site/app (best after Install app). There is no server push yet, so an alert may wait until you next open it. WhatsApp share is the fallback to tell friends fast.</p>
+</div>
+
     <div class="hero-actions">
       <a class="btn btn-red" href="#guides"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="nav-label">Read the 10 guides</span></a>
       <a class="btn btn-ghost" href="https://pdfhunterr.com/sathi.html?v=20261225stay&amp;ffv=9" target="_blank" rel="noopener"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.7 1.8 5.5 4.8"/></svg></span><span class="nav-label">Connect with Nepali people — sign up on Friend Finder</span></a>
@@ -988,7 +1006,7 @@ footer.gfooter{background:#303134;color:#e8eaed;padding:36px 16px calc(104px + e
 <p class="gfoot-loc"><span class="gfoot-dot" aria-hidden="true"></span><strong>Hamilton, New Zealand</strong> <span class="gfoot-muted">— free help for Nepali people</span></p>
 <nav class="gfoot-nav" aria-label="Footer"><a href="/guides.html">Help</a><a href="/contact.html#feedback">Send feedback</a></nav>
 <nav class="gfoot-nav" aria-label="About this site"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
-<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats</a> · v2026.12.26-gsearch</p>
+<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats</a> · v2026.12.26-notify</p>
 </div></footer><!-- HELP-NZ-IMPROVEMENTS-2026-12-25 -->
 <style>
 #hnz{max-width:1100px;margin:24px auto;padding:16px;font-family:system-ui,sans-serif}
@@ -1810,7 +1828,7 @@ function saveLocal(p){var a=JSON.parse(localStorage.getItem('hnzLocalPosts')||'[
 </script>
 <!-- /HELP-NZ-IMPROVEMENTS -->
 <script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="/brand.js?v=20261226pro" defer></script><script>
+<script src="/brand.js?v=20261226notify" defer></script><script>
 (function(){
 function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
 function publish(post,noteId,btn){
