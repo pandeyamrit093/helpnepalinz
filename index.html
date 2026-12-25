@@ -65,7 +65,7 @@ a{color:var(--blue)}
 .hero-panel img.pos-auckland{object-position:24% center}
 .hero-panel img.pos-hamilton{object-position:center 42%}
 .hero-panel figcaption{position:absolute;left:10px;bottom:10px;background:rgba(8,20,40,.78);color:#fff;font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;max-width:calc(100% - 160px)}
-.hero-controls{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;z-index:2}
+.hero-controls{display:none!important}
 .hero-controls button{width:34px;height:34px;min-height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(8,20,40,.55);color:#fff;font-size:1rem;font-weight:800;line-height:1;cursor:pointer;padding:0}
 .hero-controls .hero-count{background:rgba(8,20,40,.65);color:#fff;font-size:.75rem;font-weight:700;padding:4px 9px;border-radius:999px}
 @media (prefers-reduced-motion: reduce){.hero-panel figure{transition:none}}
@@ -1456,10 +1456,10 @@ document.getElementById('advCopy').addEventListener('click',function(){
   prev.textContent=out;copyText(out,note,'Copied. Share this with the Nepali community.');
 });
 
-/* Hero postcard slideshow: Nepal district photos and NZ city photos
-   change one by one automatically only. No arrows, no photo numbers; /* v2026.12.26-nonumbers */
-   photos beyond the first two load lazily just ahead of time; pauses on
-   hover/focus; no auto-change for reduced-motion. */
+/* Hero postcard slideshow v2026.12.26-slideshowfix: Nepal district photos
+   and NZ city photos change one by one automatically only. No arrows, no
+   photo numbers. Photos beyond the first two load lazily just ahead of
+   time; no auto-change for reduced-motion. */
 (function(){
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   Array.prototype.forEach.call(document.querySelectorAll('[data-slideshow]'),function(panel){
@@ -1482,10 +1482,6 @@ document.getElementById('advCopy').addEventListener('click',function(){
     }
     function stop(){if(timer){clearInterval(timer);timer=null;}}
     function restart(){stop();start();}
-    panel.addEventListener('mouseenter',stop);
-    panel.addEventListener('mouseleave',start);
-    panel.addEventListener('focusin',stop);
-    panel.addEventListener('focusout',start);
     document.addEventListener('visibilitychange',function(){if(document.hidden){stop();}else{start();}});
     show(0);
     if(delay>0&&!reduce){setTimeout(start,delay);}else{start();}
