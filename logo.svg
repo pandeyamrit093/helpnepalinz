@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Help Nepali NZ logo">
+<rect x="16" y="16" width="480" height="480" rx="106" fill="#123a7d"/>
+<polygon points="112,93 328,221 186,221 356,384 112,384" fill="#003893"/>
+<polygon points="133,129 290,221 193,221 318,351 133,351" fill="#dc143c"/>
+<path d="M175 165a26 26 0 1 0 18 44 32 32 0 1 1-18-44z" fill="#fff"/>
+<g stroke="#fff" stroke-width="7" stroke-linecap="round">
+<path d="M197 255v-22M197 335v-22M157 295h-22M237 295h22M169 267l-16-16M225 323l16 16M225 267l16-16M169 323l-16 16"/>
+</g>
+<circle cx="197" cy="295" r="27" fill="#fff"/>
+<g stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none">
+<path d="M405 420 L415 120"/>
+<path d="M413 150 l-52 24M414 190 l-66 28M413 235 l-76 30M411 280 l-82 30M409 325 l-84 30M407 370 l-82 28M405 410 l-76 24"/>
+<path d="M413 150 l34 20M414 190 l38 22M413 235 l40 24M411 280 l40 24M409 325 l38 22M407 370 l34 20"/>
+</g>
+<circle cx="462" cy="150" r="13" fill="#ff5a5a"/><circle cx="466" cy="220" r="13" fill="#ff5a5a"/>
+</svg>
