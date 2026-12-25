@@ -1457,7 +1457,7 @@ document.getElementById('advCopy').addEventListener('click',function(){
 });
 
 /* Hero postcard slideshow: Nepal district photos and NZ city photos
-   change one by one automatically. Arrows + counter let people browse;
+   change one by one automatically only. No arrows, no photo numbers; /* v2026.12.26-nonumbers */
    photos beyond the first two load lazily just ahead of time; pauses on
    hover/focus; no auto-change for reduced-motion. */
 (function(){
@@ -1470,23 +1470,12 @@ document.getElementById('advCopy').addEventListener('click',function(){
       var img=slides[(k+slides.length)%slides.length].querySelector('img');
       if(img&&img.getAttribute('data-src')){img.src=img.getAttribute('data-src');img.removeAttribute('data-src');}
     }
-    var count=document.createElement('span');
-    count.className='hero-count';count.setAttribute('aria-live','off');
     function show(n){
       i=(n+slides.length)%slides.length;
       load(i);load(i+1);
       Array.prototype.forEach.call(slides,function(f,k){f.classList.toggle('active',k===i);});
-      count.textContent=(i+1)+' / '+slides.length;
     }
-    if(box&&slides.length>1){
-      var prev=document.createElement('button');
-      prev.type='button';prev.textContent='\u2039';prev.setAttribute('aria-label','Previous photo');
-      prev.addEventListener('click',function(){show(i-1);restart();});
-      var next=document.createElement('button');
-      next.type='button';next.textContent='\u203a';next.setAttribute('aria-label','Next photo');
-      next.addEventListener('click',function(){show(i+1);restart();});
-      box.appendChild(prev);box.appendChild(count);box.appendChild(next);
-    }
+    if(box){box.style.display="none";}
     function start(){
       if(reduce||slides.length<2||timer)return;
       timer=setInterval(function(){show(i+1);},4000);
