@@ -298,6 +298,40 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 ::selection{background:#f6c9d1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 @media print{.hnz-topbar,.hnz-drawer,.hnz-scrim,#hnzLangFloat,footer,.skip-link{display:none!important}body{background:#fff!important}main,.card{box-shadow:none!important;border:0!important}}
+</style><style id="pcfix26">
+/* PC/desktop polish v2026.12.26-pcfix — desktop only, mobile untouched */
+@media(min-width:1024px){
+ body{font-size:17px}
+ .hnz-topbar{padding-left:max(16px,calc((100vw - 1180px)/2));padding-right:max(16px,calc((100vw - 1180px)/2))}
+ /* Hero: two columns, text left + slideshow right, compact */
+ header.hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:stretch;max-width:1180px;margin:18px auto 0;border-radius:24px;box-shadow:0 14px 36px rgba(13,44,95,.22)}
+ header.hero .hero-copy{order:1;display:flex;align-items:center}
+ header.hero .hero-imgs{order:2;height:auto!important;min-height:330px;max-height:380px}
+ header.hero .hero-panel{height:auto!important;min-height:330px}
+ header.hero .hero-copy .wrap{max-width:none;width:100%;padding:0}
+ header.hero .hero-copy .inner{max-width:none;padding:26px 38px 30px}
+ header.hero h1{font-size:2.7rem;margin:6px 0 8px}
+ header.hero .hero-copy img{width:54px!important;height:54px!important;border-radius:14px!important}
+ header.hero p.lead{font-size:1.06rem;max-width:50ch;margin-bottom:16px}
+ header.hero .hero-actions .btn{flex:0 0 auto!important;width:auto;justify-content:center;padding:12px 22px}
+ /* One Nepali toggle on desktop: hero one stays, floating hidden */
+ #hnzLangFloat{display:none!important}
+ #hnzShowFloat{display:none!important}
+ /* Containers 1180 centered */
+ .wrap{max-width:1180px;padding:0 24px}
+ #easy8,#visaPicker,.bigbtns,.today-small,.more-help{max-width:1180px;padding-left:24px;padding-right:24px}
+ #easy8{margin-top:18px}
+ #easy8 .e-card,#visaPicker .vp-card,.bigbtns .bb-card{padding:22px 24px}
+ .bb-grid{grid-template-columns:repeat(3,1fr)}
+ .bb{min-height:92px;font-size:20px;padding:18px}
+ section.block{padding:34px 0 8px}
+ .grid,.dir-grid{grid-template-columns:repeat(3,1fr)}
+ .tools,.e-grid{grid-template-columns:repeat(3,1fr)}
+ footer .gfoot{max-width:1180px}
+}
+@media(min-width:1024px) and (max-width:1240px){
+ header.hero{margin-left:16px;margin-right:16px}
+}
 </style></head>
 <body><a class="skip-link" href="#main">Skip to main content</a><header class="hnz-topbar"><button id="hnzDots" type="button" aria-label="Open menu — all main sections" aria-expanded="false" aria-controls="hnzDrawer"><span class="hnz-dots" aria-hidden="true">⋮</span><span class="hnz-dots-label">Menu</span></button><a class="hnz-top-title" href="/">Help Nepali NZ</a><button class="hnz-top-install js-install" type="button">📲 Install</button></header>
 <div class="hnz-scrim" id="hnzScrim" hidden></div>
@@ -333,7 +367,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 <a href="/privacy.html">🔒 Privacy</a>
 <a href="/terms.html">📄 Terms</a>
 <button class="hnz-drawer-install js-install" type="button">📲 Install app<small>Put Help Nepali NZ on your home screen — free</small></button>
-<p class="hnz-drawer-ver">v2026.12.26-pro2</p>
+<p class="hnz-drawer-ver">v2026.12.26-pcfix</p>
 </div></nav>
 
 <header class="hero">
@@ -1088,7 +1122,7 @@ footer.gfooter{background:#303134;color:#e8eaed;padding:36px 16px calc(104px + e
 <p class="gfoot-loc"><span class="gfoot-dot" aria-hidden="true"></span><strong>Hamilton, New Zealand</strong> <span class="gfoot-muted">— free help for Nepali people</span></p>
 <nav class="gfoot-nav" aria-label="Footer"><a href="/guides.html">Help</a><a href="/contact.html#feedback">Send feedback</a></nav>
 <nav class="gfoot-nav" aria-label="About this site"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
-<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats — Help Nepali NZ</a> · v2026.12.26-pro2</p>
+<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats — Help Nepali NZ</a> · v2026.12.26-pcfix</p>
 </div></footer><!-- HELP-NZ-IMPROVEMENTS-2026-12-25 -->
 <style>
 #hnz{max-width:1100px;margin:24px auto;padding:16px;font-family:system-ui,sans-serif}
