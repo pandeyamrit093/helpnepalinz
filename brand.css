@@ -90,3 +90,33 @@ input::placeholder,textarea::placeholder{color:#5a6878!important;opacity:1}
  .note{background:#eef2f7!important;color:#17202b!important}
  input,textarea,select{background:#fff!important;color:#17202b!important}
 }
+
+/* Professional polish v2026.12.26-pro2: consistency, trust, accessibility */
+:root{--radius:18px;--shadow:0 4px 18px rgba(18,38,63,.08);--shadow-lg:0 10px 30px rgba(18,38,63,.12);--focus:#b25e00}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font-size:17px;letter-spacing:.01em;text-rendering:optimizeLegibility}
+h1{font-size:clamp(1.75rem,5.5vw,2.3rem);letter-spacing:-.02em;margin:.35em 0 .5em;text-wrap:balance}
+h2{font-size:clamp(1.3rem,4vw,1.6rem);letter-spacing:-.01em;margin:1.35em 0 .55em;text-wrap:balance}
+h3{font-size:1.12rem;margin:1.15em 0 .45em}
+p,li{max-width:68ch}
+.card{border-radius:var(--radius);box-shadow:var(--shadow)}
+.btn,.hnz-top-install,#hnzDots,.tm-btn{min-height:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 3px 10px rgba(200,16,46,.25);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:hover{box-shadow:0 6px 16px rgba(200,16,46,.32)}
+.btn:active{transform:translateY(1px)}
+.btn.alt{box-shadow:none}
+a{text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px;border-radius:6px}
+.skip-link{position:absolute;left:12px;top:-64px;z-index:200;background:#0d2c5f;color:#fff!important;font-weight:800;padding:13px 18px;border-radius:0 0 14px 14px;text-decoration:none;transition:top .15s ease}
+.skip-link:focus{top:0}
+.breadcrumb{font-size:.92rem;color:#43566c;margin:2px 0 10px}
+.breadcrumb a{color:#123a7d;font-weight:700;text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.trustline{max-width:860px;margin:34px auto 0;padding:14px 18px;text-align:center;color:#43566c;font-size:.95rem;font-weight:600}
+.trustline strong{color:#0b6e4f}
+img{max-width:100%;height:auto}
+details>summary{cursor:pointer;min-height:48px}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+::selection{background:#f6c9d1}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media print{.hnz-topbar,.hnz-drawer,.hnz-scrim,#hnzLangFloat,footer,.skip-link{display:none!important}body{background:#fff!important}main,.card{box-shadow:none!important;border:0!important}}
