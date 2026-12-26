@@ -299,7 +299,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 @media print{.hnz-topbar,.hnz-drawer,.hnz-scrim,#hnzLangFloat,footer,.skip-link{display:none!important}body{background:#fff!important}main,.card{box-shadow:none!important;border:0!important}}
 </style><style id="herosides26">
-/* Hero sides v2026.12.26-pcpolish — desktop only, mobile untouched: NZ image left edge, text centre, Nepal image right edge */
+/* Hero sides v2026.12.26-bigsides — desktop only, mobile untouched: NZ image left edge, text centre, Nepal image right edge */
 @media(min-width:1024px){
  body{font-size:17px}
  .hnz-topbar{padding-left:max(16px,calc((100vw - 1180px)/2));padding-right:max(16px,calc((100vw - 1180px)/2))}
@@ -340,7 +340,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
  header.hero{margin-left:16px;margin-right:16px}
 }
 </style><style id="pcpolish26">
-/* PC polish v2026.12.26-pcpolish — desktop only: search card aligned with hero, side images flush */
+/* PC polish v2026.12.26-bigsides — desktop only: search card aligned with hero, side images flush */
 @media(min-width:1024px){
  header.hero{width:min(1180px,calc(100% - 32px));max-width:1180px;margin:18px auto 0;padding:0;gap:0;border:0;border-radius:24px;overflow:hidden}
  header.hero .hero-panel{margin:0;padding:0;border-radius:0}
@@ -353,6 +353,30 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
  header.hero .hero-panel figcaption{left:12px;right:12px;bottom:12px;padding:6px 12px;text-align:center;line-height:1.35}
  #easy8{width:min(1180px,calc(100% - 32px));max-width:1180px;margin:18px auto 14px;padding:0}
  #easy8 .gsearch-card{width:100%;margin:0 0 12px}
+}
+</style><style id="bigsides26">
+/* Big sides v2026.12.26-bigsides — desktop only, mobile untouched: bigger NZ/Nepal images, smaller centre text, hero+search same outer width.
+   !important needed: a later #easy8 rule in body caps search at 980px, which is why search looked narrower in the screenshot. */
+@media(min-width:1024px){
+ header.hero{width:min(1240px,calc(100% - 24px))!important;max-width:1240px!important;margin:18px auto 0!important;padding:0!important;gap:0!important;grid-template-columns:minmax(0,34fr) minmax(0,32fr) minmax(0,34fr)!important;min-height:420px!important;border-radius:24px;overflow:hidden;box-sizing:border-box}
+ header.hero .hero-panel{min-height:420px!important;margin:0!important;padding:0!important}
+ header.hero .hero-panel figure{margin:0!important;inset:0!important}
+ header.hero .hero-panel img{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+ header.hero .hero-copy .inner{padding:18px 22px 20px!important;text-align:center}
+ header.hero .hero-copy .inner>div:first-child{margin-bottom:8px!important}
+ header.hero .hero-copy .inner>div:nth-child(2){gap:10px!important;margin-bottom:10px!important}
+ header.hero .hero-copy img{width:42px!important;height:42px!important;border-radius:11px!important}
+ header.hero .hero-copy .inner>div:nth-child(2) div div:first-child{font-size:1.02rem!important}
+ header.hero .hero-copy .inner>div:nth-child(2) div div:last-child{font-size:.82rem!important}
+ header.hero h1{font-size:2rem!important;line-height:1.12!important;margin:4px 0 6px!important}
+ header.hero .nepali-sub{font-size:.98rem!important;margin:0 0 8px!important}
+ header.hero p.lead{font-size:.95rem!important;line-height:1.5!important;max-width:34ch!important;margin:0 auto 12px!important}
+ header.hero .hnzLangBtn{font-size:.85rem!important;padding:7px 14px!important;min-height:36px!important}
+ header.hero .hero-actions{margin-bottom:4px!important}
+ header.hero .hero-actions .btn{font-size:.92rem!important;padding:9px 18px!important;min-height:40px!important}
+ #easy8{width:min(1240px,calc(100% - 24px))!important;max-width:1240px!important;margin:18px auto 14px!important;padding:0!important;box-sizing:border-box!important}
+ #easy8 .gsearch-card{width:100%!important;max-width:none!important;margin:0 0 12px!important;box-sizing:border-box!important}
+ .hnz-topbar{padding-left:max(16px,calc((100vw - 1240px)/2))!important;padding-right:max(16px,calc((100vw - 1240px)/2))!important}
 }
 </style></head>
 <body><a class="skip-link" href="#main">Skip to main content</a><header class="hnz-topbar"><button id="hnzDots" type="button" aria-label="Open menu — all main sections" aria-expanded="false" aria-controls="hnzDrawer"><span class="hnz-dots" aria-hidden="true">⋮</span><span class="hnz-dots-label">Menu</span></button><a class="hnz-top-title" href="/">Help Nepali NZ</a><button class="hnz-top-install js-install" type="button">📲 Install</button></header>
@@ -389,7 +413,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 <a href="/privacy.html">🔒 Privacy</a>
 <a href="/terms.html">📄 Terms</a>
 <button class="hnz-drawer-install js-install" type="button">📲 Install app<small>Put Help Nepali NZ on your home screen — free</small></button>
-<p class="hnz-drawer-ver">v2026.12.26-pcpolish</p>
+<p class="hnz-drawer-ver">v2026.12.26-bigsides</p>
 </div></nav>
 
 <header class="hero">
@@ -1144,7 +1168,7 @@ footer.gfooter{background:#303134;color:#e8eaed;padding:36px 16px calc(104px + e
 <p class="gfoot-loc"><span class="gfoot-dot" aria-hidden="true"></span><strong>Hamilton, New Zealand</strong> <span class="gfoot-muted">— free help for Nepali people</span></p>
 <nav class="gfoot-nav" aria-label="Footer"><a href="/guides.html">Help</a><a href="/contact.html#feedback">Send feedback</a></nav>
 <nav class="gfoot-nav" aria-label="About this site"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
-<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats — Help Nepali NZ</a> · v2026.12.26-pcpolish</p>
+<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats — Help Nepali NZ</a> · v2026.12.26-bigsides</p>
 </div></footer><!-- HELP-NZ-IMPROVEMENTS-2026-12-25 -->
 <style>
 #hnz{max-width:1100px;margin:24px auto;padding:16px;font-family:system-ui,sans-serif}
