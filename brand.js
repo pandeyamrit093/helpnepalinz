@@ -145,16 +145,10 @@ ready(function(){
  try{
   var today=new Date().toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   document.querySelectorAll('.hnz-today').forEach(function(e){e.textContent=today});
-  var drawer=document.querySelector('.hnz-drawer-scroll');
-  if(drawer&&!drawer.querySelector('a[href="/cv-maker.html"]')){
-    var group=drawer.querySelector('.hnz-drawer-group');
-    var html='<a href="/cv-maker.html">📄 NZ CV Maker<small>Free CV + cover letter</small></a>'
-      +'<a href="/english-practice.html">🗣️ English practice<small>Listen & repeat interview sentences</small></a>'
-      +'<a href="/stories.html">💬 Community stories<small>Real stories from Nepali in NZ</small></a>'
-      +'<a href="/#feedback">⭐ Give feedback<small>Star rating — 10 seconds</small></a>';
-    if(group)group.insertAdjacentHTML('afterend',html);else drawer.insertAdjacentHTML('afterbegin',html);
-    var ver=drawer.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.27-all8';
-  }
+  /* Menu order v2026.12.27-menuorder: static drawer in HTML is the order
+     (Main: Home/Rooms/Jobs/Business/Guides/Feedback first; CV/English/Stories lower).
+     Do not inject links at the top of the drawer. */
+  var ver=document.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.27-menuorder';
   if(!document.getElementById('hnzWhatsAppShare')&&location.pathname.indexOf('admin')===-1){
     var a=document.createElement('a');a.id='hnzWhatsAppShare';
     a.href='https://wa.me/?text='+encodeURIComponent(document.title+'\n'+location.origin+location.pathname);
