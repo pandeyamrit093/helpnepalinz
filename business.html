@@ -42,7 +42,21 @@
 </div></nav><main class="wrap" id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <span aria-current="page">Business</span></nav>
 <h1>🍜 Nepali restaurants, shops & businesses</h1><p class="lead">Find Nepali food, momos, groceries and services near you — and add your own business free so the community can find you.</p>
 <p><a class="btn" href="/#community-posts">Add your business — free</a> <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/Nepali+restaurant+near+me">Maps: Nepali restaurant</a> <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/Nepali+grocery+near+me">Maps: Nepali grocery</a></p>
-<h2>Latest community business posts</h2><div id="posts"><p class="card">Loading…</p></div><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script>firebase.initializeApp({apiKey:"AIzaSyCu8sH0vBu61EcBWweHHKAd7T1lZND-wsI",authDomain:"pdfhunterr-sathi.firebaseapp.com",databaseURL:"https://pdfhunterr-sathi-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"pdfhunterr-sathi",appId:"1:422427370911:web:800eaed008a2f030ec09aa"});var TYPES=["business"];
+<section class="card" id="featured-listing"><h2>⭐ Featured business listing — coming soon</h2>
+<p>Listing your business here is <strong>free now</strong>. Later, businesses will be able to pay a small amount to be <strong>featured at the top</strong> so more Nepali customers see them first. No payment is taken now.</p>
+<p>Want to be first when featured listing starts? Register your interest:</p>
+<form id="featForm"><label>Business name<input id="featBiz" required maxlength="90" style="width:100%;box-sizing:border-box;font-size:18px;padding:12px;border:2px solid #9fb0c3;border-radius:12px"></label>
+<label>City<input id="featCity" maxlength="60" style="width:100%;box-sizing:border-box;font-size:18px;padding:12px;border:2px solid #9fb0c3;border-radius:12px"></label>
+<label>Phone or email (only if happy to be contacted)<input id="featContact" maxlength="90" style="width:100%;box-sizing:border-box;font-size:18px;padding:12px;border:2px solid #9fb0c3;border-radius:12px"></label>
+<p><button class="btn" type="submit">Register interest — free</button></p><p id="featNote" role="status"></p></form></section>
+<script>
+document.getElementById('featForm').onsubmit=function(e){e.preventDefault();
+ var note=document.getElementById('featNote');note.textContent='Saving…';
+ function save(uid){firebase.database().ref('helpnz/contact').push({kind:'featured-interest',rating:0,page:'business.html',name:document.getElementById('featBiz').value.trim(),message:'Featured listing interest: '+document.getElementById('featBiz').value.trim()+' | City: '+document.getElementById('featCity').value.trim()+' | Contact: '+document.getElementById('featContact').value.trim(),uid:uid,t:Date.now()}).then(function(){note.textContent='✅ Thank you! Your interest is saved. We will contact you when featured listing starts.';document.getElementById('featForm').reset();}).catch(function(){note.textContent='Could not save. Please use Contact page instead.';});}
+ if(firebase.auth().currentUser)save(firebase.auth().currentUser.uid);
+ else firebase.auth().signInAnonymously().then(function(u){save(u.user.uid)}).catch(function(){note.textContent='Could not save. Please use Contact page instead.';});
+};
+</script><h2>Latest community business posts</h2><div id="posts"><p class="card">Loading…</p></div><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script>firebase.initializeApp({apiKey:"AIzaSyCu8sH0vBu61EcBWweHHKAd7T1lZND-wsI",authDomain:"pdfhunterr-sathi.firebaseapp.com",databaseURL:"https://pdfhunterr-sathi-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"pdfhunterr-sathi",appId:"1:422427370911:web:800eaed008a2f030ec09aa"});var TYPES=["business"];
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 firebase.auth().signInAnonymously().catch(function(){});
 firebase.database().ref('helpnz/posts').limitToLast(100).on('value',function(s){var out=[];s.forEach(function(c){var v=c.val();if(TYPES.indexOf(v.type)>-1)out.unshift(v)});
@@ -69,4 +83,4 @@ footer.gfooter{background:#303134;color:#e8eaed;padding:36px 16px calc(104px + e
 <nav class="gfoot-nav" aria-label="About this site"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
 <p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats — Help Nepali NZ</a> · v2026.12.26-pro2</p>
 </div></footer>
-<script src="/brand.js?v=20261226pro2" defer></script><script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
+<script src="/brand.js?v=20261227all8" defer></script><script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>

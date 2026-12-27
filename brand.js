@@ -137,3 +137,34 @@ drawer.addEventListener('click',function(e){
  }
 });
 })();
+
+/* all8 2026.12.27: WhatsApp share, drawer links, today date */
+(function(){
+function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn)}
+ready(function(){
+ try{
+  var today=new Date().toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.querySelectorAll('.hnz-today').forEach(function(e){e.textContent=today});
+  var drawer=document.querySelector('.hnz-drawer-scroll');
+  if(drawer&&!drawer.querySelector('a[href="/cv-maker.html"]')){
+    var group=drawer.querySelector('.hnz-drawer-group');
+    var html='<a href="/cv-maker.html">📄 NZ CV Maker<small>Free CV + cover letter</small></a>'
+      +'<a href="/english-practice.html">🗣️ English practice<small>Listen & repeat interview sentences</small></a>'
+      +'<a href="/stories.html">💬 Community stories<small>Real stories from Nepali in NZ</small></a>'
+      +'<a href="/#feedback">⭐ Give feedback<small>Star rating — 10 seconds</small></a>';
+    if(group)group.insertAdjacentHTML('afterend',html);else drawer.insertAdjacentHTML('afterbegin',html);
+    var ver=drawer.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.27-all8';
+  }
+  if(!document.getElementById('hnzWhatsAppShare')&&location.pathname.indexOf('admin')===-1){
+    var a=document.createElement('a');a.id='hnzWhatsAppShare';
+    a.href='https://wa.me/?text='+encodeURIComponent(document.title+'\n'+location.origin+location.pathname);
+    a.target='_blank';a.rel='noopener';
+    a.textContent='💬 Share on WhatsApp — help a Nepali friend';
+    a.style.cssText='display:block;max-width:980px;margin:16px auto;background:#25D366;color:#063b1e;text-align:center;font-weight:800;font-size:20px;padding:17px 14px;border-radius:16px;text-decoration:none;min-height:56px;box-sizing:border-box;width:calc(100% - 28px)';
+    var main=document.querySelector('main');
+    if(main&&main.firstElementChild)main.insertBefore(a,main.children[Math.min(2,main.children.length)]);
+    else if(main)main.appendChild(a);
+  }
+ }catch(e){}
+});
+})();
