@@ -149,3 +149,23 @@ body.hnz-lang-ne span.lang-ne,body.hnz-lang-ne a.lang-ne{display:inline!importan
 .faq-card details{background:#fff;border:1px solid #d8e0ea;border-radius:14px;padding:6px 16px;margin:10px 0}
 .faq-card summary{font-weight:800;font-size:18px;padding:12px 0}
 @media print{#hnzLangCircles{display:none!important}}
+
+/* Big colourful region chips v2026.12.29-regionchips (study page) */
+.filter-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.region-chip{appearance:none;-webkit-appearance:none;border:2px solid #123a7d;border-radius:16px;min-height:58px;padding:12px 10px;font:inherit;font-size:17px;font-weight:800;line-height:1.25;color:#12263f;background:linear-gradient(135deg,#e3edff,#cfe0ff);cursor:pointer;box-shadow:0 3px 10px rgba(18,44,95,.16);transition:transform .12s ease,box-shadow .12s ease;text-align:center;word-break:break-word}
+.region-chip:nth-child(6n+2){background:linear-gradient(135deg,#ffe3e8,#ffd0da);border-color:#c8102e}
+.region-chip:nth-child(6n+3){background:linear-gradient(135deg,#dcf5e8,#bdeed3);border-color:#0b6e4f}
+.region-chip:nth-child(6n+4){background:linear-gradient(135deg,#fff3cf,#ffe59e);border-color:#b8860b}
+.region-chip:nth-child(6n+5){background:linear-gradient(135deg,#ece2ff,#d9c8ff);border-color:#6a3ec9}
+.region-chip:nth-child(6n+6){background:linear-gradient(135deg,#d8f3f7,#b5e6ee);border-color:#0e7c86}
+.region-chip:first-child{grid-column:1/-1;background:linear-gradient(135deg,#123a7d,#0d2c5f);border-color:#0d2c5f;color:#fff;font-size:18px}
+.region-chip:active{transform:scale(.97)}
+.region-chip:focus-visible{outline:3px solid #b25e00;outline-offset:2px}
+.region-chip[aria-pressed="true"]{background:linear-gradient(135deg,#c8102e,#8f0a20)!important;border-color:#fff;color:#fff!important;box-shadow:0 0 0 3px #c8102e,0 6px 16px rgba(200,16,46,.4);transform:scale(1.02)}
+.region-chip[aria-pressed="true"]::before{content:"✓ "}
+@media(min-width:700px){.filter-row{grid-template-columns:repeat(3,1fr)}.region-chip:first-child{grid-column:1/-1}}
+/* Language circles must not cover text: extra bottom space + note padding */
+.wrap{padding-bottom:190px}
+.hamilton-note{padding-bottom:34px}
+#studyCount{font-weight:800;font-size:18px;padding-right:84px}
+@media(max-width:700px){.hamilton-note{padding-right:92px}}
