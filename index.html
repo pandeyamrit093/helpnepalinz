@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <link rel="icon" href="/favicon.ico?v=20261226" sizes="48x48">
@@ -1971,8 +1971,8 @@ function applyLang(){
   var sub=document.querySelector('.nepali-sub');
   if(sub)sub.textContent=lang==='ne'?'Namaste! Simple help for Nepali people in New Zealand':'नमस्ते! न्युजिल्यान्डमा नेपालीका लागि सजिलो सहयोग';
   document.querySelectorAll('.hnzLangBtn').forEach(function(b){b.textContent=lang==='ne'?'View in English':'नेपालीमा हेर्नुहोस्';b.setAttribute('aria-pressed',lang==='ne'?'true':'false');});
-  document.documentElement.lang=lang==='ne'?'ne':'en';
-  document.body.classList.toggle('lang-ne',lang==='ne');
+  document.documentElement.lang='en';
+  document.body.classList.remove('lang-ne');document.body.classList.toggle('hnz-lang-ne',lang==='ne');
 }
 document.querySelectorAll('.hnzLangBtn').forEach(function(b){b.addEventListener('click',function(){lang=lang==='en'?'ne':'en';try{localStorage.setItem('hnzLang',lang);}catch(e){}applyLang();});});
 var floatEl=document.getElementById('hnzLangFloat'),showFloatBtn=document.getElementById('hnzShowFloat');
@@ -2008,7 +2008,7 @@ function saveLocal(p){var a=JSON.parse(localStorage.getItem('hnzLocalPosts')||'[
 </script>
 <!-- /HELP-NZ-IMPROVEMENTS -->
 <script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="/brand.js?v=20261228floatinglang" defer></script><script>
+<script src="/brand.js?v=20261228blankfix" defer></script><script>
 (function(){
 function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
 function publish(post,noteId,btn){

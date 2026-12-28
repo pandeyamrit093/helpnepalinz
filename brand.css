@@ -140,9 +140,10 @@ body.hnz-drawer-open #hnzLangCircles{display:none!important}
 #hnzLangCircles button:active{transform:scale(.96)}
 @media(min-width:1024px){#hnzLangCircles{right:22px;bottom:22px}}
 .lang-ne{display:none!important}
-body.lang-ne .lang-ne{display:block!important}
-body.lang-ne .lang-en{display:none!important}
-body.lang-ne span.lang-ne,body.lang-ne a.lang-ne{display:inline!important}
+body{display:block!important}/* blankfix 2026.12.28: body must never be hidden by language class */
+body.hnz-lang-ne .lang-ne{display:block!important}
+body.hnz-lang-ne .lang-en{display:none!important}
+body.hnz-lang-ne span.lang-ne,body.hnz-lang-ne a.lang-ne{display:inline!important}
 .short-answer{background:#fff7e6;border:2px solid #f2b705;border-radius:18px;padding:18px;margin:16px 0}
 .short-answer h2{margin-top:0}
 .faq-card details{background:#fff;border:1px solid #d8e0ea;border-radius:14px;padding:6px 16px;margin:10px 0}

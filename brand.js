@@ -175,8 +175,8 @@ ready(function(){
   wrap.innerHTML='<button type="button" class="en" data-lang="en" aria-label="Read in English">EN</button><button type="button" class="ne" data-lang="ne" aria-label="नेपालीमा पढ्नुहोस्">नेपाली</button>';
   document.body.appendChild(wrap);
   function apply(){
-    document.body.classList.toggle('lang-ne',lang==='ne');
-    document.documentElement.lang=lang==='ne'?'ne':'en';
+    document.body.classList.remove('lang-ne');document.body.classList.toggle('hnz-lang-ne',lang==='ne');
+    document.documentElement.lang='en';/* keep en: page body is English, stops Chrome Translate popup */
     wrap.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false')});
     document.querySelectorAll('[data-en][data-ne]').forEach(function(e){e.textContent=lang==='ne'?e.dataset.ne:e.dataset.en});
   }
