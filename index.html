@@ -834,17 +834,18 @@ section.block{padding:26px 0 6px}
     </article>
   </section><section class="block" id="immigration-advisers">
     <div class="sec-head"><h2>Visa problem? Talk to a licensed immigration adviser</h2><span class="nepali">भिसा समस्या? नेपाली, Hindi वा English मा licensed adviser सँग कुरा गर्नुहोस्</span></div>
-    <p class="sec-sub">Student visa declined, work hours confusion, partner visa, Post-Study Work Visa, residence — if your visa is difficult, do not guess and do not pay an unlicensed “agent”. In New Zealand only a <strong>licensed immigration adviser</strong> (or an exempt person such as a practising lawyer) can legally give immigration advice. Below are <strong>licensed immigration advisers</strong> you can contact directly — choose <strong>Nepali Advisor</strong> (talk in Nepali), <strong>Indian Advisor</strong> (Hindi / Punjabi / English) or <strong>Kiwi Advisor</strong> (born/raised in New Zealand, English). Many Nepali advisers can also speak Hindi and English — ask them. <strong>Choose an adviser and tap “See details &amp; contact”</strong> — you will get their licence number, phone, email, address and website, so you can call or message the one you want.</p>
+    <p class="sec-sub">Student visa declined, work hours confusion, partner visa, Post-Study Work Visa, residence — if your visa is difficult, do not guess and do not pay an unlicensed “agent”. In New Zealand only a <strong>licensed immigration adviser</strong> (or an exempt person such as a practising lawyer) can legally give immigration advice. Below are <strong>licensed immigration advisers</strong> you can contact directly — <strong>Nepali advisers are shown first</strong> (talk in Nepali). Tap <strong>“Want more advisers?”</strong> for <strong>Indian Advisor</strong> (Hindi / Punjabi / English) and <strong>Kiwi Advisor</strong> (born/raised in New Zealand, English). Many Nepali advisers can also speak Hindi and English — ask them. <strong>Choose an adviser and tap “See details &amp; contact”</strong> — you will get their licence number, phone, email, address and website, so you can call or message the one you want.</p>
     <div class="notice">
       <strong>Before you pay anyone:</strong> check their name and licence number on the official
       <a href="https://www.iaa.govt.nz/for-migrants/working-with-a-licensed-immigration-adviser/" target="_blank" rel="noopener">Immigration Advisers Authority (IAA) register</a>,
       ask the total fee in writing, and ask for a written agreement before work starts. This list is community information to help you find an adviser — it is not a recommendation of any one adviser, and fees and licence dates can change.
     </div>
     <div class="filter-row" id="advRow" role="group" aria-label="Choose adviser type" style="margin-bottom:10px">
-      <button class="need" data-adv="all" aria-pressed="true">All advisers</button>
-      <button class="need" data-adv="nepali" aria-pressed="false">🇳🇵 Nepali Advisor</button>
-      <button class="need" data-adv="indian" aria-pressed="false">🇮🇳 Indian Advisor</button>
-      <button class="need" data-adv="kiwi" aria-pressed="false">🇳🇿 Kiwi Advisor</button>
+      <button class="need" data-adv="nepali" aria-pressed="true">🇳🇵 Nepali Advisor</button>
+      <button class="need" data-adv="more" aria-pressed="false" aria-expanded="false">Want more advisers? ↓</button>
+      <button class="need adv-more-opt" data-adv="indian" aria-pressed="false" hidden>🇮🇳 Indian Advisor</button>
+      <button class="need adv-more-opt" data-adv="kiwi" aria-pressed="false" hidden>🇳🇿 Kiwi Advisor</button>
+      <button class="need adv-more-opt" data-adv="all" aria-pressed="false" hidden>All advisers</button>
     </div>
     <div class="filter-row" id="advLangRow" role="group" aria-label="Filter advisers by language you want to talk in">
       <button class="need" data-advlang="all" aria-pressed="true">Any language</button>
@@ -1829,14 +1830,14 @@ var ADVISERS=[
   services:"Study, work and residence visas — she has assisted hundreds of migrants since 2000.",
   extra:"Ask the fee in writing and check licence 200902257 on the IAA register before you agree."}
 ];
-var advGrid=document.getElementById('advGrid'),advDetail=document.getElementById('advDetail'),advFilter='all',advLang='all',advRegion='all',advCurrent=-1;
+var advGrid=document.getElementById('advGrid'),advDetail=document.getElementById('advDetail'),advFilter='nepali',advLang='all',advRegion='all',advCurrent=-1;
 function advRow(label,value){
   return value?'<tr><th scope="row">'+label+'</th><td>'+value+'</td></tr>':'';
 }
 function renderAdvisers(){
   var shown=0;
   advGrid.innerHTML=ADVISERS.map(function(a,i){
-    if(advFilter!=='all'&&a.cat!==advFilter)return '';
+    if(advFilter==='more'){if(a.cat==='nepali')return '';}else if(advFilter!=='all'&&a.cat!==advFilter)return '';
     if(advLang!=='all'&&a.langs.indexOf(advLang)<0)return '';
     if(advRegion!=='all'&&a.region!==advRegion)return '';
     shown++;
@@ -1907,6 +1908,7 @@ function openAdviser(i){
 Array.prototype.forEach.call(document.querySelectorAll('#advRow [data-adv]'),function(b){
   b.addEventListener('click',function(){
     advFilter=b.getAttribute('data-adv');
+    if(advFilter!=='nepali'){Array.prototype.forEach.call(document.querySelectorAll('.adv-more-opt'),function(x){x.hidden=false;});var mb=document.querySelector('[data-adv="more"]');if(mb)mb.setAttribute('aria-expanded','true');}
     Array.prototype.forEach.call(document.querySelectorAll('#advRow [data-adv]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
     advDetail.hidden=true;Array.prototype.forEach.call(document.querySelectorAll('#advRegionRow [data-advregion]'),function(b){
   b.addEventListener('click',function(){
