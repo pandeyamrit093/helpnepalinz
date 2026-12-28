@@ -205,6 +205,12 @@ footer p{max-width:72ch;font-size:.94rem}
 .adv-table th{width:170px;color:var(--blue2);font-size:.9rem}
 .adv-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
 .adv-actions .btn{border:1.5px solid var(--line)}
+#advRegionRow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#advRegionRow .need{min-height:50px;padding:10px 12px;font-size:.98rem}
+#advRegionRow .need:first-child{grid-column:1/-1}
+@media(min-width:700px){#advRegionRow{grid-template-columns:repeat(3,1fr)}}
+#advRow .need,#advLangRow .need,#advRegionRow .need{min-height:54px;padding:12px 20px;font-size:1.02rem}
+#advRow .need[aria-pressed="true"],#advLangRow .need[aria-pressed="true"],#advRegionRow .need[aria-pressed="true"]{background:#c8102e;border-color:#c8102e;color:#fff;box-shadow:0 0 0 3px rgba(200,16,46,.25)}
 .dir-card .details-btn{align-self:flex-start;background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;margin-top:4px}
 .dir-card .licence{font-weight:800;color:var(--green);font-size:.9rem}
 @media (max-width:720px){.adv-table th{width:118px}}
@@ -392,7 +398,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 <a href="/study.html">🎓 Study<small>Universities · polytechnics · colleges by region</small></a>
 <a href="/guides.html">📘 Guides<small>IRD, bank, SIM, driving, school</small></a>
 <a href="/#feedback">⭐ Give feedback<small>Star rating — 10 seconds</small></a>
-<a href="/#immigration-advisers">🛂 Immigration advisers<small>Nepali licensed advisers &amp; contact</small></a>
+<a href="/#immigration-advisers">🛂 Immigration advisers<small>Nepali · Indian (Hindi) · Kiwi advisers</small></a>
 <a href="/#immigration-news">📰 Immigration news<small>Daily official update</small></a>
 <a href="/#community-posts">📣 Post room / job / business</a>
 <p class="hnz-drawer-group">Visa help</p>
@@ -735,7 +741,7 @@ section.block{padding:26px 0 6px}
 <h2>What do you need? <span lang="ne">तपाईंलाई के चाहियो?</span></h2>
 <div class="bb-grid">
 <button class="bb install" id="installBtn" type="button">📲 Install app<small>Put Help Nepali NZ on your phone home screen — free</small></button>
-<a class="bb advisers" href="#immigration-advisers">🛂 Advisers<small>Nepali licensed immigration advisers — see details &amp; contact</small></a>
+<a class="bb advisers" href="#immigration-advisers">🛂 Advisers<small>Nepali · Indian (Hindi) · Kiwi — see details &amp; contact</small></a>
 <a class="bb rooms" href="/rooms.html">🏠 Rooms<small>Find a room / vacant room</small></a>
 <a class="bb jobs" href="/jobs.html">💼 Jobs<small>Find work / hiring</small></a>
 <a class="bb biz" href="/business.html">🍜 Business<small>Nepali shops, restaurants, momo</small></a>
@@ -827,26 +833,56 @@ section.block{padding:26px 0 6px}
       </div>
     </article>
   </section><section class="block" id="immigration-advisers">
-    <div class="sec-head"><h2>Visa problem? Talk to a Nepali immigration adviser</h2><span class="nepali">भिसा समस्या? नेपाली अध्यागमन सल्लाहकारसँग कुरा गर्नुहोस्</span></div>
-    <p class="sec-sub">Student visa declined, work hours confusion, partner visa, Post-Study Work Visa, residence — if your visa is difficult, do not guess and do not pay an unlicensed “agent”. In New Zealand only a <strong>licensed immigration adviser</strong> (or an exempt person such as a practising lawyer) can legally give immigration advice. Below are <strong>Nepali licensed immigration advisers</strong> you can contact directly. <strong>Choose an adviser and tap “See details &amp; contact”</strong> — you will get their licence number, phone, email, address and website, so you can call or message the one you want.</p>
+    <div class="sec-head"><h2>Visa problem? Talk to a licensed immigration adviser</h2><span class="nepali">भिसा समस्या? नेपाली, Hindi वा English मा licensed adviser सँग कुरा गर्नुहोस्</span></div>
+    <p class="sec-sub">Student visa declined, work hours confusion, partner visa, Post-Study Work Visa, residence — if your visa is difficult, do not guess and do not pay an unlicensed “agent”. In New Zealand only a <strong>licensed immigration adviser</strong> (or an exempt person such as a practising lawyer) can legally give immigration advice. Below are <strong>licensed immigration advisers</strong> you can contact directly — choose <strong>Nepali Advisor</strong> (talk in Nepali), <strong>Indian Advisor</strong> (Hindi / Punjabi / English) or <strong>Kiwi Advisor</strong> (born/raised in New Zealand, English). Many Nepali advisers can also speak Hindi and English — ask them. <strong>Choose an adviser and tap “See details &amp; contact”</strong> — you will get their licence number, phone, email, address and website, so you can call or message the one you want.</p>
     <div class="notice">
       <strong>Before you pay anyone:</strong> check their name and licence number on the official
       <a href="https://www.iaa.govt.nz/for-migrants/working-with-a-licensed-immigration-adviser/" target="_blank" rel="noopener">Immigration Advisers Authority (IAA) register</a>,
       ask the total fee in writing, and ask for a written agreement before work starts. This list is community information to help you find an adviser — it is not a recommendation of any one adviser, and fees and licence dates can change.
     </div>
-    <div class="filter-row" id="advRow" role="group" aria-label="Filter immigration advisers by location">
-      <button class="need" data-adv="all" aria-pressed="true">All Nepali advisers</button>
-      <button class="need" data-adv="nz" aria-pressed="false">In New Zealand (Auckland)</button>
-      <button class="need" data-adv="outside" aria-pressed="false">Outside NZ — phone / online</button>
+    <div class="filter-row" id="advRow" role="group" aria-label="Choose adviser type" style="margin-bottom:10px">
+      <button class="need" data-adv="all" aria-pressed="true">All advisers</button>
+      <button class="need" data-adv="nepali" aria-pressed="false">🇳🇵 Nepali Advisor</button>
+      <button class="need" data-adv="indian" aria-pressed="false">🇮🇳 Indian Advisor</button>
+      <button class="need" data-adv="kiwi" aria-pressed="false">🇳🇿 Kiwi Advisor</button>
     </div>
+    <div class="filter-row" id="advLangRow" role="group" aria-label="Filter advisers by language you want to talk in">
+      <button class="need" data-advlang="all" aria-pressed="true">Any language</button>
+      <button class="need" data-advlang="Nepali" aria-pressed="false">नेपाली Nepali</button>
+      <button class="need" data-advlang="Hindi" aria-pressed="false">हिन्दी Hindi</button>
+      <button class="need" data-advlang="English" aria-pressed="false">English</button>
+    </div>
+    <p style="font-weight:800;margin:4px 0 8px">Choose your region — like Study colleges:</p>
+    <div class="filter-row" id="advRegionRow" role="group" aria-label="Filter immigration advisers by region">
+      <button class="need" data-advregion="all" aria-pressed="true">🇳🇿 All regions</button>
+      <button class="need" data-advregion="northland" aria-pressed="false">Northland</button>
+      <button class="need" data-advregion="auckland" aria-pressed="false">Auckland</button>
+      <button class="need" data-advregion="waikato" aria-pressed="false">Waikato (Hamilton)</button>
+      <button class="need" data-advregion="bay-of-plenty" aria-pressed="false">Bay of Plenty</button>
+      <button class="need" data-advregion="gisborne" aria-pressed="false">Gisborne</button>
+      <button class="need" data-advregion="hawkes-bay" aria-pressed="false">Hawke's Bay</button>
+      <button class="need" data-advregion="taranaki" aria-pressed="false">Taranaki</button>
+      <button class="need" data-advregion="manawatu-whanganui" aria-pressed="false">Manawatū-Whanganui</button>
+      <button class="need" data-advregion="wellington" aria-pressed="false">Wellington</button>
+      <button class="need" data-advregion="tasman" aria-pressed="false">Tasman</button>
+      <button class="need" data-advregion="nelson" aria-pressed="false">Nelson</button>
+      <button class="need" data-advregion="marlborough" aria-pressed="false">Marlborough</button>
+      <button class="need" data-advregion="west-coast" aria-pressed="false">West Coast</button>
+      <button class="need" data-advregion="canterbury" aria-pressed="false">Canterbury</button>
+      <button class="need" data-advregion="otago" aria-pressed="false">Otago</button>
+      <button class="need" data-advregion="southland" aria-pressed="false">Southland</button>
+      <button class="need" data-advregion="outside" aria-pressed="false">🌏 Outside NZ — phone/online</button>
+    </div>
+    <p style="color:var(--muted);font-size:.92rem;margin:-6px 0 14px">How we grouped them (only from what advisers publicly say about themselves): <strong>Nepali</strong> = Nepali background / Nepali language. <strong>Indian</strong> = publicly offers Hindi/Punjabi and works with Indian clients. <strong>Kiwi</strong> = publicly says born or raised in New Zealand. Languages shown are the ones each adviser publicly lists.</p>
+    <p id="advCount" aria-live="polite" style="font-weight:800;margin:0 0 12px"></p>
     <div class="dir-grid" id="advGrid"></div>
 
     <article class="adv-detail" id="advDetail" hidden aria-live="polite"></article>
 
-    <p style="color:var(--muted);font-size:.92rem">Adviser details checked 25 December 2026 from each adviser's own website / public listing and the IAA register information published about them. Licences are renewed every year, so always confirm the licence is current on the IAA register before you engage an adviser. If you are in Hamilton or another city, most advisers also meet by phone or video — ask when you contact them.</p>
+    <p style="color:var(--muted);font-size:.92rem">Adviser details checked 25–29 December 2026 from each adviser's own website / public listing and the IAA register information published about them. Licences are renewed every year, so always confirm the licence is current on the IAA register before you engage an adviser. If you are in Hamilton or another city, most advisers also meet by phone or video — ask when you contact them.</p>
 
     <div class="panel">
-      <h3>Are you a Nepali licensed immigration adviser?</h3>
+      <h3>Are you a licensed immigration adviser?</h3>
       <p style="color:var(--muted);margin:0">Not listed here? Fill this in and copy it to share with the Nepali community — free. Please include your IAA licence number so people can verify you.</p>
       <div class="two-col">
         <div><label for="advName">Your name &amp; firm</label><input id="advName" placeholder="e.g. Your Name, Your Immigration Services"></div>
@@ -855,7 +891,7 @@ section.block{padding:26px 0 6px}
         <div><label for="advContact">Phone, email &amp; website</label><input id="advContact" placeholder="Phone · email · website"></div>
       </div>
       <label for="advServices">Visas you help with</label>
-      <textarea id="advServices" placeholder="e.g. Student, Post-Study Work, partner, AEWV work and residence visas. Nepali and English."></textarea>
+      <textarea id="advServices" placeholder="e.g. Student, Post-Study Work, partner, AEWV work and residence visas. Languages: Nepali / Hindi / English."></textarea>
       <p><button class="btn btn-blue" type="button" id="advCopy">Copy my adviser details</button></p>
       <p class="copy-note" id="advNote" aria-live="polite"></p>
       <div class="preview" id="advPreview"></div>
@@ -1704,7 +1740,7 @@ document.getElementById('roomHaveCopy').addEventListener('click',function(){
    then call / email / message them directly. Details checked
    25 Dec 2026 from advisers' own sites and IAA register listings. */
 var ADVISERS=[
- {group:"nz",tag:"In NZ · Auckland",name:"Daya Nidhi Gautam (Daya)",firm:"Himalaya Immigration Services, Sunnynook, Auckland",
+ {cat:"nepali",langs:["Nepali","English"],group:"nz",region:"auckland",tag:"🇳🇵 Nepali Advisor · Auckland",name:"Daya Nidhi Gautam (Daya)",firm:"Himalaya Immigration Services, Sunnynook, Auckland",
   licence:"IAA licence 201700101 · Full licence, licensed since 2017 (register listing: expires 21 February 2027)",
   where:"5 Dreaver Way, Sunnynook, Auckland 0630",
   phone:"+64 22 097 5112",tel:"+64220975112",email:"info@himalayaimmnz.com",
@@ -1712,7 +1748,7 @@ var ADVISERS=[
   short:"Nepali adviser in Auckland since 2017. Described by his team as the first licensed immigration adviser in New Zealand of Nepalese descent; he migrated from Nepal in 2011.",
   services:"Student visas, work visas, residence, family and partnership visas, visitor visas.",
   extra:"His fees page lists general ranges — visitor visas about NZ$800–$1,500, work visas about NZ$1,000–$1,500, resident visas about NZ$2,000–$5,000. Ask for your own written quote before you agree."},
- {group:"nz",tag:"In NZ · Auckland",name:"Aarati (RT) Giri",firm:"White Cloud Immigration and Education Services Ltd, Auckland CBD",
+ {cat:"nepali",langs:["Nepali","English"],group:"nz",region:"auckland",tag:"🇳🇵 Nepali Advisor · Auckland",name:"Aarati (RT) Giri",firm:"White Cloud Immigration and Education Services Ltd, Auckland CBD",
   licence:"IAA licence 202000510 · Full licence, licensed since 2020 (register listing: expires 22 July 2027)",
   where:"Suite 301, 48 Greys Avenue, Auckland Central, Auckland 1010",
   phone:"+64 21 0843 1819 (office: +64 22 586 3611 / 09 929 2966)",tel:"+642108431819",email:"aarati@whitecloudimmigration.co.nz",
@@ -1720,7 +1756,7 @@ var ADVISERS=[
   short:"Director and licensed adviser, originally from Nepal, with a team in New Zealand and Nepal. Good first call for students who want to bring a partner or children.",
   services:"Student visas, work visas (including AEWV), partnership and family visas, residence and Skilled Migrant Category, visitor visas, employer accreditation and job checks, complex cases (medical/character waivers, appeals).",
   extra:"Her website offers a short first session / free consultation booking — ask what is free and what the full fee would be before you start."},
- {group:"nz",tag:"In NZ · Auckland",name:"Birendra (Biren) Karki",firm:"Link Immigration and Visa Services, Auckland",
+ {cat:"nepali",langs:["Nepali","English"],group:"nz",region:"auckland",tag:"🇳🇵 Nepali Advisor · Auckland",name:"Birendra (Biren) Karki",firm:"Link Immigration and Visa Services, Auckland",
   licence:"IAA licence 202000265 · Full licence, licensed since 2020 (register listing: expires 27 May 2027) · Chartered Immigration Professional (NZ)",
   where:"Auckland (register listing: 110 Carlton Gore Road, Newmarket, Auckland 1023 — confirm before you travel)",
   phone:"021 0832 7953",tel:"+642108327953",email:"biren@linkimmigration.co.nz",
@@ -1728,7 +1764,7 @@ var ADVISERS=[
   short:"Nepali licensed adviser in Auckland. He also answers questions in a free weekly immigration Q&A, including Post-Study Work Visa and Skilled Migrant Category topics.",
   services:"Full licence — can advise on all NZ immigration matters: student, Post-Study Work, work, partnership/family and residence visas.",
   extra:"Ask about a phone or video meeting if you are outside Auckland, and ask the fee in writing first."},
- {group:"outside",tag:"Outside NZ · Nepal / Australia · online",name:"Birochan Shrestha",firm:"Genix Education and Migration (Kathmandu, Nepal & Brisbane, Australia)",
+ {cat:"nepali",langs:["Nepali","English"],group:"outside",region:"outside",tag:"🇳🇵 Nepali Advisor · Nepal/Australia online",name:"Birochan Shrestha",firm:"Genix Education and Migration (Kathmandu, Nepal & Brisbane, Australia)",
   licence:"IAA licence 202400156 · Licensed Immigration Adviser (NZ)",
   where:"Genix Education, Kamalpokhari, Kathmandu, Nepal · also Brisbane, Australia — contact by phone/online",
   phone:"+977 01-4547362 (Kathmandu) · +61 430 962 678 (Brisbane)",tel:"+97714547362",email:"",
@@ -1736,26 +1772,81 @@ var ADVISERS=[
   short:"Nepali licensed adviser with Genix, a consultancy Nepali students have used since 2009. Useful if you or your family are still in Nepal and planning study plus partner visas together.",
   services:"Partner work visas and other visa matters as the licensed adviser; the Genix team prepares student visa applications.",
   extra:"Ask clearly which parts are handled by the licensed adviser, and get fees in writing."},
- {group:"outside",tag:"Outside NZ · Australia · online",name:"Ramesh Raj Sharma",firm:"Safal Educations and Visas Services Group, Sydney, Australia",
+ {cat:"nepali",langs:["Nepali","English"],group:"outside",region:"outside",tag:"🇳🇵 Nepali Advisor · Australia online",name:"Ramesh Raj Sharma",firm:"Safal Educations and Visas Services Group, Sydney, Australia",
   licence:"NZ IAA licence 202606557 · Full licence issued 22 December 2026 (expires 21 December 2027)",
   where:"Suite 2, 227/229 Beamish Street, Campsie NSW 2194, Australia — contact by phone/online for NZ visas",
   phone:"+61 421 930 368",tel:"+61421930368",email:"",
   url:"https://safaleducations.com/",urlText:"Visit Safal Educations website",
   short:"Nepali migration adviser in Sydney who has just received his New Zealand full licence (December 2026), so he can now advise on NZ visas as well.",
   services:"New Zealand immigration advice under his NZ full licence — ask him directly about student, work, partner and residence options for your case.",
-  extra:"Because his NZ licence is new, check it on the IAA register and ask about his NZ experience and fees before you decide."}
+  extra:"Because his NZ licence is new, check it on the IAA register and ask about his NZ experience and fees before you decide."},
+ {cat:"indian",langs:["Hindi","Punjabi","English"],group:"nz",region:"waikato",tag:"🇮🇳 Indian Advisor · Hindi · Hamilton",name:"Inder Singh",firm:"ProVisas, Frankton, Hamilton (also Manukau & Papakura, Auckland)",
+  licence:"IAA licence 201301110 · Principal Adviser & Founder, licensed since 2013",
+  where:"Unit 83b/3 Rawhiti Street, Frankton, Hamilton 3204",
+  phone:"+64 22 112 1112",tel:"+64221121112",email:"contact@provisas.co.nz",
+  url:"https://provisas.co.nz/immigration-adviser-hamilton",urlText:"Visit ProVisas Hamilton page",
+  short:"Hamilton office in Frankton. His team publicly lists English, Hindi and Punjabi, so you can explain your case in Hindi. Six licensed advisers on the team.",
+  services:"Work visas and AEWV, employer accreditation, residence, family and partner visas, complex cases and appeals.",
+  extra:"First 15-minute discovery call is listed as free on their site. Ask the full fee in writing before you agree."},
+ {cat:"indian",langs:["Hindi","Punjabi","English"],group:"nz",region:"auckland",tag:"🇮🇳 Indian Advisor · Hindi · Auckland",name:"Suman Passi",firm:"Veracity Immigration Specialists, Takanini, Auckland",
+  licence:"IAA licence 201300061 · Principal Adviser, practising since 2011",
+  where:"170 Airfield Road, Takanini, Auckland 2582",
+  phone:"+64 27 296 0326",tel:"+64272960326",email:"",
+  url:"https://vimmigration.co.nz/",urlText:"Visit Veracity Immigration website",
+  short:"Fluent in English, Hindi and Punjabi. Her site says she is especially experienced serving clients from India, Fiji, Malaysia and Sri Lanka.",
+  services:"Skilled Migrant and family residence, work visas and AEWV, student and visitor visas, employer accreditation, appeals and ministerials.",
+  extra:"Her site offers a free first consultation. Ask what is free and the full fee in writing before work starts."},
+ {cat:"indian",langs:["Hindi","Punjabi","English"],group:"nz",region:"auckland",tag:"🇮🇳 Indian Advisor · Hindi · Auckland",name:"Sohaan (Sunny) Rangra",firm:"Visaconnect Immigration Service, Mt Wellington, Auckland",
+  licence:"IAA licence 201200979 · Founder/Director and Principal Adviser, firm opened 2013",
+  where:"1/40 Harding Avenue, Mt Wellington, Auckland",
+  phone:"+64 21 076 9222",tel:"+64210769222",email:"",
+  url:"https://www.visaconnect.co.nz/about.php",urlText:"Visit Visaconnect website",
+  short:"Advises fluently in Hindi, Punjabi and English, in person, by phone or video. Good if you want to explain a marriage, job offer or previous decline in Hindi.",
+  services:"Student visas, AEWV work visas, partnership and dependent child visas, visitor visas, residence and employer accreditation.",
+  extra:"Paid work is covered by a written agreement with service and fee set out before they begin — ask for yours."},
+ {cat:"kiwi",langs:["English"],group:"nz",region:"waikato",tag:"🇳🇿 Kiwi Advisor · English · Hamilton",name:"Renee Asici",firm:"Greenstone Immigration, Hamilton",
+  licence:"IAA licence 201900887 · Licensed Immigration Adviser since 2019",
+  where:"Ground Floor, 11 London Street, Hamilton Central, Hamilton 3204",
+  phone:"07 444 5003 (office: 07 850 1411)",tel:"+6474445003",email:"office@greenstoneimmigration.co.nz",
+  url:"https://greenstoneimmigration.co.nz/about-us/meet-the-team/renee-asici/",urlText:"See Renee's Greenstone profile",
+  short:"Born in New Zealand and raised in Hamilton, where she still lives. Waikato University graduate. Talk in English with a local Hamilton adviser.",
+  services:"All areas of immigration for employers and applicants — work, student, visitor, partner/family and residence visas.",
+  extra:"Ask for Renee by name when you call or email, and ask the fee in writing first."},
+ {cat:"kiwi",langs:["English","Mandarin"],group:"nz",region:"waikato",tag:"🇳🇿 Kiwi Advisor · English · Hamilton",name:"Steven Dunning",firm:"Greenstone Immigration, Hamilton & online",
+  licence:"IAA licence 201600793 · Licensed Immigration Adviser, advising since 2016",
+  where:"Ground Floor, 11 London Street, Hamilton Central, Hamilton 3204 — also online consultations",
+  phone:"07 444 4010 (office: 07 850 1411)",tel:"+6474444010",email:"office@greenstoneimmigration.co.nz",
+  url:"https://greenstoneimmigration.co.nz/about-us/meet-the-team/steven-dunning/",urlText:"See Steven's Greenstone profile",
+  short:"Born in New Zealand, based in Hamilton, and has lived in India, Fiji, Japan and China — so he understands migrant life. English (also Mandarin).",
+  services:"Work, student and visitor visas, employer accreditation, residence, business/investment pathways, IPT appeals and complex cases.",
+  extra:"Ask for Steven by name, and ask about an online eligibility check if you cannot travel to Hamilton."},
+ {cat:"kiwi",langs:["English"],group:"nz",region:"auckland",tag:"🇳🇿 Kiwi Advisor · English · Auckland",name:"Lynn Niland",firm:"Visas NZ, Auckland",
+  licence:"IAA licence 200902257 · Licensed Immigration Adviser since 2009",
+  where:"Auckland (born in Wellington, living in Auckland since 2000) — confirm meeting place before you travel",
+  phone:"+64 21 689 438",tel:"+6421689438",email:"",
+  url:"https://visasnz.com/about/",urlText:"Visit Visas NZ website",
+  short:"Born in Wellington, Victoria University graduate, running her own immigration business since 2009. Talk in English with a very experienced Kiwi adviser.",
+  services:"Study, work and residence visas — she has assisted hundreds of migrants since 2000.",
+  extra:"Ask the fee in writing and check licence 200902257 on the IAA register before you agree."}
 ];
-var advGrid=document.getElementById('advGrid'),advDetail=document.getElementById('advDetail'),advFilter='all',advCurrent=-1;
+var advGrid=document.getElementById('advGrid'),advDetail=document.getElementById('advDetail'),advFilter='all',advLang='all',advRegion='all',advCurrent=-1;
 function advRow(label,value){
   return value?'<tr><th scope="row">'+label+'</th><td>'+value+'</td></tr>':'';
 }
 function renderAdvisers(){
+  var shown=0;
   advGrid.innerHTML=ADVISERS.map(function(a,i){
-    if(advFilter!=='all'&&a.group!==advFilter)return '';
+    if(advFilter!=='all'&&a.cat!==advFilter)return '';
+    if(advLang!=='all'&&a.langs.indexOf(advLang)<0)return '';
+    if(advRegion!=='all'&&a.region!==advRegion)return '';
+    shown++;
     return '<div class="dir-card"><span class="tag">'+a.tag+'</span><h3>'+a.name+'</h3>'+
-      '<p class="where">'+a.firm+'</p><p class="licence">'+a.licence.split('·')[0]+'</p><p>'+a.short+'</p>'+
+      '<p class="where">'+a.firm+'</p><p class="licence">'+a.licence.split('·')[0]+'</p>'+
+      '<p><strong>Talk in:</strong> '+a.langs.join(' · ')+'</p><p>'+a.short+'</p>'+
       '<button type="button" class="details-btn" data-adv-i="'+i+'">See details &amp; contact →</button></div>';
-  }).join('')||'<div class="empty">No adviser in this group yet.</div>';
+  }).join('')||'<div class="empty">No listed adviser in this region / choice yet. Many advisers meet by phone or video from Auckland, Hamilton (Waikato) or outside NZ — try All regions, Waikato (Hamilton), Auckland or Outside NZ.</div>';
+  var c=document.getElementById('advCount');
+  if(c)c.textContent=shown+' licensed adviser'+(shown===1?'':'s')+' shown';
   Array.prototype.forEach.call(advGrid.querySelectorAll('[data-adv-i]'),function(b){
     b.addEventListener('click',function(){openAdviser(parseInt(b.getAttribute('data-adv-i'),10));});
   });
@@ -1769,6 +1860,7 @@ function openAdviser(i){
     '<p style="max-width:72ch">'+a.short+'</p>'+
     '<table class="adv-table">'+
       advRow('Licence',a.licence)+
+      advRow('Talk in (languages publicly listed)',a.langs.join(' · '))+
       advRow('Visas they help with',a.services)+
       advRow('Phone','<a href="tel:'+a.tel+'">'+a.phone+'</a>')+
       (a.email?advRow('Email','<a href="mailto:'+a.email+'">'+a.email+'</a>'):'')+
@@ -1812,18 +1904,33 @@ function openAdviser(i){
   });
   advDetail.scrollIntoView({behavior:'smooth',block:'start'});
 }
-Array.prototype.forEach.call(document.querySelectorAll('[data-adv]'),function(b){
+Array.prototype.forEach.call(document.querySelectorAll('#advRow [data-adv]'),function(b){
   b.addEventListener('click',function(){
     advFilter=b.getAttribute('data-adv');
-    Array.prototype.forEach.call(document.querySelectorAll('[data-adv]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-    renderAdvisers();
+    Array.prototype.forEach.call(document.querySelectorAll('#advRow [data-adv]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    advDetail.hidden=true;Array.prototype.forEach.call(document.querySelectorAll('#advRegionRow [data-advregion]'),function(b){
+  b.addEventListener('click',function(){
+    advRegion=b.getAttribute('data-advregion');
+    Array.prototype.forEach.call(document.querySelectorAll('#advRegionRow [data-advregion]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    advDetail.hidden=true;renderAdvisers();
+    document.getElementById('advCount').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+});
+renderAdvisers();
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll('#advLangRow [data-advlang]'),function(b){
+  b.addEventListener('click',function(){
+    advLang=b.getAttribute('data-advlang');
+    Array.prototype.forEach.call(document.querySelectorAll('#advLangRow [data-advlang]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    advDetail.hidden=true;renderAdvisers();
   });
 });
 renderAdvisers();
 document.getElementById('advCopy').addEventListener('click',function(){
   var note=document.getElementById('advNote'),prev=document.getElementById('advPreview');
   if(!val('advName')||!val('advLicence')){note.textContent='Write your name and IAA licence number first.';prev.textContent='';return;}
-  var out='Please list me as a Nepali immigration adviser on Nepali in NZ Help:\n'+
+  var out='Please list me as a licensed immigration adviser on Help Nepali NZ:\n'+
     'Name & firm: '+val('advName')+'\nIAA licence: '+val('advLicence')+'\nCity: '+val('advCity')+
     '\nContact: '+val('advContact')+'\nVisas I help with: '+val('advServices');
   prev.textContent=out;copyText(out,note,'Copied. Share this with the Nepali community.');
