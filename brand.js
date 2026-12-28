@@ -193,3 +193,132 @@ ready(function(){
  }catch(e){}
 });
 })();
+
+/* Saved region across sectors v2026.12.29-allregions */
+(function(){
+var REGIONS=[
+ ['Northland','Whangārei','northland',['whangarei','whangārei','kerikeri','kaitaia']],
+ ['Auckland','Auckland','auckland',['auckland','manukau','takanini','papatoetoe','henderson','albany']],
+ ['Waikato','Hamilton','waikato',['hamilton','waikato','cambridge','te awamutu','morrinsville','taupo','taupō']],
+ ['Bay of Plenty','Tauranga','bay-of-plenty',['tauranga','rotorua','whakatane','whakatāne','mount maunganui']],
+ ['Gisborne','Gisborne','gisborne',['gisborne']],
+ ["Hawke's Bay",'Napier','hawkes-bay',['napier','hastings','hawke']],
+ ['Taranaki','New Plymouth','taranaki',['new plymouth','taranaki','hawera']],
+ ['Manawatū-Whanganui','Palmerston North','manawatu-whanganui',['palmerston north','whanganui','manawatu','manawatū']],
+ ['Wellington','Wellington','wellington',['wellington','lower hutt','upper hutt','porirua']],
+ ['Tasman','Richmond','tasman',['richmond','motueka','tasman']],
+ ['Nelson','Nelson','nelson',['nelson']],
+ ['Marlborough','Blenheim','marlborough',['blenheim','picton','marlborough']],
+ ['West Coast','Greymouth','west-coast',['greymouth','hokitika','westport','west coast']],
+ ['Canterbury','Christchurch','canterbury',['christchurch','canterbury','rolleston','rangiora','ashburton','timaru']],
+ ['Otago','Dunedin','otago',['dunedin','otago','queenstown','wanaka','oamaru']],
+ ['Southland','Invercargill','southland',['invercargill','southland','gore']]];
+var CITY_REGION={Hamilton:'Waikato',Auckland:'Auckland',Wellington:'Wellington',Christchurch:'Canterbury',Napier:"Hawke's Bay"};
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}}
+function find(name){for(var i=0;i<REGIONS.length;i++)if(REGIONS[i][0]===name)return REGIONS[i];return null}
+function saved(){var r=find(get('hnzRegion')||'');if(r)return r;var c=get('hnzCity');if(c&&CITY_REGION[c])return find(CITY_REGION[c]);return null}
+function matches(text,r){if(!r)return true;text=(text||'').toLowerCase();var terms=[r[0].toLowerCase(),r[1].toLowerCase()].concat(r[3]);return terms.some(function(t){return text.indexOf(t)>-1})}
+function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn)}
+ready(function(){
+ try{
+ var path=location.pathname;
+ var sector=/\/(jobs|rooms|business|study|places-to-visit|events)\.html$/.test(path);
+ var home=(path==='/'||path==='/index.html');
+ if(!sector&&!home)return;
+ var current=saved();
+ var bar=null,panel=null,title=null;
+ function paint(){
+   if(title)title.textContent=current?('📍 Your region: '+current[0]+' ('+current[1]+')'):'📍 All regions — whole New Zealand';
+   if(panel)panel.querySelectorAll('button[data-region]').forEach(function(b){b.setAttribute('aria-pressed',(current&&b.dataset.region===current[0])||(!current&&b.dataset.region==='')?'true':'false')});
+ }
+ function filterPosts(){
+   var posts=document.getElementById('posts');if(!posts)return;
+   var cards=posts.querySelectorAll('article.card'),shown=0;
+   cards.forEach(function(c){var on=matches(c.textContent,current);c.style.display=on?'':'none';if(on)shown++});
+   var empty=document.getElementById('hnzRegionEmpty');
+   if(current&&cards.length&&!shown){
+     if(!empty){empty=document.createElement('p');empty.id='hnzRegionEmpty';empty.className='hnz-region-empty';posts.appendChild(empty)}
+     empty.textContent='No posts in '+current[0]+' yet. Tap All regions above to see whole New Zealand, or post free for your region.';
+     empty.style.display='';
+   }else if(empty)empty.style.display='none';
+ }
+ function apply(){
+   paint();
+   /* Study colleges */
+   var chip=document.querySelector('.region-chip[data-region="'+(current?current[0]:'All regions')+'"]');
+   if(chip&&chip.getAttribute('aria-pressed')!=='true')chip.click();
+   /* Business directory cards */
+   var biz=document.querySelectorAll('.biz-card');
+   if(biz.length){var n=0;biz.forEach(function(c){var on=!current||CITY_REGION[c.dataset.city]===current[0];c.style.display=on?'':'none';if(on)n++});
+     var bc=document.getElementById('bizCount');if(bc)bc.textContent=n+' businesses shown'+(current?' — '+current[0]:' — all regions');
+     document.querySelectorAll('.biz-chip').forEach(function(ch){ch.setAttribute('aria-pressed',(!current&&ch.dataset.city==='All')||(current&&ch.dataset.city===current[1])?'true':'false')});}
+   /* Community posts: jobs / rooms / business */
+   filterPosts();
+   /* Events cards (keep short answer, add-event, FAQ) */
+   if(/events\.html$/.test(path)){document.querySelectorAll('main section.card').forEach(function(c){var h=c.querySelector('h2');if(h&&/Add your event/.test(h.textContent))return;c.style.display=matches(c.textContent,current)?'':'none'})}
+   /* Places: filter detailed region sections, keep All-16 + temples + tips */
+   if(/places-to-visit\.html$/.test(path)){
+     var heads=document.querySelectorAll('main h2');
+     heads.forEach(function(h){
+       var t=h.textContent,keep=true;
+       if(/Hamilton|Waikato|Taupō/.test(t))keep=!current||current[0]==='Waikato';
+       else if(/Auckland/.test(t))keep=!current||current[0]==='Auckland';
+       else if(/Wellington/.test(t))keep=!current||current[0]==='Wellington';
+       else if(/Christchurch|Canterbury/.test(t))keep=!current||current[0]==='Canterbury';
+       else if(/Rotorua|Tauranga|Bay of Plenty/.test(t))keep=!current||current[0]==='Bay of Plenty';
+       else if(/Queenstown|Dunedin|Otago/.test(t))keep=!current||current[0]==='Otago';
+       var card=h.closest?h.closest('article,section'):null;
+       if(card)card.style.display=keep?'':'none';
+       else{var el=h;while(el){el.style.display=keep?'':'none';el=el.nextElementSibling;if(el&&el.tagName==='H2')break}}
+     });
+   }
+   /* Homepage: advisers + study providers follow saved region */
+   if(home){
+     var adv=document.querySelector('[data-advregion="'+(current?current[2]:'all')+'"]');
+     if(adv&&adv.getAttribute('aria-pressed')!=='true')adv.click();
+     var prov=null;document.querySelectorAll('#cityRow [data-city]').forEach(function(b){if(current&&b.dataset.city===current[1])prov=b;if(!current&&b.dataset.city==='All cities')prov=b});
+     if(prov&&prov.getAttribute('aria-pressed')!=='true')prov.click();
+     var see=document.getElementById('seeAllRegions');
+     if(see)see.textContent=current?('🇳🇿 '+current[0]+' — change region'):'🇳🇿 See all regions';
+   }
+ }
+ function choose(r){
+   current=r;set('hnzRegion',r?r[0]:'');set('hnzCity',r?r[1]:'');
+   if(panel)panel.hidden=true;
+   apply();
+ }
+ if(sector){
+   var main=document.querySelector('main');if(!main)return;
+   bar=document.createElement('div');bar.className='hnz-region-bar';bar.id='hnzRegionBar';
+   bar.innerHTML='<strong id="hnzRegionTitle"></strong><span class="hnz-region-note">Jobs, rooms, colleges, business, places and events follow your region. Saved on this phone.</span>'+
+   '<div class="hnz-region-actions"><button type="button" id="hnzRegionChange" aria-expanded="false">🇳🇿 Choose region</button><button type="button" class="alt" id="hnzRegionAll">All regions</button></div>'+
+   '<div class="hnz-region-panel" id="hnzRegionPanel" hidden><div class="hnz-region-grid">'+
+   '<button type="button" class="all" data-region="" aria-pressed="false">🇳🇿 All regions — whole New Zealand</button>'+
+   REGIONS.map(function(r){return '<button type="button" data-region="'+r[0]+'" aria-pressed="false">'+r[0]+'<small>'+r[1]+'</small></button>'}).join('')+
+   '</div></div>';
+   var lead=main.querySelector('p.lead'),h1=main.querySelector('h1');
+   if(lead&&lead.parentNode===main)main.insertBefore(bar,lead.nextSibling);
+   else if(h1&&h1.parentNode===main)main.insertBefore(bar,h1.nextSibling);
+   else main.insertBefore(bar,main.firstChild);
+   title=bar.querySelector('#hnzRegionTitle');panel=bar.querySelector('#hnzRegionPanel');
+   bar.querySelector('#hnzRegionChange').addEventListener('click',function(){panel.hidden=!panel.hidden;this.setAttribute('aria-expanded',panel.hidden?'false':'true');this.textContent=panel.hidden?'🇳🇿 Choose region':'✕ Close regions'});
+   bar.querySelector('#hnzRegionAll').addEventListener('click',function(){choose(null)});
+   panel.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button[data-region]'):null;if(!b)return;choose(b.dataset.region?find(b.dataset.region):null);
+     var ch=bar.querySelector('#hnzRegionChange');ch.textContent='🇳🇿 Choose region';ch.setAttribute('aria-expanded','false');});
+ }
+ /* Direct clicks on existing filters also save region */
+ document.addEventListener('click',function(e){
+   var sc=e.target.closest?e.target.closest('.region-chip[data-region]'):null;
+   if(sc){current=sc.dataset.region==='All regions'||sc.dataset.region==='Online'?null:find(sc.dataset.region);set('hnzRegion',current?current[0]:'');set('hnzCity',current?current[1]:'');paint();filterPosts();return}
+   var bc2=e.target.closest?e.target.closest('.biz-chip[data-city]'):null;
+   if(bc2){current=bc2.dataset.city==='All'?null:find(CITY_REGION[bc2.dataset.city]||'');set('hnzRegion',current?current[0]:'');set('hnzCity',current?current[1]:'');paint();filterPosts();return}
+   var hb=e.target.closest?e.target.closest('.cityBtn'):null;
+   if(hb&&home){current=hb.dataset.region?find(hb.dataset.region):find(CITY_REGION[hb.dataset.city]||'');setTimeout(apply,0)}
+ });
+ var postsEl=document.getElementById('posts');
+ if(postsEl&&window.MutationObserver){var busy=false;new MutationObserver(function(){if(busy)return;busy=true;setTimeout(function(){busy=false;filterPosts()},0)}).observe(postsEl,{childList:true})}
+ apply();
+ }catch(e){}
+});
+})();

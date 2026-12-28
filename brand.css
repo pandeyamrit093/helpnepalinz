@@ -173,3 +173,22 @@ body.hnz-lang-ne span.lang-ne,body.hnz-lang-ne a.lang-ne{display:inline!importan
 .study-photo img{width:100%;height:200px;object-fit:cover;border-radius:14px;display:block}
 .study-photo figcaption{font-size:12.5px;color:#43566c;margin-top:4px;line-height:1.4}
 .region-chip[aria-pressed="true"]{background:#c8102e!important}
+
+/* Saved region across sectors v2026.12.29-allregions */
+.hnz-region-bar{margin:16px 0;padding:14px;border:2px solid #0b6e4f;border-radius:16px;background:#eefaf3;color:#12263f}
+.hnz-region-bar strong{font-size:19px}
+.hnz-region-bar .hnz-region-note{display:block;margin:4px 0 10px;color:#44586c;font-size:15px}
+.hnz-region-actions{display:flex;flex-wrap:wrap;gap:8px}
+.hnz-region-actions button{min-height:52px;padding:10px 16px;border-radius:999px;border:1.5px solid #0b6e4f;background:#0b6e4f;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.hnz-region-actions button.alt{background:#fff;color:#0b6e4f}
+.hnz-region-panel{margin-top:12px}
+.hnz-region-panel[hidden]{display:none}
+.hnz-region-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hnz-region-grid button{min-height:56px;padding:10px 8px;border-radius:14px;border:1.5px solid #b9c9da;background:#fff;color:#12263f;font:inherit;font-size:16px;font-weight:800;cursor:pointer;line-height:1.25}
+.hnz-region-grid button small{display:block;font-size:13px;font-weight:600;color:#52657a}
+.hnz-region-grid button[aria-pressed="true"]{background:#c8102e;color:#fff;border-color:#c8102e}
+.hnz-region-grid button[aria-pressed="true"] small{color:#ffe3e8}
+.hnz-region-grid button.all{grid-column:1/-1;background:#0d2c5f;color:#fff;border-color:#0d2c5f}
+.hnz-region-empty{padding:14px;border:1.5px dashed #b9c9da;border-radius:14px;background:#fff;font-weight:700}
+@media(min-width:700px){.hnz-region-grid{grid-template-columns:repeat(4,1fr)}}
+@media print{.hnz-region-bar{display:none!important}}
