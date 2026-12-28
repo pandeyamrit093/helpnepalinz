@@ -162,3 +162,34 @@ ready(function(){
  }catch(e){}
 });
 })();
+
+/* Floating EN/Nepali circles v2026.12.28-floatinglang */
+(function(){
+if(location.pathname.indexOf('admin')>-1)return;
+function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn)}
+ready(function(){
+ try{
+  var lang='en';try{lang=localStorage.getItem('hnzLang')||'en'}catch(e){}
+  if(lang!=='ne')lang='en';
+  var wrap=document.createElement('div');wrap.id='hnzLangCircles';wrap.setAttribute('role','group');wrap.setAttribute('aria-label','Language / भाषा');
+  wrap.innerHTML='<button type="button" class="en" data-lang="en" aria-label="Read in English">EN</button><button type="button" class="ne" data-lang="ne" aria-label="नेपालीमा पढ्नुहोस्">नेपाली</button>';
+  document.body.appendChild(wrap);
+  function apply(){
+    document.body.classList.toggle('lang-ne',lang==='ne');
+    document.documentElement.lang=lang==='ne'?'ne':'en';
+    wrap.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false')});
+    document.querySelectorAll('[data-en][data-ne]').forEach(function(e){e.textContent=lang==='ne'?e.dataset.ne:e.dataset.en});
+  }
+  wrap.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button[data-lang]'):null;if(!b)return;
+    var want=b.dataset.lang;if(want===lang){apply();return}
+    lang=want;try{localStorage.setItem('hnzLang',lang)}catch(err){}
+    /* Homepage has its own translation dictionary behind .hnzLangBtn */
+    var hero=document.querySelector('header .hnzLangBtn, .hero .hnzLangBtn');
+    if(hero)hero.click();
+    apply();
+  });
+  apply();
+ }catch(e){}
+});
+})();

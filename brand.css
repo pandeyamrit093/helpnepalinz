@@ -129,3 +129,22 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
  h1{font-size:2.2rem}
  .card{padding:22px}
 }
+
+/* Floating language circles v2026.12.28-floatinglang */
+#hnzLangFloat{display:none!important}
+#hnzLangCircles{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:95;display:flex;flex-direction:column;gap:10px}
+body.hnz-drawer-open #hnzLangCircles{display:none!important}
+#hnzLangCircles button{width:60px;height:60px;border-radius:50%;border:3px solid #fff;background:#0d2c5f;color:#fff;font:inherit;font-weight:800;font-size:16px;line-height:1.05;cursor:pointer;box-shadow:0 6px 20px rgba(8,20,40,.4);padding:2px}
+#hnzLangCircles button.ne{font-size:13px;background:#fff;color:#0d2c5f;border-color:#0d2c5f}
+#hnzLangCircles button[aria-pressed="true"]{background:#c8102e;color:#fff;border-color:#fff;transform:scale(1.08)}
+#hnzLangCircles button:active{transform:scale(.96)}
+@media(min-width:1024px){#hnzLangCircles{right:22px;bottom:22px}}
+.lang-ne{display:none!important}
+body.lang-ne .lang-ne{display:block!important}
+body.lang-ne .lang-en{display:none!important}
+body.lang-ne span.lang-ne,body.lang-ne a.lang-ne{display:inline!important}
+.short-answer{background:#fff7e6;border:2px solid #f2b705;border-radius:18px;padding:18px;margin:16px 0}
+.short-answer h2{margin-top:0}
+.faq-card details{background:#fff;border:1px solid #d8e0ea;border-radius:14px;padding:6px 16px;margin:10px 0}
+.faq-card summary{font-weight:800;font-size:18px;padding:12px 0}
+@media print{#hnzLangCircles{display:none!important}}
