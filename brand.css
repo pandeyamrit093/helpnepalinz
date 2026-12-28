@@ -169,3 +169,7 @@ body.hnz-lang-ne span.lang-ne,body.hnz-lang-ne a.lang-ne{display:inline!importan
 .hamilton-note{padding-bottom:34px}
 #studyCount{font-weight:800;font-size:18px;padding-right:84px}
 @media(max-width:700px){.hamilton-note{padding-right:92px}}
+.study-photo{margin:10px 0}
+.study-photo img{width:100%;height:200px;object-fit:cover;border-radius:14px;display:block}
+.study-photo figcaption{font-size:12.5px;color:#43566c;margin-top:4px;line-height:1.4}
+.region-chip[aria-pressed="true"]{background:#c8102e!important}
