@@ -1,4 +1,4 @@
-const C='helpnepalinz-subscribe-20261229';
+const C='helpnepalinz-fts-20261230';
 const META='helpnepalinz-notify-meta';
 const CORE=['/','/jobs.html','/rooms.html','/business.html','/guides.html','/stories.html','/work-visa.html','/student-visa.html','/partner-dependent.html','/about.html','/contact.html','/brand.css','/brand.js','/logo.png','/icon-192.png','/icon-512.png','/site.webmanifest','/news.json','/update.json'];
 
