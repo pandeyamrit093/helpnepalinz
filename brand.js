@@ -354,7 +354,7 @@ ready(function(){try{
   if(!img.getAttribute('decoding'))img.setAttribute('decoding','async');
   if(idx>2&&!img.getAttribute('loading'))img.setAttribute('loading','lazy');
  });
- var ver=document.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.30-good';
+ var ver=document.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.30-menuservices';
 }catch(e){}});
 })();
 
