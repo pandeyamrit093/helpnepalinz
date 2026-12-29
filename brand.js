@@ -153,7 +153,7 @@ ready(function(){
     var a=document.createElement('a');a.id='hnzWhatsAppShare';
     a.href='https://wa.me/?text='+encodeURIComponent(document.title+'\n'+location.origin+location.pathname);
     a.target='_blank';a.rel='noopener';
-    a.textContent='💬 Share on WhatsApp — help a Nepali friend';
+    a.textContent=(localStorage.getItem('hnzLang')==='ne')?'💬 WhatsApp मा share गर्नुहोस् — नेपाली साथीलाई मद्दत':'💬 Share on WhatsApp — help a Nepali friend';a.setAttribute('aria-label',a.textContent);
     a.style.cssText='display:block;max-width:980px;margin:16px auto;background:#25D366;color:#063b1e;text-align:center;font-weight:800;font-size:20px;padding:17px 14px;border-radius:16px;text-decoration:none;min-height:56px;box-sizing:border-box;width:calc(100% - 28px)';
     var main=document.querySelector('main');
     if(main&&main.firstElementChild)main.insertBefore(a,main.children[Math.min(2,main.children.length)]);
@@ -354,7 +354,7 @@ ready(function(){try{
   if(!img.getAttribute('decoding'))img.setAttribute('decoding','async');
   if(idx>2&&!img.getAttribute('loading'))img.setAttribute('loading','lazy');
  });
- var ver=document.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.30-newsalerts';
+ var ver=document.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.30-good';
 }catch(e){}});
 })();
 
