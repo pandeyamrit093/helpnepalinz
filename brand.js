@@ -149,7 +149,7 @@ ready(function(){
      (Main: Home/Rooms/Jobs/Business/Guides/Feedback first; CV/English/Stories lower).
      Do not inject links at the top of the drawer. */
   var ver=document.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.27-menuorder';
-  if(!document.getElementById('hnzWhatsAppShare')&&location.pathname.indexOf('admin')===-1){
+  if(!document.getElementById('hnzWhatsAppShare')&&!document.querySelector('a[href*="wa.me"],a[href*="api.whatsapp.com"]')&&location.pathname.indexOf('admin')===-1){
     var a=document.createElement('a');a.id='hnzWhatsAppShare';
     a.href='https://wa.me/?text='+encodeURIComponent(document.title+'\n'+location.origin+location.pathname);
     a.target='_blank';a.rel='noopener';
@@ -321,4 +321,39 @@ ready(function(){
  apply();
  }catch(e){}
 });
+})();
+
+/* pro3 2026.12.29: trust bar, dedupe share, a11y + speed polish */
+(function(){
+function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn)}
+ready(function(){try{
+ var isAdmin=location.pathname.indexOf('admin')>-1;
+ /* duplicate WhatsApp share: keep first only */
+ var shares=document.querySelectorAll('#hnzWhatsAppShare');
+ for(var i=1;i<shares.length;i++)shares[i].remove();
+ /* trust bar above footer (honest, no fake stats) */
+ if(!isAdmin&&!document.querySelector('.hnz-trust')){
+  var f=document.querySelector('footer');
+  if(f){var d=document.createElement('div');d.className='hnz-trust';
+   d.innerHTML='✅ Free help for Nepali people in NZ · General information only — check official links before you decide · <a href="/contact.html#feedback">Send feedback</a> · <a href="mailto:info@helpnepalinz.com">info@helpnepalinz.com</a>';
+   f.parentNode.insertBefore(d,f);}
+ }
+ /* current page in drawer/footer */
+ document.querySelectorAll('.hnz-drawer a[href],footer a[href]').forEach(function(a){
+  try{var p=new URL(a.href,location.origin).pathname;
+   if(p===location.pathname||(p==='/'&&location.pathname==='/index.html'))a.setAttribute('aria-current','page');}catch(e){}
+ });
+ /* external links safe */
+ document.querySelectorAll('a[target="_blank"]').forEach(function(a){
+  var r=(a.getAttribute('rel')||'').split(/\s+/);
+  if(r.indexOf('noopener')<0)r.push('noopener');
+  a.setAttribute('rel',r.join(' ').trim());
+ });
+ /* images: async decode + lazy below the fold (keep first hero eager) */
+ document.querySelectorAll('img').forEach(function(img,idx){
+  if(!img.getAttribute('decoding'))img.setAttribute('decoding','async');
+  if(idx>2&&!img.getAttribute('loading'))img.setAttribute('loading','lazy');
+ });
+ var ver=document.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.29-pro3';
+}catch(e){}});
 })();
