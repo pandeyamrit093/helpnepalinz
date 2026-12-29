@@ -428,7 +428,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 <a href="/privacy.html">🔒 Privacy</a>
 <a href="/terms.html">📄 Terms</a>
 <button class="hnz-drawer-install js-install" type="button">📲 Install app<small>Put Help Nepali NZ on your home screen — free</small></button>
-<p class="hnz-drawer-ver">v2026.12.28-moneyready</p>
+<p class="hnz-drawer-ver">v2026.12.29-checklistfix</p>
 </div>
 </nav>
 
@@ -577,7 +577,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
       <div class="hero-controls" role="group" aria-label="New Zealand photo controls"></div>
     </div>
   </div>
-  <div class="hero-copy"><div class="wrap"><div class="inner"><div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button id="hnzShowFloat" type="button" hidden>🌐 Show floating button</button><button class="hnzLangBtn" type="button" aria-pressed="false">नेपालीमा हेर्नुहोस्</button></div>
+  <div class="hero-copy"><div class="wrap"><div class="inner"><div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="hnzLangBtn" type="button" aria-pressed="false">नेपालीमा हेर्नुहोस्</button></div>
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px"><img src="logo.svg" alt="Help Nepali NZ logo" width="72" height="72" style="width:72px;height:72px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.3)" decoding="async" loading="lazy"><div><div style="font-weight:800;font-size:1.25rem;line-height:1.2">Help Nepali NZ</div><div style="color:#ffd9de;font-size:.95rem">helpnepalinz.com</div></div></div>
     <h1>Nepali in NZ Help</h1>
     <p class="nepali-sub nepali">नमस्ते! न्युजिल्यान्डमा नेपालीका लागि सजिलो सहयोग</p>
@@ -606,7 +606,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 #easy8 .e-card{background:#fff;border:1px solid #d8e0ea;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 18px rgba(18,38,63,.08)}
 #easy8 h2{color:#12263f;font-size:22px;margin:0 0 8px}#easy8 h3{color:#12263f;margin:0 0 8px}
 #easy8 p,#easy8 li,#easy8 label{color:#2b3d52}
-#easy8 input,#easy8 select{width:100%;box-sizing:border-box;padding:13px;border:1.5px solid #9fb3c8;border-radius:12px;background:#fff;color:#17202b;font-size:16px;margin:5px 0}
+#easy8 input:not([type="checkbox"]),#easy8 select{width:100%;box-sizing:border-box;padding:13px;border:1.5px solid #9fb3c8;border-radius:12px;background:#fff;color:#17202b;font-size:16px;margin:5px 0}
 #easy8 input::placeholder{color:#52657a;opacity:1}
 .e-row{display:flex;flex-wrap:wrap;gap:8px}.e-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 15px;border-radius:999px;border:0;background:#0d2c5f;color:#fff!important;font-weight:800;text-decoration:none;cursor:pointer;font-size:15px}
 .e-btn.alt{background:#eef3f8;color:#12263f!important;border:1.5px solid #b9c9da}.e-btn.red{background:#c62828}.e-btn.green{background:#0b6e4f}
@@ -614,7 +614,10 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .e-result{background:#eef7f1;border:1px solid #bfe3cf;border-radius:12px;padding:12px;color:#12263f;font-weight:700;min-height:24px}
 #easyAnswer{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:12px;color:#3d2f00;display:none}
 #easy8 details summary{cursor:pointer;font-weight:800;color:#12263f;min-height:44px;display:flex;align-items:center}
-.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #e6edf4}.check input{width:24px;height:24px;accent-color:#0b6e4f;flex:none}
+#checkList .check{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid #e6edf4;cursor:pointer;min-height:48px;box-sizing:border-box}
+#checkList .check input[type="checkbox"]{width:26px;height:26px;min-width:26px;min-height:26px;flex:0 0 26px;padding:0;margin:2px 0 0;accent-color:#0b6e4f;cursor:pointer}
+#checkList .check span{flex:1 1 auto;min-width:0;font-size:17px;line-height:1.45;color:#2b3d52;overflow-wrap:break-word}
+#checkCount{font-weight:800;color:#12263f;margin:10px 2px 2px}/* checklistfix 2026.12.29 */
 #photoPreview{max-width:100%;border-radius:12px;display:none;margin-top:8px}
 @media(max-width:480px){#easy8{padding:0 10px}#easy8 .e-card{padding:14px}.e-btn{flex:1 1 auto}}
 </style>
@@ -1266,13 +1269,13 @@ footer.gfooter{background:#303134;color:#e8eaed;padding:36px 16px calc(104px + e
 <p class="gfoot-loc"><span class="gfoot-dot" aria-hidden="true"></span><strong>Hamilton, New Zealand</strong> <span class="gfoot-muted">— free help for Nepali people</span></p>
 <nav class="gfoot-nav" aria-label="Footer"><a href="/guides.html">Help</a><a href="/contact.html#feedback">Send feedback</a><a href="mailto:info@helpnepalinz.com">✉️ info@helpnepalinz.com</a></nav>
 <nav class="gfoot-nav" aria-label="About this site"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
-<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats — Help Nepali NZ</a> · v2026.12.28-moneyready</p>
+<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats — Help Nepali NZ</a> · v2026.12.29-checklistfix</p>
 </div></footer><!-- HELP-NZ-IMPROVEMENTS-2026-12-25 -->
 <style>
 #hnz{max-width:1100px;margin:24px auto;padding:16px;font-family:system-ui,sans-serif}
 #hnz .card{background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 #hnz h2{font-size:1.6rem;margin:.2em 0}#hnz h3{margin:.4em 0}
-#hnz input,#hnz select,#hnz textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #bbb;border-radius:10px;font-size:16px;box-sizing:border-box}
+#hnz input:not([type="checkbox"]),#hnz select,#hnz textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #bbb;border-radius:10px;font-size:16px;box-sizing:border-box}
 #hnz button,.hnz-btn{display:inline-block;background:#0b6e4f;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-size:16px;margin:6px 6px 6px 0;text-decoration:none;cursor:pointer}
 #hnz .wa{background:#25D366;color:#063}#hnz .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 #hnz .post{border:1px solid #e3e3e3;border-radius:12px;padding:12px;margin:8px 0}
@@ -1304,7 +1307,14 @@ body.hnz-drawer-open #hnzLangFloat{display:none!important}/* v2026.12.28-moneyre
 #hnzLangFloat .hnzLangBtn{padding:9px 14px;font-size:15px;min-height:44px;white-space:nowrap}
 #hnzLangClose{width:44px;min-height:44px;border-radius:999px;border:2px solid rgba(255,255,255,.9);background:#12263f;color:#fff;font-size:20px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);padding:0}
 #hnzShowFloat{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:700;min-height:44px;cursor:pointer}
-#hnzShowFloat[hidden]{display:none}
+#hnzShowFloat{display:none!important}
+#hnzLangFloat{display:none!important}
+#hnzLangCircles{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:95;display:flex;flex-direction:column;gap:10px}
+body.hnz-drawer-open #hnzLangCircles{display:none!important}
+#hnzLangCircles button{width:60px;height:60px;min-height:60px;border-radius:50%;border:3px solid #fff;background:#0d2c5f;color:#fff;font:inherit;font-weight:800;font-size:16px;line-height:1.05;cursor:pointer;box-shadow:0 6px 20px rgba(8,20,40,.4);padding:2px}
+#hnzLangCircles button.ne{font-size:13px;background:#fff;color:#0d2c5f;border-color:#0d2c5f}
+#hnzLangCircles button[aria-pressed="true"]{background:#c8102e;color:#fff;border-color:#fff;transform:scale(1.08)}
+@media print{#hnzLangCircles{display:none!important}}
 </style>
 <script id="visaPickerJs">
 (function(){
@@ -2017,7 +2027,6 @@ if(location.hash)openFor(location.hash);
 })();
 </script>
 
-<div id="hnzLangFloat" role="group" aria-label="Language"><button class="hnzLangBtn" type="button" aria-pressed="false">नेपालीमा हेर्नुहोस्</button><button id="hnzLangClose" type="button" aria-label="Hide language button" title="Hide">×</button></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -2131,12 +2140,7 @@ function applyLang(){
   document.body.classList.remove('lang-ne');document.body.classList.toggle('hnz-lang-ne',lang==='ne');
 }
 document.querySelectorAll('.hnzLangBtn').forEach(function(b){b.addEventListener('click',function(){lang=lang==='en'?'ne':'en';try{localStorage.setItem('hnzLang',lang);}catch(e){}applyLang();});});
-var floatEl=document.getElementById('hnzLangFloat'),showFloatBtn=document.getElementById('hnzShowFloat');
-function setFloatHidden(h){if(floatEl)floatEl.hidden=h;if(showFloatBtn)showFloatBtn.hidden=!h;try{localStorage.setItem('hnzLangFloatHidden',h?'1':'0');}catch(e){}}
-var floatHidden=false;try{floatHidden=localStorage.getItem('hnzLangFloatHidden')==='1';}catch(e){}
-if(floatEl)floatEl.hidden=floatHidden;if(showFloatBtn)showFloatBtn.hidden=!floatHidden;
-var closeFloatBtn=document.getElementById('hnzLangClose');if(closeFloatBtn)closeFloatBtn.addEventListener('click',function(){setFloatHidden(true);});
-if(showFloatBtn)showFloatBtn.addEventListener('click',function(){setFloatHidden(false);});
+/* old floating pill removed 2026.12.29 checklistfix: EN/Nepali circles only */
 var gridEl=document.getElementById('grid');
 if(gridEl&&window.MutationObserver){new MutationObserver(function(){applyLang();}).observe(gridEl,{childList:true});}
 applyLang();
@@ -2164,7 +2168,7 @@ function saveLocal(p){var a=JSON.parse(localStorage.getItem('hnzLocalPosts')||'[
 </script>
 <!-- /HELP-NZ-IMPROVEMENTS -->
 <script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="/brand.js?v=20261229allregions" defer></script><script>
+<script src="/brand.js?v=20261229checklistfix" defer></script><script>
 (function(){
 function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
 function publish(post,noteId,btn){
