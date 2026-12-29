@@ -1,5 +1,5 @@
 MERGE into existing Realtime Database rules for project pdfhunterr-sathi — do NOT replace whole rules (Friend Finder must stay).
-Replace the existing "helpnz" node with this expanded one (posts/reports unchanged in behaviour, plus contact (incl. private star feedback + fallback subscribe records)/stories/admin/subscribers (private count, admin-only read; public count only via admin-published publicStats when settings/showSubscriberCount=true)):
+Replace the existing "helpnz" node with this expanded one (posts/reports unchanged in behaviour, plus contact (incl. private star feedback + fallback subscribe records)/stories/admin/subscribers/pushTokens (private count, admin-only read; public count only via admin-published publicStats when settings/showSubscriberCount=true)):
 
 "helpnz": {
   "admins": { ".read": false, ".write": false },
@@ -29,6 +29,13 @@ Replace the existing "helpnz" node with this expanded one (posts/reports unchang
     "$uid": {
       ".write": "auth != null && (auth.uid === $uid || root.child('helpnz/admins').child(auth.uid).val() === true)",
       ".validate": "!newData.exists() || (newData.hasChildren(['uid','t']) && newData.child('uid').val() === $uid && (!newData.hasChild('email') || (newData.child('email').isString() && newData.child('email').val().length <= 120)))"
+    }
+  },
+  "pushTokens": {
+    ".read": "auth != null && root.child('helpnz/admins').child(auth.uid).val() === true",
+    "$uid": {
+      ".write": "auth != null && (auth.uid === $uid || root.child('helpnz/admins').child(auth.uid).val() === true)",
+      ".validate": "!newData.exists() || (newData.hasChildren(['uid','token','t']) && newData.child('uid').val() === $uid && newData.child('token').isString() && newData.child('token').val().length <= 500)"
     }
   },
   "settings": {

@@ -354,7 +354,7 @@ ready(function(){try{
   if(!img.getAttribute('decoding'))img.setAttribute('decoding','async');
   if(idx>2&&!img.getAttribute('loading'))img.setAttribute('loading','lazy');
  });
- var ver=document.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.29-subscribe';
+ var ver=document.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.30-newsalerts';
 }catch(e){}});
 })();
 
@@ -419,7 +419,7 @@ ready(function(){try{
      note('Could not subscribe right now. Please try again soon.');if(btn)btn.disabled=false;});
    });
   },function(){note('Could not connect. Please try again soon.');if(btn)btn.disabled=false;});
-  function finish(){done=true;try{localStorage.setItem('hnzSubscribed','1')}catch(e){}paint();}
+  function finish(){done=true;try{localStorage.setItem('hnzSubscribed','1')}catch(e){}paint();if(window.HNZEnableNewsAlerts)window.HNZEnableNewsAlerts(true);}
  }
  function unsubscribe(){
   note('Unsubscribing…');
@@ -434,4 +434,117 @@ ready(function(){try{
  else if(foot&&foot.parentNode)foot.parentNode.insertBefore(card,foot);
  else document.body.appendChild(card);
 }catch(e){}});
+})();
+
+/* news alerts 2026.12.30: installed-app news notification.
+   Real behaviour now: on open/return/15-min check of /news.json, new
+   headline since last seen => red banner + app badge + system
+   notification (if permission granted). Periodic Background Sync
+   where Chrome allows it. FCM: token registration below activates
+   only when HNZ_FCM_VAPID_PUBLIC_KEY is filled from Firebase Console
+   (Project settings > Cloud Messaging > Web Push certificates);
+   sending to closed apps still needs a server sender (Cloud
+   Function / FCM HTTP v1 with a service-account secret) - a static
+   GitHub Pages site cannot send push by itself. No fake push. */
+(function(){
+var HNZ_FCM_VAPID_PUBLIC_KEY=''; /* <-- paste PUBLIC VAPID key here */
+var DB='https://pdfhunterr-sathi-default-rtdb.asia-southeast1.firebasedatabase.app';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function lang(){return ls('hnzLang')==='ne'?'ne':'en'}
+function standalone(){return window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true||ls('hnzInstalled')==='1'}
+function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function badge(n){try{if(n&&navigator.setAppBadge)navigator.setAppBadge(n);else if(!n&&navigator.clearAppBadge)navigator.clearAppBadge()}catch(e){}}
+function style(){if(document.getElementById('hnzNewsAlertStyle'))return;var st=document.createElement('style');st.id='hnzNewsAlertStyle';
+st.textContent='#hnzNewsBanner{position:fixed;left:10px;right:10px;top:calc(64px + env(safe-area-inset-top));z-index:9998;background:#c8102e;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:17px;line-height:1.4}#hnzNewsBanner b{display:block;font-size:18px;margin-bottom:4px}#hnzNewsBanner .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}#hnzNewsBanner button,#hnzNewsBanner a{min-height:48px;padding:10px 18px;border-radius:999px;border:0;background:#fff;color:#c8102e;font-weight:900;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}#hnzNewsBanner .ghost{background:transparent;color:#fff;border:2px solid #fff}@media print{#hnzNewsBanner{display:none!important}}';
+document.head.appendChild(st)}
+function banner(html){style();var old=document.getElementById('hnzNewsBanner');if(old)old.remove();
+var d=document.createElement('div');d.id='hnzNewsBanner';d.setAttribute('role','alert');d.innerHTML=html;document.body.appendChild(d);return d}
+function sigOf(news,item){return (news.updated||'')+'|'+(item.date||'')+'|'+(item.title||'')}
+function markSeen(sig){ls('hnzLastSeenNewsSig',sig);badge(0);var b=document.getElementById('hnzNewsBanner');if(b)b.remove()}
+var lastItem=null,lastSig='';
+function showNew(news,item,sig){
+ lastItem=item;lastSig=sig;badge(1);
+ if(ls('hnzDismissedNewsSig')===sig)return;
+ var ne=lang()==='ne';
+ var title=ne?(item.title_ne||item.title):item.title;
+ var d=banner('<b>🔔 '+(ne?'नयाँ समाचार — Help Nepali NZ':'New news — Help Nepali NZ')+'</b>'+esc(title)+
+  '<div class="row"><button type="button" id="hnzNewsRead">'+(ne?'समाचार पढ्नुहोस्':'Read news')+'</button>'+
+  '<button type="button" class="ghost" id="hnzNewsDismiss">'+(ne?'पछि':'Later')+'</button></div>');
+ d.querySelector('#hnzNewsRead').addEventListener('click',function(){markSeen(sig);location.href=item.link_url||'/#immigration-news'});
+ d.querySelector('#hnzNewsDismiss').addEventListener('click',function(){ls('hnzDismissedNewsSig',sig);d.remove()});
+ if('Notification' in window&&Notification.permission==='granted'&&ls('hnzNotifyOptIn')==='1'&&ls('hnzNotifiedNewsSig')!==sig){
+  ls('hnzNotifiedNewsSig',sig);
+  var opts={body:title,icon:'/icon-192.png',badge:'/icon-192.png',tag:'hnz-news',data:{url:item.link_url||'/#immigration-news'}};
+  if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(ne?'🔔 नयाँ समाचार — Help Nepali NZ':'🔔 New news — Help Nepali NZ',opts)}).catch(function(){});
+ }
+}
+function checkNews(){
+ if(location.pathname.indexOf('admin')>-1)return;
+ fetch('/news.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(news){
+  var item=(news.items&&news.items[0])||{};if(!item.title)return;
+  var sig=sigOf(news,item),seen=ls('hnzLastSeenNewsSig');
+  if(!seen){ls('hnzLastSeenNewsSig',sig);return} /* first visit = baseline, no old-news spam */
+  if(sig!==seen)showNew(news,item,sig);else badge(0);
+ }).catch(function(){});
+}
+function promptEnable(){
+ if(!('Notification' in window)||Notification.permission!=='default')return;
+ if(!(standalone()||ls('hnzSubscribed')==='1'))return;
+ var until=+(ls('hnzAlertPromptUntil')||0);if(Date.now()<until)return;
+ var ne=lang()==='ne';
+ var d=banner('<b>🔔 '+(ne?'समाचार सूचना चालु गर्नुहोस्':'Turn on news alerts')+'</b>'+
+  (ne?'नयाँ immigration समाचार आउँदा तपाईंको फोनमा सूचना आउँछ। एक पटक थिच्नुहोस् र Allow गर्नुहोस्।':'Get a notification on this phone when new immigration news is posted. Tap once, then Allow.')+
+  '<div class="row"><button type="button" id="hnzAlertYes">'+(ne?'🔔 सूचना चालु गर्नुहोस्':'🔔 Turn on alerts')+'</button>'+
+  '<button type="button" class="ghost" id="hnzAlertNo">'+(ne?'पछि':'Later')+'</button></div>');
+ d.querySelector('#hnzAlertYes').addEventListener('click',function(){d.remove();window.HNZEnableNewsAlerts(true)});
+ d.querySelector('#hnzAlertNo').addEventListener('click',function(){ls('hnzAlertPromptUntil',String(Date.now()+7*24*3600*1000));d.remove()});
+}
+function registerFcm(){
+ if(!HNZ_FCM_VAPID_PUBLIC_KEY)return; /* inactive until public VAPID key added */
+ function load(src,cb){var sc=document.createElement('script');sc.src=src;sc.onload=cb;sc.onerror=function(){};document.head.appendChild(sc)}
+ function go(){
+  try{
+   if(!firebase.apps.length)firebase.initializeApp({apiKey:window.__hnzFbKey||'',authDomain:'pdfhunterr-sathi.firebaseapp.com',databaseURL:DB,projectId:'pdfhunterr-sathi',messagingSenderId:'422427370911',appId:'1:422427370911:web:800eaed008a2f030ec09aa'});
+   var messaging=firebase.messaging();
+   navigator.serviceWorker.ready.then(function(reg){
+    messaging.getToken({vapidKey:HNZ_FCM_VAPID_PUBLIC_KEY,serviceWorkerRegistration:reg}).then(function(token){
+     if(!token)return;
+     firebase.auth().signInAnonymously().then(function(u){
+      firebase.database().ref('helpnz/pushTokens/'+u.user.uid).set({uid:u.user.uid,token:token,t:Date.now(),lang:lang(),topics:['immigration','student','work','dependent','visitor']}).catch(function(){});
+     }).catch(function(){});
+    }).catch(function(){});
+   });
+   messaging.onMessage(function(payload){checkNews()});
+  }catch(e){}
+ }
+ if(window.firebase&&firebase.messaging)go();
+ else load('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',function(){
+  load('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js',function(){
+   load('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js',function(){
+    load('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js',go)})})});
+}
+window.HNZEnableNewsAlerts=function(fromTap){
+ if(!('Notification' in window)||!('serviceWorker' in navigator)){promptEnable();return}
+ Notification.requestPermission().then(function(p){
+  if(p==='granted'){
+   ls('hnzNotifyOptIn','1');
+   if(!ls('hnzNotifyTopics'))ls('hnzNotifyTopics',JSON.stringify(['student','work','dependent','visitor','rooms','jobs','immigration']));
+   navigator.serviceWorker.ready.then(function(reg){
+    if(reg.active)reg.active.postMessage({type:'HNZ_CHECK_UPDATES',topics:JSON.parse(ls('hnzNotifyTopics')||'[]'),baseline:true,lang:lang()});
+    if('periodicSync' in reg)reg.periodicSync.register('hnz-check',{minInterval:12*60*60*1000}).catch(function(){});
+    var ne=lang()==='ne';
+    reg.showNotification(ne?'🔔 Help Nepali NZ सूचना चालु भयो':'🔔 Help Nepali NZ alerts on',
+     {body:ne?'नयाँ समाचार आउँदा सूचना आउँछ।':'You will get a notification when new news is posted.',icon:'/icon-192.png',badge:'/icon-192.png',tag:'hnz-welcome',data:{url:'/#immigration-news'}}).catch(function(){});
+   }).catch(function(){});
+   registerFcm();checkNews();
+  }else if(p==='default'){promptEnable()}
+ }).catch(function(){});
+};
+window.addEventListener('appinstalled',function(){ls('hnzInstalled','1');setTimeout(promptEnable,800)});
+document.addEventListener('DOMContentLoaded',function(){checkNews();setTimeout(promptEnable,1500)});
+window.addEventListener('load',function(){checkNews();if('Notification' in window&&Notification.permission==='granted'&&ls('hnzNotifyOptIn')==='1')registerFcm()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)checkNews()});
+setInterval(checkNews,15*60*1000);
+if(navigator.serviceWorker&&navigator.serviceWorker.addEventListener)
+ navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.type==='HNZ_NEWS_NEW')checkNews()});
 })();

@@ -1,4 +1,4 @@
-const C='helpnepalinz-fts-inz-20261230';
+const C='helpnepalinz-newsalerts-20261230';
 const META='helpnepalinz-notify-meta';
 const CORE=['/','/jobs.html','/rooms.html','/business.html','/guides.html','/stories.html','/work-visa.html','/student-visa.html','/partner-dependent.html','/about.html','/contact.html','/brand.css','/brand.js','/logo.png','/icon-192.png','/icon-512.png','/site.webmanifest','/news.json','/update.json'];
 
@@ -50,8 +50,9 @@ async function notify(title,body,url,tag){
 // Check news.json + update.json + new community room/job posts.
 // Honest limit: this runs when the site/app is opened (and periodic sync
 // where the browser allows it). There is no server push yet.
-async function checkUpdates(topics,baseline){
+async function checkUpdates(topics,baseline,lang){
   const meta=await getMeta();
+  if(lang)meta.lang=lang;
   if(Array.isArray(topics)&&topics.length)meta.topics=topics;
   meta.seen=meta.seen||{};
   const want=meta.topics||[];
@@ -64,8 +65,12 @@ async function checkUpdates(topics,baseline){
     const sig=(news.updated||'')+'|'+(item.date||'')+'|'+(item.title||'');
     if(sig&&meta.seen.news&&meta.seen.news!==sig&&!quiet){
       const cats=newsTopics(item);
-      if(cats.some(c=>want.includes(c))){
-        await notify('🛂 Immigration update — Help Nepali NZ',item.title||'New immigration news on Help Nepali NZ','/#immigration-news','hnz-news');
+      if(cats.some(c=>want.includes(c))||!want.length){
+        const ne=meta.lang==='ne';
+        await notify(ne?'🔔 नयाँ समाचार — Help Nepali NZ':'🔔 New news — Help Nepali NZ',(ne?(item.title_ne||item.title):item.title)||'New immigration news on Help Nepali NZ',item.link_url||'/#immigration-news','hnz-news');
+        try{if(self.navigator&&self.navigator.setAppBadge)await self.navigator.setAppBadge(1)}catch(e){}
+        const cs=await clients.matchAll({type:'window',includeUncontrolled:true});
+        cs.forEach(c=>c.postMessage({type:'HNZ_NEWS_NEW',title:item.title||''}));
       }
     }
     if(sig)meta.seen.news=sig;
@@ -109,16 +114,31 @@ async function checkUpdates(topics,baseline){
 
 self.addEventListener('message',e=>{
   const d=e.data||{};
-  if(d.type==='HNZ_CHECK_UPDATES')e.waitUntil(checkUpdates(d.topics,!!d.baseline));
+  if(d.type==='HNZ_CHECK_UPDATES')e.waitUntil(checkUpdates(d.topics,!!d.baseline,d.lang));
 });
 self.addEventListener('periodicsync',e=>{
   if(e.tag==='hnz-check')e.waitUntil(checkUpdates(null,false));
 });
 self.addEventListener('notificationclick',e=>{
-  e.notification.close();
+  e.notification.close();try{if(self.navigator&&self.navigator.clearAppBadge)self.navigator.clearAppBadge()}catch(err){}
   const url=(e.notification.data&&e.notification.data.url)||'/';
   e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
     for(const c of cs){if('focus' in c){c.navigate(url);return c.focus()}}
     return clients.openWindow(url);
   }));
+});
+
+self.addEventListener('sync',e=>{if(e.tag==='hnz-check')e.waitUntil(checkUpdates(null,false))});
+/* Web Push / FCM background message: works once a server sender
+   (Cloud Function with service-account secret) sends to stored
+   tokens. Payload JSON: {title,body,url} or FCM {notification:{...},data:{url}} */
+self.addEventListener('push',e=>{
+  let d={};try{d=e.data?e.data.json():{}}catch(err){d={body:e.data?e.data.text():''}}
+  const n=d.notification||d;
+  const title=n.title||'🔔 New news — Help Nepali NZ';
+  const url=(d.data&&d.data.url)||n.url||'/#immigration-news';
+  e.waitUntil((async()=>{
+    try{if(self.navigator&&self.navigator.setAppBadge)await self.navigator.setAppBadge(1)}catch(err){}
+    await self.registration.showNotification(title,{body:n.body||'',icon:'/icon-192.png',badge:'/icon-192.png',tag:'hnz-news',data:{url:url}});
+  })());
 });
