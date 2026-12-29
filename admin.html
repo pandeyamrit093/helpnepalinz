@@ -3,7 +3,7 @@
 <title>Admin — Help Nepali NZ</title><meta name="description" content="Moderation admin for Help Nepali NZ community posts, reports, contact messages and stories."><link rel="canonical" href="https://helpnepalinz.com/admin.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Help Nepali NZ"><meta property="og:title" content="Admin — Help Nepali NZ"><meta property="og:description" content="Moderation admin for Help Nepali NZ community posts, reports, contact messages and stories."><meta property="og:url" content="https://helpnepalinz.com/admin.html"><meta property="og:image" content="https://helpnepalinz.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Admin — Help Nepali NZ"><meta name="twitter:description" content="Moderation admin for Help Nepali NZ community posts, reports, contact messages and stories."><meta name="twitter:image" content="https://helpnepalinz.com/og-image.jpg">
-<link rel="stylesheet" href="/brand.css?v=20261229pro3"><meta name="robots" content="noindex,nofollow"><meta property="og:locale" content="en_NZ"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://gc.zgo.at" crossorigin></head><body><a class="skip-link" href="#main">Skip to main content</a><header class="hnz-topbar"><button id="hnzDots" type="button" aria-label="Open menu — all main sections" aria-expanded="false" aria-controls="hnzDrawer"><span class="hnz-dots" aria-hidden="true">⋮</span><span class="hnz-dots-label">Menu</span></button><a class="hnz-top-title" href="/">Help Nepali NZ</a><button class="hnz-top-install js-install" type="button">📲 Install</button></header>
+<link rel="stylesheet" href="/brand.css?v=20261229subscribe"><meta name="robots" content="noindex,nofollow"><meta property="og:locale" content="en_NZ"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://gc.zgo.at" crossorigin></head><body><a class="skip-link" href="#main">Skip to main content</a><header class="hnz-topbar"><button id="hnzDots" type="button" aria-label="Open menu — all main sections" aria-expanded="false" aria-controls="hnzDrawer"><span class="hnz-dots" aria-hidden="true">⋮</span><span class="hnz-dots-label">Menu</span></button><a class="hnz-top-title" href="/">Help Nepali NZ</a><button class="hnz-top-install js-install" type="button">📲 Install</button></header>
 <div class="hnz-scrim" id="hnzScrim" hidden></div>
 <nav class="hnz-drawer" id="hnzDrawer" aria-label="Main sections" aria-hidden="true">
 <div class="hnz-drawer-head"><img src="/logo.png?v=20261226" alt="" width="44" height="44" decoding="async"><div><strong>Help Nepali NZ</strong><small>Tap a section to go there</small></div><button id="hnzDrawerClose" type="button" aria-label="Close menu">×</button></div>
@@ -43,12 +43,12 @@
 <a href="/privacy.html">🔒 Privacy</a>
 <a href="/terms.html">📄 Terms</a>
 <button class="hnz-drawer-install js-install" type="button">📲 Install app<small>Put Help Nepali NZ on your home screen — free</small></button>
-<p class="hnz-drawer-ver">v2026.12.29-pro3</p>
+<p class="hnz-drawer-ver">v2026.12.29-subscribe</p>
 </div>
 </nav><main class="wrap" id="main" tabindex="-1">
 <h1>🛡️ Admin — moderation</h1><p class="lead">Sign in with the site owner account. Only accounts marked as admin in the database can approve or delete. No password is stored on this page.</p>
 <section class="card" id="loginCard"><form id="loginForm"><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="btn" type="submit">Sign in</button> <button class="btn alt" type="button" id="googleBtn">Sign in with Google</button><p id="loginMsg" role="status"></p></form></section>
-<section class="card" id="adminPanel" hidden><p id="who"></p><button class="btn alt" id="logoutBtn">Sign out</button><h2>Reports</h2><div id="reports">Loading…</div><h2>Community posts</h2><div id="aposts">Loading…</div><h2>Stories waiting</h2><div id="astories">Loading…</div><h2>⭐ Feedback &amp; contact messages</h2><p id="fbSummary">Loading feedback…</p><div id="acontact">Loading…</div></section><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script>firebase.initializeApp({apiKey:"AIzaSyCu8sH0vBu61EcBWweHHKAd7T1lZND-wsI",authDomain:"pdfhunterr-sathi.firebaseapp.com",databaseURL:"https://pdfhunterr-sathi-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"pdfhunterr-sathi",appId:"1:422427370911:web:800eaed008a2f030ec09aa"});function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+<section class="card" id="adminPanel" hidden><p id="who"></p><button class="btn alt" id="logoutBtn">Sign out</button><h2>🔔 Subscribers (private count)</h2><p id="subCount" style="font-size:1.3rem;font-weight:900">Loading subscribers…</p><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="subShowPublic"> Show subscriber count publicly on the website</label><p class="meta" id="subToggleNote">Count is private — only you (admin) can see it. Turn this on later when you want visitors to see how many people subscribed.</p><div id="asubs">Loading…</div><h2>Reports</h2><div id="reports">Loading…</div><h2>Community posts</h2><div id="aposts">Loading…</div><h2>Stories waiting</h2><div id="astories">Loading…</div><h2>⭐ Feedback &amp; contact messages</h2><p id="fbSummary">Loading feedback…</p><div id="acontact">Loading…</div></section><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script>firebase.initializeApp({apiKey:"AIzaSyCu8sH0vBu61EcBWweHHKAd7T1lZND-wsI",authDomain:"pdfhunterr-sathi.firebaseapp.com",databaseURL:"https://pdfhunterr-sathi-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"pdfhunterr-sathi",appId:"1:422427370911:web:800eaed008a2f030ec09aa"});function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var db=firebase.database();
 document.getElementById('loginForm').onsubmit=function(e){e.preventDefault();var f=new FormData(e.target);firebase.auth().signInWithEmailAndPassword(f.get('email'),f.get('password')).catch(function(err){document.getElementById('loginMsg').textContent='Sign-in failed: '+err.message});};
 document.getElementById('googleBtn').onclick=function(){firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(err){document.getElementById('loginMsg').textContent='Google sign-in failed: '+err.message});};
@@ -62,7 +62,45 @@ list('reports','helpnz/reports',function(x){return '<article class="card"><p>Rep
 list('aposts','helpnz/posts',function(x){var p=x[1];return '<article class="card"><h3>'+esc(p.title)+'</h3><p class="meta">'+esc(p.type)+' · '+esc(p.city)+'</p><p>'+esc(p.details)+'</p><button class="btn alt" onclick="delItem(\'helpnz/posts\',\''+x[0]+'\')">Delete post</button></article>'});
 list('astories','helpnz/stories',function(x){var p=x[1];if(p.status==='approved')return '';return '<article class="card"><p>“'+esc(p.story)+'” — '+esc(p.name)+', '+esc(p.city)+'</p><button class="btn" onclick="approveStory(\''+x[0]+'\')">Approve</button> <button class="btn alt" onclick="delItem(\'helpnz/stories\',\''+x[0]+'\')">Delete</button></article>'});
 db.ref('helpnz/contact').limitToLast(200).on('value',function(s){var n=0,sum=0;s.forEach(function(c){var p=c.val();if(p&&p.kind==='feedback'&&p.rating){n++;sum+=Number(p.rating)||0;}});document.getElementById('fbSummary').textContent=n?('⭐ Average feedback: '+(sum/n).toFixed(1)+' / 5 from '+n+' feedback message'+(n===1?'':'s')):'No star feedback yet.';},function(){document.getElementById('fbSummary').textContent='Feedback summary cannot be read yet.';});
-list('acontact','helpnz/contact',function(x){var p=x[1];var when=p.t?new Date(p.t).toLocaleString('en-NZ'):'';if(p.kind==='feedback'){var stars='★★★★★'.slice(0,Number(p.rating)||0)+'☆☆☆☆☆'.slice(0,5-(Number(p.rating)||0));return '<article class="card"><p><strong>⭐ Feedback '+esc(stars)+' ('+esc(p.rating)+'/5)</strong> — '+esc(p.name||'Anonymous')+'</p><p>'+esc(p.message)+'</p><p class="meta">From: '+esc(p.page||'website')+(when?' · '+esc(when):'')+'</p><button class="btn alt" onclick="delItem(\'helpnz/contact\',\''+x[0]+'\')">Delete</button></article>';}return '<article class="card"><p><strong>'+esc(p.name)+'</strong> '+esc(p.email)+'</p><p>'+esc(p.message)+'</p>'+(when?'<p class="meta">'+esc(when)+'</p>':'')+'<button class="btn alt" onclick="delItem(\'helpnz/contact\',\''+x[0]+'\')">Delete</button></article>'});
+list('acontact','helpnz/contact',function(x){var p=x[1];if(p.kind==='subscribe')return '';var when=p.t?new Date(p.t).toLocaleString('en-NZ'):'';if(p.kind==='feedback'){var stars='★★★★★'.slice(0,Number(p.rating)||0)+'☆☆☆☆☆'.slice(0,5-(Number(p.rating)||0));return '<article class="card"><p><strong>⭐ Feedback '+esc(stars)+' ('+esc(p.rating)+'/5)</strong> — '+esc(p.name||'Anonymous')+'</p><p>'+esc(p.message)+'</p><p class="meta">From: '+esc(p.page||'website')+(when?' · '+esc(when):'')+'</p><button class="btn alt" onclick="delItem(\'helpnz/contact\',\''+x[0]+'\')">Delete</button></article>';}return '<article class="card"><p><strong>'+esc(p.name)+'</strong> '+esc(p.email)+'</p><p>'+esc(p.message)+'</p>'+(when?'<p class="meta">'+esc(when)+'</p>':'')+'<button class="btn alt" onclick="delItem(\'helpnz/contact\',\''+x[0]+'\')">Delete</button></article>'});
+/* subscribers: private count + optional public toggle */
+var subTotal=0,subShow=false,subReady=false;
+function paintSubs(){
+ document.getElementById('subCount').textContent='🔔 '+subTotal+' subscriber'+(subTotal===1?'':'s')+' (private)';
+ var cb=document.getElementById('subShowPublic');if(cb)cb.checked=subShow;
+ if(subReady&&subShow){db.ref('helpnz/publicStats/subscriberCount').set(subTotal).catch(function(){});}
+}
+db.ref('helpnz/settings/showSubscriberCount').on('value',function(s){subShow=s.val()===true;subReady=true;paintSubs();},function(){document.getElementById('subToggleNote').textContent='Public-count setting cannot be read yet — publish the updated Firebase rules (subscribers/settings/publicStats), then reload.';});
+document.getElementById('subShowPublic').onchange=function(e){
+ subShow=e.target.checked;
+ db.ref('helpnz/settings/showSubscriberCount').set(subShow).then(function(){
+  if(subShow)return db.ref('helpnz/publicStats/subscriberCount').set(subTotal);
+ }).then(function(){
+  document.getElementById('subToggleNote').textContent=subShow?('✅ Public count ON — visitors now see '+subTotal+' subscribers. It updates when you open Admin.'): 'Count is private again — visitors cannot see it.';
+ }).catch(function(){
+  e.target.checked=!subShow;subShow=!subShow;
+  document.getElementById('subToggleNote').textContent='Could not save — publish the updated Firebase rules first (see firebase-rules-helpnz.txt), then try again.';
+ });
+};
+var subUids={},contactSubUids={};
+function recountSubs(){
+ var seen={},n=0;
+ Object.keys(subUids).forEach(function(k){seen[k]=1;n++;});
+ Object.keys(contactSubUids).forEach(function(k){if(!seen[k]){seen[k]=1;n++;}});
+ subTotal=n;paintSubs();
+}
+db.ref('helpnz/subscribers').on('value',function(s){
+ subUids={};var rows=[];
+ s.forEach(function(c){var p=c.val()||{};subUids[c.key]=1;rows.unshift([c.key,p]);});
+ document.getElementById('asubs').innerHTML=rows.length?rows.map(function(x){var p=x[1];var when=p.t?new Date(p.t).toLocaleString('en-NZ'):'';return '<article class="card"><p>🔔 '+(p.email?esc(p.email):'Anonymous subscriber')+'</p><p class="meta">'+esc(when)+(p.page?' · from '+esc(p.page):'')+'</p><button class="btn alt" onclick="delItem(\'helpnz/subscribers\',\''+x[0]+'\')">Remove subscriber</button></article>';}).join(''):'<p>No subscribers in the subscribers list yet.</p>';
+ recountSubs();
+},function(){document.getElementById('asubs').innerHTML='<p>Subscribers list cannot be read yet — publish the updated Firebase rules, or this account is not marked admin. Fallback subscribe records (if any) are still counted below from contact.</p>';recountSubs();});
+db.ref('helpnz/contact').on('value',function(s){
+ contactSubUids={};
+ s.forEach(function(c){var p=c.val();if(p&&p.kind==='subscribe'&&p.uid)contactSubUids[p.uid]=1;});
+ recountSubs();
+},function(){});
+
 });
 </script></main><style>/* gfooter 2026.12.26 */
 footer.gfooter{background:#303134;color:#e8eaed;padding:36px 16px calc(104px + env(safe-area-inset-bottom,0px));margin-top:52px;text-align:center;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",sans-serif}
@@ -84,6 +122,6 @@ footer.gfooter{background:#303134;color:#e8eaed;padding:36px 16px calc(104px + e
 <p class="gfoot-loc"><span class="gfoot-dot" aria-hidden="true"></span><strong>Hamilton, New Zealand</strong> <span class="gfoot-muted">— free help for Nepali people</span></p>
 <nav class="gfoot-nav" aria-label="Footer"><a href="/guides.html">Help</a><a href="/contact.html#feedback">Send feedback</a></nav>
 <nav class="gfoot-nav" aria-label="About this site"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
-<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats — Help Nepali NZ</a> · v2026.12.29-pro3</p>
+<p class="gfoot-small">धन्यवाद! General information only — not immigration, legal or financial advice. · <a href="https://helpnepalinz.goatcounter.com/" target="_blank" rel="noopener">Visitor stats — Help Nepali NZ</a> · v2026.12.29-subscribe</p>
 </div></footer>
-<script src="/brand.js?v=20261229pro3" defer></script><script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
+<script src="/brand.js?v=20261229subscribe" defer></script><script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>

@@ -354,6 +354,84 @@ ready(function(){try{
   if(!img.getAttribute('decoding'))img.setAttribute('decoding','async');
   if(idx>2&&!img.getAttribute('loading'))img.setAttribute('loading','lazy');
  });
- var ver=document.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.29-pro3';
+ var ver=document.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.29-subscribe';
+}catch(e){}});
+})();
+
+/* subscribe 2026.12.29: free subscribe, one record per anonymous uid,
+   email optional. Subscriber count is PRIVATE (admin only) until admin
+   turns on helpnz/settings/showSubscriberCount; then site shows the
+   admin-published helpnz/publicStats/subscriberCount. No fake count. */
+(function(){
+function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn)}
+ready(function(){try{
+ if(location.pathname.indexOf('admin')>-1)return;
+ if(document.getElementById('hnzSubscribe'))return;
+ var DB='https://pdfhunterr-sathi-default-rtdb.asia-southeast1.firebasedatabase.app';
+ var card=document.createElement('section');card.className='hnz-subscribe';card.id='hnzSubscribe';
+ card.setAttribute('aria-label','Subscribe free for updates');
+ var done=false;try{done=localStorage.getItem('hnzSubscribed')==='1'}catch(e){}
+ function paint(){
+  if(done){
+   card.innerHTML='<h2>🔔 Subscribed — thank you!</h2><p class="hnz-sub-done">✅ You are subscribed free.</p><p>New jobs, rooms, guides and immigration updates will be on this website. Open the site or tap 🔔 Alerts to see them.</p><p class="hnz-sub-count" id="hnzSubCount" hidden></p><button type="button" class="hnz-sub-unsub" id="hnzUnsub">Unsubscribe</button><p class="hnz-sub-note" id="hnzSubNote" role="status"></p>';
+   card.querySelector('#hnzUnsub').addEventListener('click',unsubscribe);
+  }else{
+   card.innerHTML='<h2>🔔 Subscribe free — get updates</h2><p>Join free to support Help Nepali NZ and see new <strong>jobs, rooms, guides and immigration updates</strong> first. Email is optional.</p><p lang="ne">नि:शुल्क सदस्य बन्नुहोस् — नयाँ जागिर, कोठा र जानकारी पहिले हेर्नुहोस्।</p><p class="hnz-sub-count" id="hnzSubCount" hidden></p><div class="hnz-sub-row"><input type="email" id="hnzSubEmail" placeholder="Email (optional)" autocomplete="email" aria-label="Email optional"><button type="button" id="hnzSubBtn">🔔 Subscribe free</button></div><p class="hnz-sub-note" id="hnzSubNote" role="status">Free forever. No spam. One tap only — we never sell your details.</p>';
+   card.querySelector('#hnzSubBtn').addEventListener('click',subscribe);
+  }
+  showPublicCount();
+ }
+ function showPublicCount(){
+  /* public count only if admin switched it on; otherwise stays hidden */
+  fetch(DB+'/helpnz/settings/showSubscriberCount.json').then(function(r){return r.json()}).then(function(on){
+   if(on!==true)return;
+   return fetch(DB+'/helpnz/publicStats/subscriberCount.json').then(function(r){return r.json()}).then(function(n){
+    var el=document.getElementById('hnzSubCount');
+    if(el&&typeof n==='number'&&n>0){el.textContent='👥 '+n.toLocaleString('en-NZ')+' people already subscribed';el.hidden=false;}
+   });
+  }).catch(function(){});
+ }
+ function loadFirebase(cb,fail){
+  function init(){
+   try{
+    if(!firebase.apps.length)firebase.initializeApp({apiKey:"AIzaSyCu8sH0vBu61EcBWweHHKAd7T1lZND-wsI",authDomain:"pdfhunterr-sathi.firebaseapp.com",databaseURL:DB,projectId:"pdfhunterr-sathi",appId:"1:422427370911:web:800eaed008a2f030ec09aa"});
+   }catch(e){}
+   var u=firebase.auth().currentUser;
+   if(u&&u.isAnonymous)cb(u.uid);
+   else if(u)cb(u.uid);
+   else firebase.auth().signInAnonymously().then(function(r){cb(r.user.uid)}).catch(fail);
+  }
+  if(window.firebase&&firebase.database){init();return;}
+  var srcs=['https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js'];
+  (function next(i){if(i>=srcs.length){init();return;}var sc=document.createElement('script');sc.src=srcs[i];sc.onload=function(){next(i+1)};sc.onerror=fail;document.head.appendChild(sc);})(0);
+ }
+ function note(m){var n=document.getElementById('hnzSubNote');if(n)n.textContent=m;}
+ function subscribe(){
+  var btn=document.getElementById('hnzSubBtn');if(btn)btn.disabled=true;
+  var email=(document.getElementById('hnzSubEmail').value||'').trim().toLowerCase().slice(0,120);
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){note('Please check the email, or leave it empty and tap Subscribe.');if(btn)btn.disabled=false;return;}
+  note('Subscribing…');
+  loadFirebase(function(uid){
+   var rec={uid:uid,t:Date.now(),page:location.pathname};if(email)rec.email=email;
+   firebase.database().ref('helpnz/subscribers/'+uid).set(rec).then(finish).catch(function(){
+    /* fallback until new rules are published: private contact record */
+    firebase.database().ref('helpnz/contact').push({name:'Anonymous',email:email,message:'Subscribe free',kind:'subscribe',page:location.pathname,uid:uid,t:Date.now()}).then(finish).catch(function(){
+     note('Could not subscribe right now. Please try again soon.');if(btn)btn.disabled=false;});
+   });
+  },function(){note('Could not connect. Please try again soon.');if(btn)btn.disabled=false;});
+  function finish(){done=true;try{localStorage.setItem('hnzSubscribed','1')}catch(e){}paint();}
+ }
+ function unsubscribe(){
+  note('Unsubscribing…');
+  loadFirebase(function(uid){
+   firebase.database().ref('helpnz/subscribers/'+uid).remove().then(fin).catch(fin);
+  },fin);
+  function fin(){done=false;try{localStorage.removeItem('hnzSubscribed')}catch(e){}paint();}
+ }
+ paint();
+ var trust=document.querySelector('.hnz-trust'),foot=document.querySelector('footer');
+ if(trust&&trust.parentNode)trust.parentNode.insertBefore(card,trust);
+ else if(foot&&foot.parentNode)foot.parentNode.insertBefore(card,foot);
+ else document.body.appendChild(card);
 }catch(e){}});
 })();
