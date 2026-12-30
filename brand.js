@@ -544,3 +544,5 @@ setInterval(checkNews,15*60*1000);
 if(navigator.serviceWorker&&navigator.serviceWorker.addEventListener)
  navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.type==='HNZ_NEWS_NEW')checkNews()});
 })();
+/* Nepal news headlines menu 2026.12.30 */
+(function(){try{if(document.querySelector('.hnz-drawer a[href="/#nepal-news"]'))return;var a=document.querySelector('.hnz-drawer a[href="/#immigration-news"]');if(!a)return;var n=document.createElement('a');n.href='/#nepal-news';n.innerHTML='🇳🇵 Nepal news headlines<small>30 main portals · daily</small>';a.after(n);}catch(e){}})();

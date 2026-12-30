@@ -1,6 +1,6 @@
-const C='helpnepalinz-20261230feedback2';
-const META='helpnepalinz-notify-meta';
-const CORE=['/brand.css?v=20261230feedback2','/brand.js?v=20261230feedback2','/logo.png?v=20261230feedback2','/icon-192.png?v=20261230feedback2','/icon-512.png?v=20261230feedback2','/site.webmanifest?v=20261230feedback2'];
+const C='helpnepalinz-20261230nepalnews';
+const META='helpnepalinz-20261230nepalnews';
+const CORE=['/brand.css?v=20261230nepalnews','/brand.js?v=20261230nepalnews','/logo.png?v=20261230nepalnews','/icon-192.png?v=20261230nepalnews','/icon-512.png?v=20261230nepalnews','/site.webmanifest?v=20261230nepalnews'];
 
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==META).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -44,7 +44,7 @@ function newsTopics(item){
 }
 async function notify(title,body,url,tag){
   if(!('Notification' in self)||Notification.permission!=='granted')return;
-  await self.registration.showNotification(title,{body:body,icon:'/icon-192.png?v=20261230feedback2',badge:'/icon-192.png?v=20261230feedback2',tag:tag,data:{url:url}});
+  await self.registration.showNotification(title,{body:body,icon:'/icon-192.png?v=20261230nepalnews',badge:'/icon-192.png?v=20261230nepalnews',tag:tag,data:{url:url}});
 }
 
 // Check news.json + update.json + new community room/job posts.
@@ -139,6 +139,6 @@ self.addEventListener('push',e=>{
   const url=(d.data&&d.data.url)||n.url||'/#immigration-news';
   e.waitUntil((async()=>{
     try{if(self.navigator&&self.navigator.setAppBadge)await self.navigator.setAppBadge(1)}catch(err){}
-    await self.registration.showNotification(title,{body:n.body||'',icon:'/icon-192.png?v=20261230feedback2',badge:'/icon-192.png?v=20261230feedback2',tag:'hnz-news',data:{url:url}});
+    await self.registration.showNotification(title,{body:n.body||'',icon:'/icon-192.png?v=20261230nepalnews',badge:'/icon-192.png?v=20261230nepalnews',tag:'hnz-news',data:{url:url}});
   })());
 });

@@ -169,4 +169,4 @@ btn.disabled=true;note.textContent='Sending your feedback… (new v2)';setTimeou
 pushContact(function(uid){return{name:(document.getElementById('fbName').value.trim()||'Anonymous').slice(0,60),email:'',message:message.slice(0,1000),kind:'feedback',rating:fbRating,page:'contact',uid:uid,t:Date.now()};},
 function(){note.textContent='✅ Thank you! Your feedback was sent privately to the site admin.';e.target.reset();fbRating=0;fbPaint();btn.disabled=false;},
 function(err){note.textContent='Could not send right now. Please try again soon, or email feedback@helpnepalinz.com.'+(err&&err.code?' ('+err.code+')':'');btn.disabled=false;});};
-</script><script src="/brand.js?v=20261230feedback2" defer></script></body></html>
+</script><script src="/brand.js?v=20261230nepalnews" defer></script></body></html>

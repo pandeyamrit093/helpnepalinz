@@ -430,7 +430,7 @@ footer.gfooter,footer{background:linear-gradient(180deg,#12263f,#0d2c5f);color:#
 <a href="/guides.html">📘 Guides<small>IRD, bank, SIM, driving, school</small></a>
 <a href="/#feedback">⭐ Give feedback<small>Star rating — 10 seconds</small></a>
 <a href="/#immigration-advisers">🛂 Immigration advisers<small>Nepali · Indian (Hindi) · Kiwi advisers</small></a>
-<a href="/#immigration-news">📰 Immigration news<small>Daily official update</small></a>
+<a href="/#immigration-news">📰 Immigration news<small>Daily official update</small></a> <a href="/#nepal-news">🇳🇵 Nepal news headlines<small>30 main portals · daily</small></a>
 <a href="/#community-posts">📣 Post room / job / business</a>
 <p class="hnz-drawer-group">Visa help</p>
 <a href="/#visaPicker">❓ Which visa are you on?</a>
@@ -829,7 +829,23 @@ section.block{padding:26px 0 6px}
     <p class="sec-sub">Checked every morning from official sources only — <strong>Immigration New Zealand</strong> and <strong>Beehive (NZ Government)</strong>. Simple English first, Nepali below. <span id="newsUpdated"></span></p>
     <div class="dir-grid" id="newsGrid"></div>
     <div class="notice" style="margin-top:16px"><strong>Not immigration advice:</strong> this is general information only, in our own simple words. Rules change and every case is different. Always read the official source link, and for your own visa talk to Immigration New Zealand or a licensed immigration adviser. <span class="nepali">यो सामान्य जानकारी मात्र हो, अध्यागमन सल्लाह होइन। आफ्नो भिसाका लागि आधिकारिक स्रोत पढ्नुहोस् र licensed adviser सँग कुरा गर्नुहोस्।</span></div>
-  </section><section class="block" id="feedback"><details id="feedbackDetails"><summary>⭐ Give feedback — how is this website?</summary>
+  </section><section class="block" id="nepal-news">
+<div class="sec-head"><h2><span class="lang-en">🇳🇵 Nepal News Headlines — daily</span><span class="lang-ne">🇳🇵 नेपाल समाचार हेडलाइन — दैनिक</span></h2></div>
+<p class="sec-sub"><span class="lang-en">Latest headline only from 30 main Nepali news portals. Tap a headline to read the full news on the original portal.</span><span class="lang-ne">३० मुख्य नेपाली समाचार पोर्टलबाट ताजा हेडलाइन मात्र। पूरा समाचार पढ्न हेडलाइन थिच्नुहोस्, मूल पोर्टल खुल्छ।</span> <span id="nepalNewsUpdated"></span></p>
+<div id="nepalNewsGrid" style="display:grid;gap:10px"></div>
+<p class="sec-sub" style="margin-top:12px"><span class="lang-en">Headlines belong to each portal. We do not copy full articles.</span><span class="lang-ne">हेडलाइन सम्बन्धित पोर्टलकै हुन्। हामी पूरा समाचार कपी गर्दैनौं।</span></p>
+<script>
+(function(){var g=document.getElementById('nepalNewsGrid');if(!g)return;
+function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+fetch('/news-headlines.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+ var u=document.getElementById('nepalNewsUpdated');if(u&&d.updated)u.textContent='Updated: '+new Date(d.updated).toLocaleString('en-NZ',{timeZone:'Pacific/Auckland',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+ var ne=document.documentElement.classList.contains('hnz-lang-ne')||document.body.classList.contains('hnz-lang-ne')||localStorage.getItem('hnzLang')==='ne';
+ g.innerHTML=(d.items||[]).slice(0,30).map(function(i){var t=i.time?new Date(i.time):null;var ts=t&&!isNaN(t)?t.toLocaleString('en-NZ',{timeZone:'Pacific/Auckland',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+ return '<a href="'+esc(i.url)+'" target="_blank" rel="noopener" style="display:block;background:#fff;border:1px solid #d8e0ea;border-left:6px solid #c8102e;border-radius:14px;padding:14px 16px;text-decoration:none;color:#17202b;min-height:52px"><strong style="font-size:18px;line-height:1.4">'+esc(ne&&i.headline_ne?i.headline_ne:i.headline)+'</strong><br><small style="color:#43566c;font-weight:700">'+esc(i.source)+(ts?' · '+esc(ts):'')+' ↗</small></a>'}).join('');
+}).catch(function(){g.innerHTML='<p>Headlines loading soon. Please refresh.</p>'});
+})();
+</script>
+</section><section class="block" id="feedback"><details id="feedbackDetails"><summary>⭐ Give feedback — how is this website?</summary>
     <div class="sec-head"><h2>⭐ How is this website? Give feedback</h2><span class="nepali">यो वेबसाइट कस्तो लाग्यो?</span></div>
     <p class="sec-sub">Tap the stars and tell us what helped, what was confusing, or what we should add next. Your feedback is <strong>private — only the site admin can read it</strong>. Name is optional. Please do not write passport, visa or bank details. You can also email <a href="mailto:feedback@helpnepalinz.com">feedback@helpnepalinz.com</a> or <a href="mailto:info@helpnepalinz.com">info@helpnepalinz.com</a>.</p>
     <form id="feedbackForm" style="background:#fff;border:1px solid #d8e0ea;border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(18,38,63,.08);max-width:680px">
@@ -2242,7 +2258,7 @@ function saveLocal(p){var a=JSON.parse(localStorage.getItem('hnzLocalPosts')||'[
 </script>
 <!-- /HELP-NZ-IMPROVEMENTS -->
 <script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="/brand.js?v=20261230feedback2" defer></script><script>
+<script src="/brand.js?v=20261230nepalnews" defer></script><script>
 (function(){
 function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
 function publish(post,noteId,btn){
