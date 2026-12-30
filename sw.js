@@ -1,6 +1,6 @@
-const C='helpnepalinz-menuservices-20261230';
+const C='helpnepalinz-logo1-20261230';
 const META='helpnepalinz-notify-meta';
-const CORE=['/','/jobs.html','/rooms.html','/business.html','/guides.html','/stories.html','/work-visa.html','/student-visa.html','/partner-dependent.html','/about.html','/contact.html','/brand.css','/brand.js','/logo.png','/icon-192.png','/icon-512.png','/site.webmanifest','/news.json','/update.json'];
+const CORE=['/','/jobs.html','/rooms.html','/business.html','/guides.html','/stories.html','/work-visa.html','/student-visa.html','/partner-dependent.html','/about.html','/contact.html','/brand.css','/brand.js','/logo.png','/icon-192.png?v=20261230logo1','/icon-512.png','/site.webmanifest','/news.json','/update.json'];
 
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==META).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -44,7 +44,7 @@ function newsTopics(item){
 }
 async function notify(title,body,url,tag){
   if(!('Notification' in self)||Notification.permission!=='granted')return;
-  await self.registration.showNotification(title,{body:body,icon:'/icon-192.png',badge:'/icon-192.png',tag:tag,data:{url:url}});
+  await self.registration.showNotification(title,{body:body,icon:'/icon-192.png?v=20261230logo1',badge:'/icon-192.png?v=20261230logo1',tag:tag,data:{url:url}});
 }
 
 // Check news.json + update.json + new community room/job posts.
@@ -139,6 +139,6 @@ self.addEventListener('push',e=>{
   const url=(d.data&&d.data.url)||n.url||'/#immigration-news';
   e.waitUntil((async()=>{
     try{if(self.navigator&&self.navigator.setAppBadge)await self.navigator.setAppBadge(1)}catch(err){}
-    await self.registration.showNotification(title,{body:n.body||'',icon:'/icon-192.png',badge:'/icon-192.png',tag:'hnz-news',data:{url:url}});
+    await self.registration.showNotification(title,{body:n.body||'',icon:'/icon-192.png?v=20261230logo1',badge:'/icon-192.png?v=20261230logo1',tag:'hnz-news',data:{url:url}});
   })());
 });
