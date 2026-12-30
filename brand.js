@@ -39,7 +39,7 @@ function sendCheck(baseline){
   }
 }
 function showWelcome(){
-  var opts={body:'You will get alerts for your chosen topics when the site/app checks for updates.',icon:'/icon-192.png?v=20261230bigicon',badge:'/icon-192.png?v=20261230bigicon',tag:'hnz-welcome',data:{url:'/'}};
+  var opts={body:'You will get alerts for your chosen topics when the site/app checks for updates.',icon:'/icon-192.png?v=20261230fullne',badge:'/icon-192.png?v=20261230fullne',tag:'hnz-welcome',data:{url:'/'}};
   if(reg&&reg.showNotification)return reg.showNotification('🔔 Help Nepali NZ alerts on',opts).catch(function(){try{new Notification('🔔 Help Nepali NZ alerts on',opts)}catch(e){}});
   try{new Notification('🔔 Help Nepali NZ alerts on',opts)}catch(e){}
   return Promise.resolve();
@@ -396,10 +396,7 @@ ready(function(){try{
    try{
     if(!firebase.apps.length)firebase.initializeApp({apiKey:"AIzaSyCu8sH0vBu61EcBWweHHKAd7T1lZND-wsI",authDomain:"pdfhunterr-sathi.firebaseapp.com",databaseURL:DB,projectId:"pdfhunterr-sathi",appId:"1:422427370911:web:800eaed008a2f030ec09aa"});
    }catch(e){}
-   var u=firebase.auth().currentUser;
-   if(u&&u.isAnonymous)cb(u.uid);
-   else if(u)cb(u.uid);
-   else firebase.auth().signInAnonymously().then(function(r){cb(r.user.uid)}).catch(fail);
+   var done=false,off=null;off=firebase.auth().onAuthStateChanged(function(u){if(done)return;done=true;if(off)off();if(u)cb(u.uid);else firebase.auth().signInAnonymously().then(function(r){cb(r.user.uid)}).catch(fail);});
   }
   if(window.firebase&&firebase.database){init();return;}
   var srcs=['https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js'];
@@ -424,8 +421,8 @@ ready(function(){try{
  function unsubscribe(){
   note('Unsubscribing…');
   loadFirebase(function(uid){
-   firebase.database().ref('helpnz/subscribers/'+uid).remove().then(fin).catch(fin);
-  },fin);
+   firebase.database().ref('helpnz/subscribers/'+uid).remove().then(fin).catch(function(){note('Could not unsubscribe right now. Please try again soon.');});
+  },function(){note('Could not connect. Please try again soon.');});
   function fin(){done=false;try{localStorage.removeItem('hnzSubscribed')}catch(e){}paint();}
  }
  paint();
@@ -474,7 +471,7 @@ function showNew(news,item,sig){
  d.querySelector('#hnzNewsDismiss').addEventListener('click',function(){ls('hnzDismissedNewsSig',sig);d.remove()});
  if('Notification' in window&&Notification.permission==='granted'&&ls('hnzNotifyOptIn')==='1'&&ls('hnzNotifiedNewsSig')!==sig){
   ls('hnzNotifiedNewsSig',sig);
-  var opts={body:title,icon:'/icon-192.png?v=20261230bigicon',badge:'/icon-192.png?v=20261230bigicon',tag:'hnz-news',data:{url:item.link_url||'/#immigration-news'}};
+  var opts={body:title,icon:'/icon-192.png?v=20261230fullne',badge:'/icon-192.png?v=20261230fullne',tag:'hnz-news',data:{url:item.link_url||'/#immigration-news'}};
   if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(ne?'🔔 नयाँ समाचार — Help Nepali NZ':'🔔 New news — Help Nepali NZ',opts)}).catch(function(){});
  }
 }
@@ -509,9 +506,7 @@ function registerFcm(){
    navigator.serviceWorker.ready.then(function(reg){
     messaging.getToken({vapidKey:HNZ_FCM_VAPID_PUBLIC_KEY,serviceWorkerRegistration:reg}).then(function(token){
      if(!token)return;
-     firebase.auth().signInAnonymously().then(function(u){
-      firebase.database().ref('helpnz/pushTokens/'+u.user.uid).set({uid:u.user.uid,token:token,t:Date.now(),lang:lang(),topics:['immigration','student','work','dependent','visitor']}).catch(function(){});
-     }).catch(function(){});
+     var done=false,off=null;off=firebase.auth().onAuthStateChanged(function(u){if(done)return;done=true;if(off)off();var save=function(uid){firebase.database().ref('helpnz/pushTokens/'+uid).set({uid:uid,token:token,t:Date.now(),lang:lang(),topics:['immigration','student','work','dependent','visitor']}).catch(function(){});};if(u)save(u.uid);else firebase.auth().signInAnonymously().then(function(r){save(r.user.uid);}).catch(function(){});});
     }).catch(function(){});
    });
    messaging.onMessage(function(payload){checkNews()});
@@ -534,7 +529,7 @@ window.HNZEnableNewsAlerts=function(fromTap){
     if('periodicSync' in reg)reg.periodicSync.register('hnz-check',{minInterval:12*60*60*1000}).catch(function(){});
     var ne=lang()==='ne';
     reg.showNotification(ne?'🔔 Help Nepali NZ सूचना चालु भयो':'🔔 Help Nepali NZ alerts on',
-     {body:ne?'नयाँ समाचार आउँदा सूचना आउँछ।':'You will get a notification when new news is posted.',icon:'/icon-192.png?v=20261230bigicon',badge:'/icon-192.png?v=20261230bigicon',tag:'hnz-welcome',data:{url:'/#immigration-news'}}).catch(function(){});
+     {body:ne?'नयाँ समाचार आउँदा सूचना आउँछ।':'You will get a notification when new news is posted.',icon:'/icon-192.png?v=20261230fullne',badge:'/icon-192.png?v=20261230fullne',tag:'hnz-welcome',data:{url:'/#immigration-news'}}).catch(function(){});
    }).catch(function(){});
    registerFcm();checkNews();
   }else if(p==='default'){promptEnable()}
