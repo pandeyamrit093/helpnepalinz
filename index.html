@@ -2283,13 +2283,12 @@ form.addEventListener('submit',function(ev){
  if(!rating){note.textContent='Please tap the stars first — 1 is poor, 5 is excellent.';return;}
  if(!message){note.textContent='Please write a short message.';return;}
  btn.disabled=true;note.textContent='Sending your feedback…';
- function save(uid){
-  firebase.database().ref('helpnz/contact').push({name:(document.getElementById('fbName').value.trim()||'Anonymous').slice(0,60),email:'',message:message.slice(0,1000),kind:'feedback',rating:rating,page:'homepage',uid:uid,t:Date.now()})
-  .then(function(){note.textContent='✅ Thank you! Your feedback was sent privately to the site admin.';form.reset();rating=0;paint();btn.disabled=false;})
-  .catch(function(){note.textContent='Could not send right now. Please try again, or use the Contact page.';btn.disabled=false;});
- }
+ function make(uid){return{name:(document.getElementById('fbName').value.trim()||'Anonymous').slice(0,60),email:'',message:message.slice(0,1000),kind:'feedback',rating:rating,page:'homepage',uid:uid,t:Date.now()};}
+ function ok(){note.textContent='✅ Thank you! Your feedback was sent privately to the site admin.';form.reset();rating=0;paint();btn.disabled=false;}
+ function bad(err){note.textContent='Could not send right now. Please try again, or email feedback@helpnepalinz.com.'+(err&&err.code?' ('+err.code+')':'');btn.disabled=false;}
+ function save(uid){firebase.database().ref('helpnz/contact').push(make(uid)).then(ok).catch(function(e1){var u=firebase.auth().currentUser;if(!u||!u.isAnonymous){bad(e1);return;}firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(r){return firebase.database().ref('helpnz/contact').push(make(r.user.uid));}).then(ok).catch(bad);});}
  try{
-  var done=false,off=null;off=firebase.auth().onAuthStateChanged(function(u){if(done)return;done=true;if(off)off();if(u)save(u.uid);else firebase.auth().signInAnonymously().then(function(r){save(r.user.uid);}).catch(function(){note.textContent='Could not connect. Please try again soon.';btn.disabled=false;});});
+  var done=false,off=null;off=firebase.auth().onAuthStateChanged(function(u){if(done)return;done=true;if(off)off();if(u)u.getIdToken(true).then(function(){save(u.uid);}).catch(function(){save(u.uid);});else firebase.auth().signInAnonymously().then(function(r){save(r.user.uid);}).catch(function(){note.textContent='Could not connect. Please try again soon.';btn.disabled=false;});});
  }catch(e){note.textContent='Could not connect. Please try again soon.';btn.disabled=false;}
 });
 })();
