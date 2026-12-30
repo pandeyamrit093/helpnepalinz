@@ -447,7 +447,7 @@ ready(function(){try{
    Function / FCM HTTP v1 with a service-account secret) - a static
    GitHub Pages site cannot send push by itself. No fake push. */
 (function(){
-var HNZ_FCM_VAPID_PUBLIC_KEY=''; /* <-- paste PUBLIC VAPID key here */
+var HNZ_FCM_VAPID_PUBLIC_KEY='BKoSi2l5-QmG5FH9GfqJhLP55wOMvzeRsLip_D6yVMuTjw4c8acxcXSNWubioFdVlvMpMPaUD2w5igQ31v4oRZM'; /* PUBLIC VAPID key - safe in website code */
 var DB='https://pdfhunterr-sathi-default-rtdb.asia-southeast1.firebasedatabase.app';
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function lang(){return ls('hnzLang')==='ne'?'ne':'en'}
