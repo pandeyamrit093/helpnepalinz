@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-30T06:51:08.382958+00:00",
- "note": "Headlines only from 30 main Nepali portals. Tap a headline to read the full news on the original portal. Updated daily.",
+ "updated": "2026-12-30T07:38:56.325607+00:00",
+ "note": "Headline + thumbnail where RSS provides image; click original portal. No article copy.",
  "items": [
   {
    "source": "Online Khabar",
-   "headline": "हलमा हिट, ओटीटीमा सुपरहिट ! नेटफ्लिक्सको ग्लोबल टप ३ मा दुलकरको फिल्म",
-   "url": "https://www.onlinekhabar.com/2026/12/2087348/hit-in-theaters-superhit-on-ott-dulquers-film-in-netflixs-global-top-3",
-   "time": "Wed, 30 Dec 2026 06:40:32 +0000"
+   "headline": "सीडीएस एन्ड क्लियरिङमा अब प्रतिस्पर्धाबाट सीईओ नियुक्ति, खुल्यो आवेदन",
+   "url": "https://www.onlinekhabar.com/2026/12/2087366/cds-clearing-now-appoints-ceo-through-competition-applications-open",
+   "time": "Wed, 30 Dec 2026 07:14:36 +0000"
   },
   {
    "source": "Kantipur",
@@ -17,21 +17,22 @@
   },
   {
    "source": "Setopati",
-   "headline": "बाघको आक्रमणबाट मृत्यु भएका व्यक्तिका परिवारसँग वडाध्यक्षले घुस लिएको आरोप",
-   "url": "https://www.setopati.com/social/405996",
-   "time": "Wed, 30 Dec 2026 12:31:21 +0545"
+   "headline": "'जिरो डिग्री'को पहिलो गीत 'मनचरी' सार्वजनिक",
+   "url": "https://www.setopati.com/art/art-activity/406003",
+   "time": "Wed, 30 Dec 2026 13:16:00 +0545"
   },
   {
    "source": "Ratopati",
-   "headline": "करार कर्मचारीले माघ १ गतेदेखि सामाजिक सुरक्षा र सञ्चय कोष सुविधा पाउने, महँगी भत्ता २ हजार",
-   "url": "https://www.ratopati.com/story/615141/contract-employees-will-receive-social-security-and-provident-fund-benefits-from-magh-1-dearness-allowance-of-rs-2000",
-   "time": "Wed, 30 Dec 2026 06:48:08 +0000"
+   "headline": "भोटेकोशी बाढीले भत्काएका दुई पुल निर्माणका लागि ठेक्का आह्वान",
+   "url": "https://www.ratopati.com/story/615152/tenders-invited-for-construction-of-two-bridges-destroyed-by-bhotekoshi-floods",
+   "time": "Wed, 30 Dec 2026 07:33:54 +0000",
+   "image": "https://npcdn.ratopati.com/media/news/division-road-nuwakot_vBDC1beR1X.webp"
   },
   {
    "source": "Baahrakhari",
-   "headline": "२०८३ सालको एसईई फागुन २७ देखि गर्ने तयारी",
-   "url": "https://baahrakhari.com/detail/511774",
-   "time": "Wed, 30 Dec 2026 12:21:00 +0545"
+   "headline": "भारतको नयाँ विदेशसचिव बने पवन कपुर, सम्हाले कार्यभार",
+   "url": "https://baahrakhari.com/detail/511778",
+   "time": "Wed, 30 Dec 2026 13:18:00 +0545"
   },
   {
    "source": "Nagarik",
@@ -42,51 +43,56 @@
   },
   {
    "source": "Annapurna Post",
-   "headline": "नयाँ वर्षलाई स्वागत गर्दै गुरूङ समुदायले मनाए तमु ल्होसार",
-   "url": "http://annapurnapost.com/story/514286",
+   "headline": "मदिरा सेवन गरी बिरामी जाँच गरेको आरोपमा प्रहरी नियन्त्रणमा",
+   "url": "http://annapurnapost.com/story/514291",
    "time": ""
   },
   {
    "source": "Naya Patrika",
-   "headline": "पाख्रिबासका नगरप्रमुखले प्रधानमन्त्रीलाई भने – कर्मचारीलाई रुखमा बाँधेर उल्टो झुण्ड्याएर भए पनि चार्जिङ स्टेसन बनाइदिनुस्",
-   "url": "http://janaaastha.com/story/211718",
+   "headline": "मकवानपुर कांग्रेस सभापतिमा चार उम्मेदवार, तीन प्यानल चुनावी मैदानमा",
+   "url": "http://janaaastha.com/story/211719",
    "time": ""
   },
   {
    "source": "Gorkhapatra",
-   "headline": "सुर्खेतमा भाइको चक्कु प्रहारबाट दाइको मृत्यु",
-   "url": "https://gorkhapatraonline.com/news/234480",
-   "time": "Wed, 30 Dec 2026 12:28:25 +0545"
+   "headline": "दुर्घटना न्यूनीकरण गर्न दुई लाख व्यक्तिलाई प्रशिक्षण दिने लक्ष्य",
+   "url": "https://gorkhapatraonline.com/news/234485",
+   "time": "Wed, 30 Dec 2026 13:02:46 +0545",
+   "image": "https://gorkhapatraonline.com/storage/media/398902/conversions/sunsari-original.jpg"
   },
   {
    "source": "Nepal Press",
-   "headline": "इनमले भन्थे- अमेरिकी राजदूतको पर्सनल फिजिसियन",
-   "url": "https://www.nepalpress.com/2026/12/30/795165/inam-used-to-say-the-personal-physician-of-the-american-ambassador/",
-   "time": ""
+   "headline": "योगेश भट्टराईको चेतावनी– प्रेस चलाउनु अरिङ्गालको गोलामा हात हाल्नुजस्तै, प्रधानमन्त्रीले बुझुन्",
+   "url": "https://nepalpress.com/2026/12/30/795191/yogesh-bhattarais-warning-using-the-press-is-like-touching-the-balls-of-a-ring-the-prime-minister-should-understand/",
+   "time": "Wed, 30 Dec 2026 07:20:42 +0000",
+   "image": "https://nepalpress.com/wp-content/uploads/2026/12/yogesh-bhattarai-1024x512.jpg"
   },
   {
    "source": "Ujyaalo",
-   "headline": "राष्ट्रसङ्घका महासचिव गुटेरेस आफ्नो कार्यकाल पूरा गरि बिदा हुँदै",
-   "url": "https://www.ujyaaloonline.com/detail/134957",
-   "time": "Wed, 30 Dec 2026 12:24:24 +0545"
+   "headline": "प्रधानमन्त्रीलाई पाख्रीबासका मेयरको पत्र : ठेकेदार र सचिवलाई ‘रुखमा बाँधेर उल्टो झुन्ड्याइयाेस्’",
+   "url": "https://www.ujyaaloonline.com/detail/134959",
+   "time": "Wed, 30 Dec 2026 13:17:09 +0545",
+   "image": "https://www.ujyaaloonline.com/uploads/posts/1-1798615770.jpg"
   },
   {
    "source": "Thaha Khabar",
-   "headline": "काम नगर्ने ठेकेदार र कर्मचारीलाई ‘उल्टो झुण्ड्याउन’ माग गर्दै प्रधानमन्त्रीलाई पाख्रीबासका मेयरको पत्र",
-   "url": "https://www.thahakhabar.com/detail/314629",
-   "time": "Wed, 30 Dec 2026 12:21:09 +0545"
+   "headline": "सहकारीमा डुबेको रकम फिर्ता गराउन तीनै तहका सरकार गम्भीर बन्‍नुपर्छ : सांसद श्रेष्ठ",
+   "url": "https://www.thahakhabar.com/detail/314631",
+   "time": "Wed, 30 Dec 2026 13:18:00 +0545",
+   "image": "https://www.thahakhabar.com/uploads/posts/deependra-shrestha-congress-mp-1798616003.jpg"
   },
   {
    "source": "Nepal Khabar",
-   "headline": "गेटा विश्वविद्यालयका उपकुलपति जोशीले दिए राजीनामा",
-   "url": "https://nepalkhabar.com/society/295097-2026-12-30-6-48-22",
+   "headline": "सरकार प्रतिशोध र अपारदर्शी ढंगले चलिरहेको छ: योगेश भट्टराई",
+   "url": "https://nepalkhabar.com/politics/295103-2026-12-30-7-37-36",
    "time": ""
   },
   {
    "source": "Khabarhub",
-   "headline": "मौलिक संस्कृति र सम्पदा संरक्षणमा प्रदेश सरकार प्रतिबद्ध छ : मुख्यमन्त्री थापा",
-   "url": "https://khabarhub.com/2026/30/1063277/",
-   "time": "Wed, 30 Dec 2026 06:44:27 +0000"
+   "headline": "सीडीएससीको सीईओ खुला प्रतिस्पर्धाबाट नियुक्त गरिने, आवेदन खुला",
+   "url": "https://khabarhub.com/2026/30/1063322/",
+   "time": "Wed, 30 Dec 2026 07:37:15 +0000",
+   "image": "https://www.khabarhub.com/wp-content/uploads/2026/12/Sd-400x220.jpg"
   },
   {
    "source": "Desh Sanchar",
@@ -103,27 +109,29 @@
   },
   {
    "source": "Lokantar",
-   "headline": "डीडीसीमा २४ करोड ६२ लाख घोटाला– दूधको फ्याटमै छेडखानी, ५१ जनाविरुद्ध मुद्दा",
-   "url": "https://lokaantar.com/story/336641/2026/12/30/governance/dairy-corruption-scandal",
-   "time": "Wed, 30 Dec 2026 06:45:25 +0000"
+   "headline": "जेनजी आन्दोलनको सन्देश पुराना र नयाँ दुवै शक्तिले लागू गरेनन् : योगेश भट्टराई",
+   "url": "https://lokaantar.com/story/336645/2026/12/30/politics/gen-z-movement-message-ignored",
+   "time": "Wed, 30 Dec 2026 07:30:15 +0000"
   },
   {
    "source": "Shilapatra",
-   "headline": "मेडिकल काउन्सिलले चितित्सकलाई भन्यो– आफ्नै शैक्षिक योग्यता रुजु गर",
-   "url": "https://shilapatra.com/detail/201329",
-   "time": "Wed, 30 Dec 2026 11:36:00 +0545"
+   "headline": "अब जन्म, मृत्यु र विवाह दर्ता गर्न आफ्नै वडामा जान नपर्ने",
+   "url": "https://shilapatra.com/detail/201331",
+   "time": "Wed, 30 Dec 2026 12:59:00 +0545"
   },
   {
    "source": "Nepal Live",
-   "headline": "भोटेकोसी बाढीमा बेपत्ता २३ जनाका परिवारलाई क्षतिपूर्ति लिन आउन सूचना, के-के चााहिन्छ कागजात ?",
-   "url": "https://nepallive.com/story/355577",
-   "time": "Wed, 30 Dec 2026 12:20:32 +0545"
+   "headline": "हिमपातले २ प्रमुख सडक अवरुद्ध, यात्रु अलपत्र; हिउँ पन्छाउन थालियो",
+   "url": "https://nepallive.com/story/355579",
+   "time": "Wed, 30 Dec 2026 12:53:40 +0545",
+   "image": "https://nepallive.net/uploads/posts/sadak-abaruddha-1798614513.webp"
   },
   {
    "source": "Image Khabar",
-   "headline": "भोटेकोशी बाढीको क्षतिको तथ्याङ्कमा एकरूपता नहुँदा पुनर्निर्माणमा अन्योल देखियोः वागमती प्रमुख सचिव भट्टराई",
-   "url": "https://www.imagekhabar.com/news/567597/",
-   "time": "Wed, 30 Dec 2026 06:47:32 +0000"
+   "headline": "संघीय सरकारले विपद् व्यवस्थापनमा प्रभावकारी काम गर्न सकेनः सांसद तामाङ",
+   "url": "https://www.imagekhabar.com/news/567600/",
+   "time": "Wed, 30 Dec 2026 06:56:47 +0000",
+   "image": "https://www.imagekhabar.com/wp-content/uploads/2026/12/radhika-tamang-1536x864.jpg"
   },
   {
    "source": "News24",
@@ -136,7 +144,8 @@
    "source": "BBC Nepali",
    "headline": "चीन र रुसको चर्को आलोचनाबीच राष्ट्रसङ्घमा अमेरिकाद्वारा क्युबामाथिको आक्रमणको प्रतिरक्षा",
    "url": "https://www.bbc.com/nepali/articles/cr933nxj8y1jo?at_medium=RSS&at_campaign=rss",
-   "time": "Wed, 30 Dec 2026 03:05:59 GMT"
+   "time": "Wed, 30 Dec 2026 03:05:59 GMT",
+   "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/72f9/live/da4dcc40-03f1-11f2-857b-116d6e26972c.jpg"
   },
   {
    "source": "Kathmandu Post",
@@ -163,25 +172,28 @@
    "source": "Nepali Times",
    "headline": "Taking Nepal’s Lapsi to the world",
    "url": "https://nepalitimes.com/taking-nepals-lapsi-to-the-world",
-   "time": "Tue, 29 Dec 2026 08:10:16 GMT"
+   "time": "Tue, 29 Dec 2026 08:10:16 GMT",
+   "image": "https://media.nepalitimes.com/cover/Lekbesi%20Nepal%20Made.jpg"
   },
   {
    "source": "Bizmandu",
-   "headline": "मध्यपहाडी लोकमार्गको रुकुम-बागलुङ सडक अवरुद्ध, हिमपताले सवारी चल्न सकेन",
-   "url": "https://bizmandu.com/content/20261230114631.html",
-   "time": "Wed, 30 Dec 2026 06:01:31 +0000"
+   "headline": "अर्थशास्त्रको सिद्धान्त उल्टो बन्ने भन्सार नीति: उद्योग थपिएका थपियै, निकासी घटेको घट्यै",
+   "url": "https://bizmandu.com/content/20261230130824.html",
+   "time": "Wed, 30 Dec 2026 07:23:24 +0000"
   },
   {
    "source": "Karobar",
-   "headline": "रोल्पामा ५२ जना एचआईभी संक्रमित",
-   "url": "https://www.karobardaily.com/news/452198",
-   "time": "Wed, 30 Dec 2026 06:50:42 +0000"
+   "headline": "विविध सांस्कृतिक झाँकीसहित तमु ल्होसार मनाइदै",
+   "url": "https://www.karobardaily.com/news/452217",
+   "time": "Wed, 30 Dec 2026 07:12:27 +0000",
+   "image": "https://www.karobardaily.com/wp-content/uploads/2026/12/Tamu-Lhoshar-6738-150x150.jpg"
   },
   {
    "source": "Arthasarokar",
-   "headline": "सुनको मूल्य ३ हजार ८ सय रुपैयाँले घट्यो",
-   "url": "https://arthasarokar.com/2026/12/gold-price-dropped-by-3800-rupees.html",
-   "time": "Wed, 30 Dec 2026 05:15:19 +0000"
+   "headline": "अब अस्थायी बसोबास भएकै वडाबाट जन्म, मृत्यु र विवाह दर्ता गर्न सकिने",
+   "url": "https://arthasarokar.com/2026/12/now-births-deaths-and-marriages-can-be-registered-from-the-same-ward-as-the-temporary-residence.html",
+   "time": "Wed, 30 Dec 2026 07:27:48 +0000",
+   "image": "https://media.arthasarokar.com/uploads/2026/12/mantriparisad.jpg"
   },
   {
    "source": "Merolagani",
