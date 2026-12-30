@@ -2242,7 +2242,7 @@ function saveLocal(p){var a=JSON.parse(localStorage.getItem('hnzLocalPosts')||'[
 </script>
 <!-- /HELP-NZ-IMPROVEMENTS -->
 <script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="/brand.js?v=20261230fullne" defer></script><script>
+<script src="/brand.js?v=20261230feedback2" defer></script><script>
 (function(){
 function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
 function publish(post,noteId,btn){
@@ -2282,11 +2282,11 @@ form.addEventListener('submit',function(ev){
  var message=document.getElementById('fbMessage').value.trim();
  if(!rating){note.textContent='Please tap the stars first — 1 is poor, 5 is excellent.';return;}
  if(!message){note.textContent='Please write a short message.';return;}
- btn.disabled=true;note.textContent='Sending your feedback…';
+ btn.disabled=true;note.textContent='Sending your feedback… (new v2)';setTimeout(function(){if(btn.disabled&&note.textContent.indexOf('Sending')===0){btn.disabled=false;note.textContent='Could not send right now (TIMEOUT). Please tap Send again, or email feedback@helpnepalinz.com.';}},16000);
  function make(uid){return{name:(document.getElementById('fbName').value.trim()||'Anonymous').slice(0,60),email:'',message:message.slice(0,1000),kind:'feedback',rating:rating,page:'homepage',uid:uid,t:Date.now()};}
  function ok(){note.textContent='✅ Thank you! Your feedback was sent privately to the site admin.';form.reset();rating=0;paint();btn.disabled=false;}
  function bad(err){note.textContent='Could not send right now. Please try again, or email feedback@helpnepalinz.com.'+(err&&err.code?' ('+err.code+')':'');btn.disabled=false;}
- function hnzFetch(url,body){return new Promise(function(resolve,reject){var ctl=('AbortController' in window)?new AbortController():null;var timer=setTimeout(function(){if(ctl)ctl.abort();reject({code:'TIMEOUT'});},7000);fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined}).then(function(r){clearTimeout(timer);resolve(r);}).catch(function(e){clearTimeout(timer);reject(e&&e.name==='AbortError'?{code:'TIMEOUT'}:{code:'NETWORK'});});});}
+function hnzFetch(url,body){return new Promise(function(resolve,reject){var done=false;var timer=setTimeout(function(){if(!done){done=true;reject({code:'TIMEOUT'});}},6000);function ok(r){if(!done){done=true;clearTimeout(timer);resolve(r);}}function bad(c){if(!done){done=true;clearTimeout(timer);reject({code:c});}}try{var x=new XMLHttpRequest();x.open('POST',url,true);x.setRequestHeader('Content-Type','application/json');x.timeout=5500;x.onload=function(){ok({ok:x.status>=200&&x.status<300,status:x.status,json:function(){try{return Promise.resolve(JSON.parse(x.responseText||'{}'));}catch(e){return Promise.resolve({});}}});};x.onerror=function(){bad('NETWORK');};x.ontimeout=function(){bad('TIMEOUT');};x.send(JSON.stringify(body));}catch(e){bad('NETWORK');}});}
 function pushContact(make,ok,fail){var tries=0;function go(){tries++;hnzFetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=AIzaSyCu8sH0vBu61EcBWweHHKAd7T1lZND-wsI',{returnSecureToken:true}).then(function(r){return r.json();}).then(function(d){if(!d.idToken||!d.localId)throw{code:'AUTH'};return hnzFetch('https://pdfhunterr-sathi-default-rtdb.asia-southeast1.firebasedatabase.app/helpnz/contact.json?auth='+encodeURIComponent(d.idToken),make(d.localId));}).then(function(r){if(r.ok){ok();return;}return r.json().catch(function(){return{};}).then(function(d){throw{code:'HTTP'+r.status};});}).catch(function(e){if(tries<2){setTimeout(go,600);}else{fail(e);}});}go();}
  pushContact(make,ok,bad);
 });

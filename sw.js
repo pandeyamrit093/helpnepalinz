@@ -1,6 +1,6 @@
-const C='helpnepalinz-fullne-20261230';
+const C='helpnepalinz-20261230feedback2';
 const META='helpnepalinz-notify-meta';
-const CORE=['/','/jobs.html','/rooms.html','/business.html','/guides.html','/stories.html','/work-visa.html','/student-visa.html','/partner-dependent.html','/about.html','/contact.html','/brand.css','/brand.js','/logo.png?v=20261230fullne','/icon-192.png?v=20261230fullne','/icon-512.png?v=20261230fullne','/site.webmanifest?v=20261230fullne','/news.json','/update.json'];
+const CORE=['/brand.css?v=20261230feedback2','/brand.js?v=20261230feedback2','/logo.png?v=20261230feedback2','/icon-192.png?v=20261230feedback2','/icon-512.png?v=20261230feedback2','/site.webmanifest?v=20261230feedback2'];
 
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==META).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -10,7 +10,7 @@ self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
   const fresh=e.request.mode==='navigate'||u.pathname.endsWith('.html')||u.pathname==='/'||u.pathname==='/news.json'||u.pathname==='/update.json'||u.pathname==='/brand.js'||u.pathname==='/sw.js';
   if(fresh){
-    e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(m=>m||caches.match('/'))));
+    e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(m=>m||caches.match('/'))));
   }else{
     e.respondWith(caches.match(e.request).then(m=>m||fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r})));
   }
@@ -44,7 +44,7 @@ function newsTopics(item){
 }
 async function notify(title,body,url,tag){
   if(!('Notification' in self)||Notification.permission!=='granted')return;
-  await self.registration.showNotification(title,{body:body,icon:'/icon-192.png?v=20261230fullne',badge:'/icon-192.png?v=20261230fullne',tag:tag,data:{url:url}});
+  await self.registration.showNotification(title,{body:body,icon:'/icon-192.png?v=20261230feedback2',badge:'/icon-192.png?v=20261230feedback2',tag:tag,data:{url:url}});
 }
 
 // Check news.json + update.json + new community room/job posts.
@@ -139,6 +139,6 @@ self.addEventListener('push',e=>{
   const url=(d.data&&d.data.url)||n.url||'/#immigration-news';
   e.waitUntil((async()=>{
     try{if(self.navigator&&self.navigator.setAppBadge)await self.navigator.setAppBadge(1)}catch(err){}
-    await self.registration.showNotification(title,{body:n.body||'',icon:'/icon-192.png?v=20261230fullne',badge:'/icon-192.png?v=20261230fullne',tag:'hnz-news',data:{url:url}});
+    await self.registration.showNotification(title,{body:n.body||'',icon:'/icon-192.png?v=20261230feedback2',badge:'/icon-192.png?v=20261230feedback2',tag:'hnz-news',data:{url:url}});
   })());
 });

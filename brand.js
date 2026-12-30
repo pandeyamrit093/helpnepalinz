@@ -39,7 +39,7 @@ function sendCheck(baseline){
   }
 }
 function showWelcome(){
-  var opts={body:'You will get alerts for your chosen topics when the site/app checks for updates.',icon:'/icon-192.png?v=20261230fullne',badge:'/icon-192.png?v=20261230fullne',tag:'hnz-welcome',data:{url:'/'}};
+  var opts={body:'You will get alerts for your chosen topics when the site/app checks for updates.',icon:'/icon-192.png?v=20261230feedback2',badge:'/icon-192.png?v=20261230feedback2',tag:'hnz-welcome',data:{url:'/'}};
   if(reg&&reg.showNotification)return reg.showNotification('🔔 Help Nepali NZ alerts on',opts).catch(function(){try{new Notification('🔔 Help Nepali NZ alerts on',opts)}catch(e){}});
   try{new Notification('🔔 Help Nepali NZ alerts on',opts)}catch(e){}
   return Promise.resolve();
@@ -54,9 +54,10 @@ function turnOn(){
   }).catch(function(){paint()});
 }
 if('serviceWorker' in navigator){
+  var hnzReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(hnzReloaded)return;try{if(sessionStorage.getItem('hnzSwReload')==='20261230feedback2')return;sessionStorage.setItem('hnzSwReload','20261230feedback2');}catch(e){}hnzReloaded=true;location.reload();});
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('/sw.js').then(function(r){
-      reg=r;
+    navigator.serviceWorker.register('/sw.js?v=20261230feedback2',{updateViaCache:'none'}).then(function(r){
+      reg=r;if(r.update)r.update().catch(function(){});
       if(optedIn()&&supported()&&Notification.permission==='granted')sendCheck(false);
       paint();
     }).catch(function(){paint()});
@@ -471,7 +472,7 @@ function showNew(news,item,sig){
  d.querySelector('#hnzNewsDismiss').addEventListener('click',function(){ls('hnzDismissedNewsSig',sig);d.remove()});
  if('Notification' in window&&Notification.permission==='granted'&&ls('hnzNotifyOptIn')==='1'&&ls('hnzNotifiedNewsSig')!==sig){
   ls('hnzNotifiedNewsSig',sig);
-  var opts={body:title,icon:'/icon-192.png?v=20261230fullne',badge:'/icon-192.png?v=20261230fullne',tag:'hnz-news',data:{url:item.link_url||'/#immigration-news'}};
+  var opts={body:title,icon:'/icon-192.png?v=20261230feedback2',badge:'/icon-192.png?v=20261230feedback2',tag:'hnz-news',data:{url:item.link_url||'/#immigration-news'}};
   if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(ne?'🔔 नयाँ समाचार — Help Nepali NZ':'🔔 New news — Help Nepali NZ',opts)}).catch(function(){});
  }
 }
@@ -529,7 +530,7 @@ window.HNZEnableNewsAlerts=function(fromTap){
     if('periodicSync' in reg)reg.periodicSync.register('hnz-check',{minInterval:12*60*60*1000}).catch(function(){});
     var ne=lang()==='ne';
     reg.showNotification(ne?'🔔 Help Nepali NZ सूचना चालु भयो':'🔔 Help Nepali NZ alerts on',
-     {body:ne?'नयाँ समाचार आउँदा सूचना आउँछ।':'You will get a notification when new news is posted.',icon:'/icon-192.png?v=20261230fullne',badge:'/icon-192.png?v=20261230fullne',tag:'hnz-welcome',data:{url:'/#immigration-news'}}).catch(function(){});
+     {body:ne?'नयाँ समाचार आउँदा सूचना आउँछ।':'You will get a notification when new news is posted.',icon:'/icon-192.png?v=20261230feedback2',badge:'/icon-192.png?v=20261230feedback2',tag:'hnz-welcome',data:{url:'/#immigration-news'}}).catch(function(){});
    }).catch(function(){});
    registerFcm();checkNews();
   }else if(p==='default'){promptEnable()}
