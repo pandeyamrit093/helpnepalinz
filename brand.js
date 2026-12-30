@@ -355,7 +355,7 @@ ready(function(){try{
   if(!img.getAttribute('decoding'))img.setAttribute('decoding','async');
   if(idx>2&&!img.getAttribute('loading'))img.setAttribute('loading','lazy');
  });
- var ver=document.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.30-menuservices';
+ var ver=document.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.30-pro4';
 }catch(e){}});
 })();
 
@@ -546,3 +546,14 @@ if(navigator.serviceWorker&&navigator.serviceWorker.addEventListener)
 })();
 /* Nepal news headlines menu 2026.12.30 */
 (function(){try{if(document.querySelector('.hnz-drawer a[href="/#nepal-news"]'))return;var a=document.querySelector('.hnz-drawer a[href="/#immigration-news"]');if(!a)return;var n=document.createElement('a');n.href='/#nepal-news';n.innerHTML='🇳🇵 Nepal news headlines<small>30 main portals · daily</small>';a.after(n);}catch(e){}})();
+
+/* pro4 professional 2026.12.30: dedupe, accessibility, speed */
+(function(){function run(){
+ document.querySelectorAll('#hnzWhatsAppShare,.hnz-trust,#hnzSubscribe').forEach(function(el,i,a){});
+ ['hnzWhatsAppShare','hnzSubscribe'].forEach(function(id){var all=document.querySelectorAll('#'+id);all.forEach(function(el,i){if(i>0)el.remove()})});
+ var trusts=document.querySelectorAll('.hnz-trust');trusts.forEach(function(el,i){if(i>0)el.remove()});
+ document.querySelectorAll('a[target="_blank"]').forEach(function(a){a.rel='noopener noreferrer'});
+ document.querySelectorAll('img:not([loading])').forEach(function(img,i){if(i>1)img.loading='lazy';img.decoding='async'});
+ var main=document.querySelector('main');if(main&&!main.id)main.id='main';
+ var ver=document.querySelector('.hnz-drawer-ver');if(ver)ver.textContent='v2026.12.30-pro4';
+}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();

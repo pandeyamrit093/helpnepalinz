@@ -1,5 +1,5 @@
-const C='helpnepalinz-20261230better';
-const META='helpnepalinz-20261230better';
+const C='helpnepalinz-pro4-20261230';
+const META='helpnepalinz-pro4-20261230';
 const CORE=['/brand.css?v=20261230better','/brand.js?v=20261230better','/logo.png?v=20261230better','/icon-192.png?v=20261230better','/icon-512.png?v=20261230better','/site.webmanifest?v=20261230better'];
 
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
