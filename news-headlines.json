@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T19:27:38.323704+00:00",
+ "updated": "2026-12-31T21:01:56.749438+00:00",
  "note": "Headline + link only; click original portal. No article copy.",
  "items": [
   {
@@ -25,7 +25,8 @@
    "source": "Ratopati",
    "headline": "१२ बजे १२ समाचार : धरौटी बुझाएर रिहा भए माधव नेपाल, कर्णालीमा संसदीय समिति ‘पेन्डुलम’",
    "url": "https://www.ratopati.com/story/615527/12-oclock-12-news-madhav-kumar-nepal-released-on-bail",
-   "time": "Thu, 31 Dec 2026 18:14:00 +0000"
+   "time": "Thu, 31 Dec 2026 18:14:00 +0000",
+   "image": "https://npcdn.ratopati.com/media/news/cover-recovered-recovered_AoN9e7lfra.webp"
   },
   {
    "source": "Baahrakhari",
@@ -56,25 +57,29 @@
    "source": "Gorkhapatra",
    "headline": "रुस र युक्रेनबिच नयाँ वर्षको अवसरमा युद्धविराम, अधिकांश क्षेत्रमा पालना",
    "url": "https://gorkhapatraonline.com/news/234614",
-   "time": "Thu, 31 Dec 2026 23:49:07 +0545"
+   "time": "Thu, 31 Dec 2026 23:49:07 +0545",
+   "image": "https://gorkhapatraonline.com/storage/media/399097/conversions/ukraine5-original.jpg"
   },
   {
    "source": "Nepal Press",
    "headline": "माधव नेपालले बुझाए १ करोड रुपैयाँकाे बैंक ग्यारेन्टी, एभरेष्ट बैंक बस्यो जमानत",
    "url": "https://nepalpress.com/2026/12/31/795686/madhav-nepal-submits-bank-guarantee-worth-rs-10-million/",
-   "time": "Thu, 31 Dec 2026 16:15:28 +0000"
+   "time": "Thu, 31 Dec 2026 16:15:28 +0000",
+   "image": "https://nepalpress.com/wp-content/uploads/2026/09/madhab-nepal-1024x576.jpg"
   },
   {
    "source": "Ujyaalo",
    "headline": "स्वदेशी उद्योग संरक्षणका लागि नीतिगत र कर प्रणालीमा सुधार गर्न अर्थ मन्त्रालयलाई निर्देशन",
    "url": "https://www.ujyaaloonline.com/detail/135000",
-   "time": "Thu, 31 Dec 2026 18:23:10 +0545"
+   "time": "Thu, 31 Dec 2026 18:23:10 +0545",
+   "image": "https://www.ujyaaloonline.com/uploads/posts/finance_ministry_jvtzlr2xTJ.jpg"
   },
   {
    "source": "Thaha Khabar",
    "headline": "१ करोडको बैंक ग्यारेन्टी बुझाएर माधव नेपाल अदालतबाट छुटे",
    "url": "https://www.thahakhabar.com/detail/314746",
-   "time": "Thu, 31 Dec 2026 22:28:00 +0545"
+   "time": "Thu, 31 Dec 2026 22:28:00 +0545",
+   "image": "https://www.thahakhabar.com/uploads/posts/Madhab-1772880655.jpg"
   },
   {
    "source": "Nepal Khabar",
@@ -86,7 +91,8 @@
    "source": "Khabarhub",
    "headline": "विद्युत् प्राधिकरणका कर्मचारीविरुद्ध भ्रष्टाचार मुद्दा, ६० लाखभन्दा बढी बिगो मागदाबी",
    "url": "https://khabarhub.com/2026/31/1063847/",
-   "time": "Thu, 31 Dec 2026 14:15:57 +0000"
+   "time": "Thu, 31 Dec 2026 14:15:57 +0000",
+   "image": "https://www.khabarhub.com/wp-content/uploads/2025/01/Akhtiyar1-400x220.jpg"
   },
   {
    "source": "Desh Sanchar",
@@ -117,13 +123,15 @@
    "source": "Nepal Live",
    "headline": "स्थानीयतहबाटै भूमि व्यवस्थापन सेवा सुरु",
    "url": "https://nepallive.com/story/355726",
-   "time": "Thu, 31 Dec 2026 22:06:58 +0545"
+   "time": "Thu, 31 Dec 2026 22:06:58 +0545",
+   "image": "https://nepallive.net/uploads/posts/galkot-nagar2021-08-15-02-38-18-e1657522613376-1798734111.jpeg"
   },
   {
    "source": "Image Khabar",
    "headline": "‘न्यू इयर इभ’मा झुम्यो ठमेल",
    "url": "https://www.imagekhabar.com/news/567743/",
-   "time": "Thu, 31 Dec 2026 14:22:55 +0000"
+   "time": "Thu, 31 Dec 2026 14:22:55 +0000",
+   "image": "https://www.imagekhabar.com/wp-content/uploads/2026/12/new-year-1536x864.jpg"
   },
   {
    "source": "News24",
@@ -136,7 +144,8 @@
    "source": "BBC Nepali",
    "headline": "प्रधानमन्त्री शाह संसद्‌मा सबैभन्दा 'धेरै गयल', को हुन् सबै बैठकमा हाजिर हुने सांसदहरू",
    "url": "https://www.bbc.com/nepali/articles/ck200x581745o?at_medium=RSS&at_campaign=rss",
-   "time": "Thu, 31 Dec 2026 10:39:56 GMT"
+   "time": "Thu, 31 Dec 2026 10:39:56 GMT",
+   "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/eaa6/live/772dc0a0-0501-11f2-b979-8da7a3a83feb.jpg"
   },
   {
    "source": "Kathmandu Post",
@@ -163,7 +172,8 @@
    "source": "Nepali Times",
    "headline": "HBL MOCO",
    "url": "https://nepalitimes.com/hbl-moco",
-   "time": "Thu, 31 Dec 2026 09:12:48 GMT"
+   "time": "Thu, 31 Dec 2026 09:12:48 GMT",
+   "image": "https://media.nepalitimes.com/cover/HBL.jpg"
   },
   {
    "source": "Bizmandu",
@@ -175,13 +185,15 @@
    "source": "Karobar",
    "headline": "भारतबाट थप १०४ मेगावाट विद्युत आयातको स्वीकृति",
    "url": "https://www.karobardaily.com/news/452850",
-   "time": "Thu, 31 Dec 2026 16:52:53 +0000"
+   "time": "Thu, 31 Dec 2026 16:52:53 +0000",
+   "image": "https://www.karobardaily.com/wp-content/uploads/2021/09/NEA-transmission-line-photo-150x150.jpg"
   },
   {
    "source": "Arthasarokar",
    "headline": "‘निजी क्षेत्रले नै देश बनाउने हो, प्रोत्साहनमुखी नीति ल्याउँछौँ’ -सभामुख अर्याल",
    "url": "https://arthasarokar.com/2026/12/the-private-sector-builds-the-country-we-bring-incentive-oriented-policies-speaker-aryal.html",
-   "time": "Thu, 31 Dec 2026 12:27:59 +0000"
+   "time": "Thu, 31 Dec 2026 12:27:59 +0000",
+   "image": "https://media.arthasarokar.com/uploads/2026/12/nafij.jpg"
   },
   {
    "source": "Merolagani",
