@@ -54,9 +54,9 @@ function turnOn(){
   }).catch(function(){paint()});
 }
 if('serviceWorker' in navigator){
-  var hnzReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(hnzReloaded)return;try{if(sessionStorage.getItem('hnzSwReload')==='20261230feedback2')return;sessionStorage.setItem('hnzSwReload','20261230feedback2');}catch(e){}hnzReloaded=true;location.reload();});
+  var hnzReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(hnzReloaded)return;try{if(sessionStorage.getItem('hnzSwReload')==='20270101newsfix2')return;sessionStorage.setItem('hnzSwReload','20270101newsfix2');}catch(e){}hnzReloaded=true;location.reload();});
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('/sw.js?v=20261230feedback2',{updateViaCache:'none'}).then(function(r){
+    navigator.serviceWorker.register('/sw.js?v=20270101newsfix2',{updateViaCache:'none'}).then(function(r){
       reg=r;if(r.update)r.update().catch(function(){});
       if(optedIn()&&supported()&&Notification.permission==='granted')sendCheck(false);
       paint();

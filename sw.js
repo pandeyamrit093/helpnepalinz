@@ -1,6 +1,6 @@
-const C='helpnepalinz-pro4-20261230';
+const C='helpnepalinz-20270101newsfix2';
 const META='helpnepalinz-pro4-20261230';
-const CORE=['/brand.css?v=20261230better','/brand.js?v=20261230better','/logo.png?v=20261230better','/icon-192.png?v=20261230better','/icon-512.png?v=20261230better','/site.webmanifest?v=20261230better'];
+const CORE=['/brand.css?v=20270101newsfix2','/brand.js?v=20270101newsfix2','/logo.png?v=20261230better','/icon-192.png?v=20261230better','/icon-512.png?v=20261230better','/site.webmanifest?v=20261230better'];
 
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==META).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -8,7 +8,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  const fresh=e.request.mode==='navigate'||u.pathname.endsWith('.html')||u.pathname==='/'||u.pathname==='/news.json'||u.pathname==='/update.json'||u.pathname==='/brand.js'||u.pathname==='/sw.js';
+  const fresh=e.request.mode==='navigate'||u.pathname.endsWith('.html')||u.pathname==='/'||u.pathname.endsWith('.json')||u.pathname==='/brand.js'||u.pathname==='/brand.css'||u.pathname==='/sw.js';
   if(fresh){
     e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(m=>m||caches.match('/'))));
   }else{

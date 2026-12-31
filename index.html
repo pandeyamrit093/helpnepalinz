@@ -862,7 +862,7 @@ section.block{padding:26px 0 6px}
 <script>
 (function(){var g=document.getElementById('nepalNewsGrid');if(!g)return;
 function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-fetch('/news-headlines.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+fetch('/news-headlines.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
  var u=document.getElementById('nepalNewsUpdated');if(u&&d.updated)u.textContent='Updated: '+new Date(d.updated).toLocaleString('en-NZ',{timeZone:'Pacific/Auckland',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
  var ne=document.documentElement.classList.contains('hnz-lang-ne')||document.body.classList.contains('hnz-lang-ne')||localStorage.getItem('hnzLang')==='ne';
  g.innerHTML=(d.items||[]).slice(0,30).map(function(i){var t=i.time?new Date(i.time):null;var ts=t&&!isNaN(t)?t.toLocaleString('en-NZ',{timeZone:'Pacific/Auckland',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
@@ -2283,7 +2283,7 @@ function saveLocal(p){var a=JSON.parse(localStorage.getItem('hnzLocalPosts')||'[
 </script>
 <!-- /HELP-NZ-IMPROVEMENTS -->
 <script data-goatcounter="https://helpnepalinz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="/brand.js?v=20261230pro4" defer></script><script>
+<script src="/brand.js?v=20270101newsfix2" defer></script><script>
 (function(){
 function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
 function publish(post,noteId,btn){
